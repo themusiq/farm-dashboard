@@ -1,73 +1,1373 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-wide>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0f172a">
-<link rel="manifest" href="/manifest.json">
-<title>솔이숲농장 대시보드</title>
-<link rel="stylesheet" href="/css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0D111C">
+<title>🍇 솔이숲농장 스마트 대시보드</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --bg:#0D111C; --bg2:#131A2C; --card:#151B2B; --card-hi:#1B2338;
+    --line:rgba(255,255,255,.075); --line-2:rgba(255,255,255,.05);
+    --ink:#EEF2FF; --ink-2:#C6CFE3; --muted:#8B98B3; --dim:#64708B;
+    --violet:#8B5CF6; --violet-2:#A78BFA; --violet-3:#DDD6FE; --violet-bg:rgba(139,92,246,.15);
+    --mint:#34D399; --mint-2:#6EE7B7; --sky:#38BDF8; --blue:#60A5FA;
+    --gold:#FBBF24; --amber:#F59E0B; --red:#F87171; --green:#4ADE80;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    --r:18px;
+  }
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0;background:var(--bg)}
+  body{
+    color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5;
+    min-height:100vh;min-height:100dvh;position:relative;overflow-x:hidden;
+    background:
+      radial-gradient(900px 520px at 82% -120px,rgba(109,74,230,.30),transparent 62%),
+      radial-gradient(820px 520px at -180px 46%,rgba(13,148,136,.16),transparent 60%),
+      radial-gradient(700px 440px at 100% 100%,rgba(109,74,230,.14),transparent 60%),
+      linear-gradient(180deg,#0D111C 0%,#0E1320 46%,#0D111C 100%);
+    background-attachment:fixed;
+  }
+  body::before{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+    background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+    background-size:28px 28px;
+    -webkit-mask-image:radial-gradient(70% 46% at 50% 0%,#000 0%,transparent 78%);
+    mask-image:radial-gradient(70% 46% at 50% 0%,#000 0%,transparent 78%);
+  }
+  .app{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 14px calc(54px + env(safe-area-inset-bottom))}
+
+  /* ---------- hero ---------- */
+  .hero{padding:calc(20px + env(safe-area-inset-top)) 2px 12px}
+  .hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px 10px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto}
+  .logo{width:40px;height:40px;flex:0 0 auto;filter:drop-shadow(0 4px 12px rgba(139,92,246,.45))}
+  .brand-line{font-size:11.5px;font-weight:700;letter-spacing:.03em;color:var(--violet-2)}
+  h1{margin:2px 0 0;font-size:clamp(18.5px,4.9vw,30px);font-weight:800;letter-spacing:-.025em;line-height:1.14;color:#fff;word-break:keep-all}
+  .season-pill{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--violet-3);background:rgba(139,92,246,.14);border:1px solid rgba(167,139,250,.38);border-radius:999px;padding:6px 10px;white-space:nowrap;margin-top:3px}
+  @media (max-width:420px){ .season-pill{font-size:10.5px;padding:5px 8px} .logo{width:36px;height:36px} }
+  .season-pill i{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px var(--mint)}
+  .hero-sub{margin:8px 0 0;color:var(--muted);font-size:12.5px;letter-spacing:.01em}
+
+  /* ---------- tabs ---------- */
+  .tabs{
+    position:sticky;top:0;z-index:30;display:flex;gap:5px;
+    padding:8px 0 9px;margin:0 -14px 12px;padding-left:14px;padding-right:14px;
+    background:rgba(13,17,28,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab-btn{
+    flex:1 0 auto;min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    padding:8px 12px;border-radius:12px;border:1px solid transparent;background:transparent;color:var(--muted);
+    font:700 13px/1 var(--sans);white-space:nowrap;cursor:pointer;transition:background .18s,color .18s,border-color .18s;
+  }
+  .tab-btn:hover{color:var(--ink-2)}
+  .tab-btn[aria-selected="true"]{
+    color:#fff;background:linear-gradient(180deg,rgba(139,92,246,.34),rgba(139,92,246,.14));
+    border-color:rgba(167,139,250,.5);box-shadow:0 8px 22px rgba(109,74,230,.24);
+  }
+  @media (max-width:410px){ .tab-btn{font-size:12px;padding:8px 9px;gap:4px} }
+
+  /* ---------- panels & cards ---------- */
+  .panel{display:none;animation:fade .22s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .card{
+    position:relative;background:linear-gradient(180deg,rgba(27,35,56,.92),rgba(19,25,42,.92));
+    border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px;
+    box-shadow:0 14px 34px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.015em;color:#fff;line-height:1.25}
+  .card-sub{margin:4px 0 0;font-size:11.5px;color:var(--muted);line-height:1.45}
+  .mono-dim{font-family:var(--mono);font-size:12px;color:var(--dim)}
+  .row-between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+
+  /* ---------- KPI ---------- */
+  .kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+  @media (min-width:780px){ .kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px} }
+  .kpi{
+    position:relative;min-width:0;overflow:hidden;padding:13px 12px 13px 17px;border-radius:16px;
+    background:linear-gradient(180deg,#1A2236,#141A2A);border:1px solid var(--line);
+    box-shadow:0 10px 26px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.03);
+  }
+  .kpi::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--accent,#8B5CF6);box-shadow:0 0 14px var(--accent,#8B5CF6)}
+  .kpi-label{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.01em}
+  .kpi-val{font-family:var(--mono);font-weight:700;font-size:clamp(23px,5.8vw,31px);letter-spacing:-.03em;line-height:1;margin-top:8px;color:#fff;white-space:nowrap}
+  .kpi-val .unit{font-size:.48em;font-weight:600;margin-left:3px;color:var(--accent,#8B5CF6)}
+  .kpi-val.gold .unit{color:var(--gold)}
+  .kpi-from{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:8px;letter-spacing:-.02em;white-space:nowrap}
+  .kpi-from b{color:var(--ink-2);font-weight:600}
+  .kpi-val.gold{margin-top:2px;color:#FDE68A}
+  .kpi-sub{margin-top:7px;font-size:10.8px;color:var(--dim);line-height:1.42}
+
+  /* ---------- zone chart ---------- */
+  .chart-card{padding-bottom:14px}
+  .seg{display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);max-width:100%}
+  .seg-btn{border:0;background:transparent;color:var(--muted);font:600 11.5px var(--sans);padding:6px 9px;min-height:30px;border-radius:8px;cursor:pointer;white-space:nowrap}
+  .seg-btn.active{color:#fff;background:linear-gradient(180deg,rgba(139,92,246,.45),rgba(139,92,246,.2));box-shadow:inset 0 0 0 1px rgba(167,139,250,.45)}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 2px;font-size:11px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .lg{width:10px;height:10px;border-radius:3px;display:inline-block}
+  .lg-main{background:linear-gradient(180deg,#B79CFF,#6D4AE6)}
+  .lg-len{background:linear-gradient(180deg,#7DD3FC,#0E7490)}
+  .chart-scroll{overflow-x:auto;overflow-y:hidden;margin:4px -6px 0;padding:0 2px 2px;scrollbar-width:thin}
+  .chart-scroll::-webkit-scrollbar{height:6px}
+  .chart-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:3px}
+  .chart-inner{min-width:680px}
+  @media (min-width:780px){ .chart-inner{min-width:0} }
+  .chart-hint{display:none;margin:0 2px 4px;font-size:11px;color:var(--dim)}
+  @media (max-width:779px){ .chart-hint{display:block} }
+  .chart-inner svg{display:block;width:100%;height:auto}
+  .zbar{cursor:pointer;outline:none}
+  .zbar .bar-main{transition:filter .15s}
+  .zbar:hover .bar-main,.zbar:focus-visible .bar-main{filter:brightness(1.16)}
+  .zbar:focus-visible .hit{stroke:#A78BFA;stroke-width:2}
+  .zone-detail{margin-top:10px;border-radius:14px;border:1px solid var(--line);background:rgba(13,17,28,.55);padding:13px 13px 12px}
+  .zd-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .zd-title{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .zd-name{font-size:15.5px;font-weight:800;letter-spacing:-.01em;color:#fff}
+  .tag{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+  .tag-house{color:#C4B5FD;background:rgba(139,92,246,.15);border-color:rgba(167,139,250,.35)}
+  .tag-field{color:#6EE7B7;background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.3)}
+  .zd-kg{display:flex;align-items:baseline;gap:6px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+  .zd-kg b{font-family:var(--mono);font-size:15px;color:#FDE68A;letter-spacing:-.02em}
+  .zd-kg b small{font-size:10.5px;font-weight:600;margin-left:1px}
+  .zd-kg .arr{color:var(--dim)}
+  .zd-rate{font-family:var(--mono);font-size:11px;color:var(--mint-2);background:rgba(52,211,153,.12);border-radius:6px;padding:1px 6px}
+  .zd-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:11px}
+  .zd-grid>div{background:rgba(255,255,255,.03);border:1px solid var(--line-2);border-radius:10px;padding:7px 8px;min-width:0}
+  .zd-grid span{display:block;font-size:10.5px;color:var(--dim)}
+  .zd-grid b{display:block;font-family:var(--mono);font-size:14px;font-weight:700;color:var(--ink);margin-top:2px;letter-spacing:-.02em;white-space:nowrap}
+  .zd-st{margin-top:11px}
+  .zd-stbar{display:flex;height:8px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.06);gap:1px}
+  .zd-stbar i{display:block;height:100%;border-radius:3px;min-width:2px}
+  .zd-stleg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:7px;font-size:11px;color:var(--muted)}
+  .zd-stleg span{display:inline-flex;align-items:center;gap:4px}
+  .zd-stleg i{width:7px;height:7px;border-radius:50%;display:inline-block}
+  .zd-diag{margin:10px 0 0;font-size:12.5px;line-height:1.55;color:var(--ink-2);background:rgba(139,92,246,.09);border:1px solid rgba(167,139,250,.2);border-radius:10px;padding:8px 10px}
+  .zd-diag span{display:inline-block;font-size:10.5px;font-weight:800;color:var(--violet-2);margin-right:6px;letter-spacing:.02em}
+
+  /* ---------- overview bottom ---------- */
+  .ov-bottom{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+  @media (min-width:880px){ .ov-bottom{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:12px} }
+  .ov-col{min-width:0}
+  .dist-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.06);gap:1px;margin-top:12px}
+  .dist-bar i{display:block;height:100%;min-width:3px}
+  .dist-legend{display:flex;flex-wrap:wrap;gap:5px 13px;margin-top:10px;font-size:11.5px;color:var(--muted)}
+  .dist-legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+  .dist-legend b{font-family:var(--mono);font-weight:700;color:var(--ink)}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:0 0 auto}
+  .d-n{background:#4ADE80}.d-u{background:#60A5FA}.d-w{background:#F87171}.d-x{background:#94A3B8}
+  .dist-warn{margin-left:auto;color:#FCA5A5;font-weight:700;font-family:var(--mono);font-size:11px}
+  .banner{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 13px;border-radius:14px;margin-bottom:12px;
+    background:linear-gradient(90deg,rgba(109,74,230,.55),rgba(139,92,246,.26) 55%,rgba(45,212,191,.16));
+    border:1px solid rgba(167,139,250,.38);font-size:12px;color:#EDE9FE;box-shadow:0 10px 26px rgba(76,29,149,.22);
+  }
+  .banner b{color:#fff}
+  .banner .b-ic{font-size:13px}
+  .banner .b-right{margin-left:auto;font-family:var(--mono);font-size:11px;font-weight:700;color:#fff;background:rgba(255,255,255,.13);border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .insights{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  .insight{display:flex;gap:10px;padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.028);border:1px solid var(--line-2)}
+  .ins-ic{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:16px;border:1px solid var(--line)}
+  .ins-gold{background:rgba(251,191,36,.14);border-color:rgba(251,191,36,.3)}
+  .ins-sky{background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.3)}
+  .ins-violet{background:rgba(139,92,246,.18);border-color:rgba(167,139,250,.36)}
+  .insight h3{margin:0;font-size:13px;font-weight:800;letter-spacing:-.01em;color:#fff}
+  .insight p{margin:3px 0 0;font-size:11.8px;line-height:1.55;color:var(--muted)}
+  .insight p b{color:var(--ink-2);font-weight:700}
+
+  /* ---------- stat row (tab2) ---------- */
+  .stat-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+  .stat{background:linear-gradient(180deg,#1A2236,#141A2A);border:1px solid var(--line);border-radius:14px;padding:10px 10px 9px;min-width:0}
+  .stat span{display:block;font-size:10.5px;color:var(--muted)}
+  .stat b{display:block;font-family:var(--mono);font-size:clamp(17px,4.6vw,23px);font-weight:700;letter-spacing:-.03em;color:#fff;margin-top:3px;white-space:nowrap}
+  .stat b small{font-size:10.5px;font-weight:600;color:var(--muted);margin-left:2px}
+  .stat b.red{color:#FCA5A5}
+
+  /* ---------- chips ---------- */
+  .chip-row{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none;min-width:0}
+  .chip-row::-webkit-scrollbar{display:none}
+  @media (min-width:780px){ .chip-row{flex-wrap:wrap;overflow:visible} }
+  .chip{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:7px 12px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--ink-2);
+    font:600 12.5px var(--sans);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s;
+  }
+  .chip small{font-family:var(--mono);font-size:11px;font-weight:600;opacity:.66}
+  .chip:hover{border-color:rgba(255,255,255,.2)}
+  .chip.on{color:#fff;background:linear-gradient(180deg,rgba(139,92,246,.4),rgba(139,92,246,.18));border-color:rgba(167,139,250,.6);box-shadow:0 6px 16px rgba(109,74,230,.2)}
+  .chip.on small{opacity:.85}
+  .filter-label{margin:12px 0 3px;font-size:11px;font-weight:700;color:var(--dim);letter-spacing:.04em}
+
+  /* ---------- zone summary (tab2) ---------- */
+  .zs-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .zs-name{font-size:18px;font-weight:800;letter-spacing:-.02em;color:#fff}
+  .zs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+  @media (min-width:760px){ .zs-grid{grid-template-columns:repeat(6,minmax(0,1fr))} }
+  .zs-grid>div{background:rgba(255,255,255,.03);border:1px solid var(--line-2);border-radius:10px;padding:8px 9px;min-width:0}
+  .zs-grid span{display:block;font-size:10.5px;color:var(--dim)}
+  .zs-grid b{display:block;font-family:var(--mono);font-size:14.5px;font-weight:700;color:var(--ink);margin-top:2px;white-space:nowrap;letter-spacing:-.02em}
+  .zs-grid b.gold{color:#FDE68A}
+  .zs-grid b.mint{color:var(--mint-2)}
+
+  /* ---------- tree table ---------- */
+  .table-wrap{overflow:auto;max-height:600px;margin:8px -4px 0;padding:0 4px;border-radius:10px;scrollbar-width:thin}
+  .table-wrap::-webkit-scrollbar{width:6px;height:6px}
+  .table-wrap::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:3px}
+  .tree-table{width:100%;min-width:600px;border-collapse:collapse;font-size:12.5px}
+  .m-rx{display:none}
+  @media (max-width:640px){
+    .tree-table{min-width:0;font-size:12px}
+    .tree-table th,.tree-table td{padding:8px 4px}
+    .tree-table th{font-size:10px;padding:7px 4px}
+    .tree-table .col-rx{display:none}
+    .tree-table td{overflow-wrap:anywhere}
+    .m-rx{display:block;margin-top:3px;font-size:11.3px;line-height:1.42;color:var(--ink-2);min-width:0}
+    .rx-cell{min-width:0}
+    .tnote,.graft{font-size:10px}
+  }
+  .tree-table th{
+    position:sticky;top:0;z-index:2;text-align:left;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.03em;
+    padding:8px 8px;background:#182033;border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  .tree-table td{padding:9px 8px;border-bottom:1px solid var(--line-2);vertical-align:top}
+  .tree-table tr:hover td{background:rgba(255,255,255,.025)}
+  .tree-table .num{font-family:var(--mono);text-align:right;white-space:nowrap}
+  .tree-table th.num{text-align:right}
+  .st{display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;white-space:nowrap}
+  .st-0{background:rgba(74,222,128,.14);color:#86EFAC}
+  .st-1{background:rgba(96,165,250,.16);color:#93C5FD}
+  .st-2{background:rgba(248,113,113,.16);color:#FCA5A5}
+  .st-3{background:rgba(148,163,184,.16);color:#CBD5E1}
+  .rx-cell{color:var(--ink-2);font-size:11.8px;line-height:1.45;min-width:168px}
+  .tnote{display:block;font-size:10.5px;color:var(--dim);margin-top:2px}
+  .graft{display:block;font-size:10.5px;color:#C4B5FD;margin-top:1px}
+  .warn-mark{color:var(--amber);font-size:11px}
+  .dim{color:var(--dim)}
+  .table-note{margin:8px 2px 0;font-size:11px;color:var(--dim);line-height:1.5}
+
+  /* ---------- logs (tab3) ---------- */
+  .search-box{position:relative;margin-top:10px}
+  .search-box input{
+    width:100%;height:42px;border-radius:12px;border:1px solid var(--line);background:rgba(13,17,28,.6);
+    color:var(--ink);font:500 13.5px var(--sans);padding:0 36px 0 36px;outline:none;
+  }
+  .search-box input::placeholder{color:var(--dim)}
+  .search-box input:focus{border-color:rgba(167,139,250,.6);box-shadow:0 0 0 3px rgba(139,92,246,.16)}
+  .search-box .s-ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--dim);pointer-events:none}
+  .search-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:8px;border:0;background:transparent;color:var(--muted);font-size:15px;cursor:pointer;display:none}
+  .search-clear.show{display:block}
+  .log-count{margin-top:9px;font-size:11.5px;color:var(--dim)}
+  .log-count b{color:var(--ink-2);font-family:var(--mono);font-weight:700}
+  .timeline{display:flex;flex-direction:column;gap:9px}
+  .month-sep{display:flex;align-items:center;gap:8px;margin:8px 2px 0;font-size:12.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.01em}
+  .month-sep small{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--dim)}
+  .month-sep::after{content:"";flex:1;height:1px;background:var(--line)}
+  .log-card{
+    position:relative;background:linear-gradient(180deg,rgba(27,35,56,.9),rgba(19,25,42,.9));border:1px solid var(--line);
+    border-radius:14px;padding:12px 13px;transition:border-color .2s,box-shadow .2s;
+  }
+  .log-card.is-added{border-left:3px solid rgba(167,139,250,.65)}
+  .log-card.is-user{border-left:3px solid var(--mint)}
+  .log-card.flash{border-color:rgba(167,139,250,.85);box-shadow:0 0 0 3px rgba(139,92,246,.22)}
+  .log-top{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin-bottom:6px}
+  .log-date{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:-.01em}
+  .cat-badge{font-size:10.5px;font-weight:800;letter-spacing:.02em;border-radius:6px;padding:2px 7px;border:1px solid transparent;white-space:nowrap}
+  .cb-irr{background:rgba(56,189,248,.15);color:#7DD3FC;border-color:rgba(56,189,248,.32)}
+  .cb-grow{background:rgba(52,211,153,.14);color:#6EE7B7;border-color:rgba(52,211,153,.3)}
+  .cb-prot{background:rgba(167,139,250,.16);color:#C4B5FD;border-color:rgba(167,139,250,.36)}
+  .cb-dis{background:rgba(248,113,113,.15);color:#FCA5A5;border-color:rgba(248,113,113,.3)}
+  .cb-fer{background:rgba(251,191,36,.14);color:#FCD34D;border-color:rgba(251,191,36,.3)}
+  .cb-harv{background:rgba(139,92,246,.24);color:#DDD6FE;border-color:rgba(139,92,246,.46)}
+  .log-zone{font-size:11px;color:var(--ink-2);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:2px 8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dup-badge{font-family:var(--mono);font-size:10px;color:var(--dim);border:1px dashed rgba(255,255,255,.2);border-radius:6px;padding:1px 5px}
+  .date-warn{font-size:10px;font-weight:700;color:#FCD34D;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.3);border-radius:6px;padding:1px 5px;white-space:nowrap}
+  .log-note{margin:7px 2px 0;font-size:11px;color:var(--dim);line-height:1.5}
+  .src-badge{font-size:10.5px;color:var(--dim);margin-left:auto;white-space:nowrap}
+  .src-badge.pick{color:#C4B5FD;font-weight:600}
+  .log-text{margin:0;font-size:13.5px;line-height:1.58;color:var(--ink);word-break:break-word}
+  .log-rx{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(139,92,246,.1);border:1px solid rgba(167,139,250,.22);font-size:12px;line-height:1.55;color:#D8D2FA}
+  .log-rx b{color:var(--violet-2);font-weight:800;margin-right:3px}
+  .log-actions{margin-top:7px;display:flex;justify-content:flex-end}
+  .mini-del{border:1px solid var(--line);background:transparent;color:var(--dim);font:600 11px var(--sans);border-radius:8px;padding:5px 9px;cursor:pointer;min-height:30px}
+  .mini-del:hover{color:#FCA5A5;border-color:rgba(248,113,113,.4)}
+  .empty{padding:26px 14px;text-align:center;color:var(--dim);font-size:13px;border:1px dashed var(--line);border-radius:14px}
+  .empty.small{padding:16px 10px;font-size:12px}
+
+  /* ---------- voice tab (tab4) ---------- */
+  .voice-hero{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(135deg,rgba(109,74,230,.34),rgba(21,27,43,.94) 58%);border-color:rgba(167,139,250,.34)}
+  .vh-icon{flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;background:rgba(139,92,246,.25);border:1px solid rgba(167,139,250,.45)}
+  .voice-hero p{margin:6px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink-2)}
+  .example-list{display:flex;flex-direction:column;gap:8px;margin-top:11px}
+  .example{
+    display:flex;align-items:flex-start;gap:9px;text-align:left;width:100%;padding:11px 12px;border-radius:13px;
+    border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);cursor:pointer;font:500 12.8px/1.55 var(--sans);
+  }
+  .example:hover{border-color:rgba(167,139,250,.55);background:rgba(139,92,246,.1)}
+  .example .ex-ic{flex:0 0 auto;font-size:15px;margin-top:1px}
+  .example small{display:block;font-size:10.5px;font-weight:700;color:var(--violet-2);margin-bottom:2px;letter-spacing:.02em}
+  .compose-card textarea{
+    width:100%;margin-top:11px;min-height:104px;resize:vertical;border-radius:13px;border:1px solid var(--line);
+    background:rgba(13,17,28,.62);color:var(--ink);font:500 14px/1.6 var(--sans);padding:11px 12px;outline:none;
+  }
+  .compose-card textarea::placeholder{color:var(--dim)}
+  .compose-card textarea:focus{border-color:rgba(167,139,250,.6);box-shadow:0 0 0 3px rgba(139,92,246,.16)}
+  .compose-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:10px}
+  .date-field{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted)}
+  .date-field input{height:38px;border-radius:10px;border:1px solid var(--line);background:rgba(13,17,28,.6);color:var(--ink);font:600 12px var(--mono);padding:0 8px;color-scheme:dark}
+  .primary-btn{
+    margin-left:auto;min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid rgba(196,181,253,.55);
+    background:linear-gradient(180deg,#8B5CF6,#6D4AE6);color:#fff;font:800 13.5px var(--sans);cursor:pointer;letter-spacing:-.01em;
+    box-shadow:0 10px 22px rgba(109,74,230,.36);
+  }
+  .primary-btn:active{transform:translateY(1px)}
+  .primary-btn:hover{filter:brightness(1.08)}
+  @media (max-width:460px){ .primary-btn{margin-left:0;width:100%} }
+  .parse-result{margin-top:12px;border-radius:14px;border:1px solid rgba(167,139,250,.4);background:rgba(139,92,246,.09);padding:12px}
+  .parse-result.err{border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.08)}
+  .pr-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .pr-ok{font-size:13px;font-weight:800;color:#86EFAC}
+  .parse-result.err .pr-ok{color:#FCD34D}
+  .pr-count{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .pr-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .pr-chip{display:inline-flex;align-items:baseline;gap:5px;padding:5px 9px;border-radius:9px;background:rgba(13,17,28,.55);border:1px solid var(--line)}
+  .pr-chip i{font-style:normal;font-size:10px;color:var(--dim);font-weight:700}
+  .pr-chip b{font-size:12px;font-weight:700;color:var(--ink)}
+  .pr-rx{margin-top:9px;font-size:12.3px;line-height:1.58;color:#E4DFFF}
+  .pr-rx b{color:var(--violet-2);font-weight:800;margin-right:4px}
+  .pr-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .link-btn{border:1px solid rgba(167,139,250,.5);background:rgba(139,92,246,.16);color:#E9E4FF;font:700 12px var(--sans);border-radius:10px;padding:7px 11px;cursor:pointer;min-height:36px}
+  .link-btn:hover{background:rgba(139,92,246,.28)}
+  .pr-hint{font-size:11px;color:var(--dim)}
+  .chat-card{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(13,148,136,.2),rgba(21,27,43,.94) 62%);border-color:rgba(45,212,191,.3)}
+  .chat-card p{margin:5px 0 0;font-size:12px;line-height:1.55;color:var(--muted)}
+  .chat-link{
+    display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 15px;border-radius:12px;text-decoration:none;
+    background:linear-gradient(180deg,rgba(45,212,191,.9),rgba(13,148,136,.9));color:#04241F;font-weight:800;font-size:13px;white-space:nowrap;
+    box-shadow:0 10px 22px rgba(13,148,136,.3);
+  }
+  .chat-link:hover{filter:brightness(1.06)}
+
+  .foot{margin:16px 0 0;padding:12px 4px 0;border-top:1px solid var(--line);font-size:11px;color:var(--dim);text-align:center;line-height:1.6}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
+    display:flex;align-items:center;gap:10px;max-width:calc(100vw - 28px);
+    padding:11px 14px;border-radius:13px;background:#1F2740;border:1px solid rgba(167,139,250,.5);color:#fff;
+    font-size:12.8px;font-weight:600;box-shadow:0 16px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  .toast-btn{border:0;border-radius:8px;background:rgba(139,92,246,.5);color:#fff;font:700 12px var(--sans);padding:6px 10px;cursor:pointer;white-space:nowrap}
+</style>
 </head>
 <body>
+<div class="app">
 
-<!-- 상단 고정: 헤더 + 탭 -->
-<div class="sticky-top">
-  <div class="header">
-    <h1>🌲 솔이숲농장 현황</h1>
-    <span class="update" id="update-time"></span>
-  </div>
-  <div class="tabs">
-    <button class="tab active" onclick="switchCrop('포도',this)">🍇 포도</button>
-    <button class="tab" onclick="switchCrop('수박',this)">🍉 수박</button>
-    <button class="tab" onclick="switchCrop('양상추',this)">🥬 양상추</button>
-  </div>
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#C4B5FD"/><stop offset="0.55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#5B21B6"/>
+            </linearGradient>
+            <linearGradient id="lgL" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#6EE7B7"/><stop offset="1" stop-color="#0F9F7A"/>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="38" height="38" rx="11" fill="#151B2B" stroke="rgba(167,139,250,.4)"/>
+          <path d="M20 7 C20 11 24 11 27 9" fill="none" stroke="url(#lgL)" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M20 7 C18 10 14 10 12 8" fill="none" stroke="url(#lgL)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="15.5" cy="15.5" r="3.6" fill="url(#lgG)"/>
+          <circle cx="23.5" cy="15.5" r="3.6" fill="url(#lgG)"/>
+          <circle cx="19.5" cy="21" r="3.7" fill="url(#lgG)"/>
+          <circle cx="13.5" cy="22.5" r="3.2" fill="url(#lgG)" opacity=".9"/>
+          <circle cx="26" cy="22.5" r="3.2" fill="url(#lgG)" opacity=".9"/>
+          <circle cx="19.5" cy="27.5" r="3.5" fill="url(#lgG)"/>
+          <circle cx="23" cy="31" r="2.3" fill="url(#lgG)" opacity=".85"/>
+        </svg>
+        <div>
+          <div class="brand-line">솔이숲농장 · 충남 부여</div>
+          <h1>스마트 영농 대시보드</h1>
+        </div>
+      </div>
+      <span class="season-pill"><i></i>2026 시즌 완성본</span>
+    </div>
+    <p class="hero-sub">2026 캠벨 · 하우스 2동 6열 + 노지 6구역 · 528주 · 결과모지 8,585개</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="대시보드 탭">
+    <button class="tab-btn active" type="button" role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview" data-tab="overview">📊 종합</button>
+    <button class="tab-btn" type="button" role="tab" id="tab-rx" aria-selected="false" aria-controls="panel-rx" data-tab="rx">🍇 528주 처방</button>
+    <button class="tab-btn" type="button" role="tab" id="tab-log" aria-selected="false" aria-controls="panel-log" data-tab="log">📝 영농일지</button>
+    <button class="tab-btn" type="button" role="tab" id="tab-voice" aria-selected="false" aria-controls="panel-voice" data-tab="voice">🎙️ 빠릿 기록</button>
+  </nav>
+
+  <main>
+    <!-- ============ 1. 종합 ============ -->
+    <section id="panel-overview" class="panel active" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="kpi-grid">
+        <div class="kpi" style="--accent:#4ADE80">
+          <div class="kpi-label">전수조사</div>
+          <div class="kpi-val">528<span class="unit">주</span></div>
+          <div class="kpi-sub">12구역 · 결과모지 8,585개</div>
+        </div>
+        <div class="kpi" style="--accent:#60A5FA">
+          <div class="kpi-label">기상 데이터</div>
+          <div class="kpi-val">18,386<span class="unit">건</span></div>
+          <div class="kpi-sub">기상청 단기예보 1시간 · 1.1~12.17</div>
+        </div>
+        <div class="kpi" style="--accent:#A78BFA">
+          <div class="kpi-label">영농일지</div>
+          <div class="kpi-val" id="kpiLogs">156<span class="unit">건</span></div>
+          <div class="kpi-sub" id="kpiLogsSub">기존 115 · 수확기 보강 41</div>
+        </div>
+        <div class="kpi" style="--accent:#FBBF24">
+          <div class="kpi-label">수확 결산</div>
+          <div class="kpi-from">봉지 2,452kg →</div>
+          <div class="kpi-val gold">1,240<span class="unit">kg</span></div>
+          <div class="kpi-sub">상품률 50.6% · 6,846송이 · 3kg 413박스</div>
+        </div>
+      </div>
+
+      <section class="card chart-card">
+        <div class="card-head">
+          <div>
+            <h2>구역별 세력 · 수확량</h2>
+            <p class="card-sub">12구역 · 봉지 6,846송이 기준 · 막대를 누르면 구역 상세가 열립니다</p>
+          </div>
+          <div class="seg" id="metricSeg" role="group" aria-label="차트 기준">
+            <button class="seg-btn active" type="button" data-metric="forecast">예상 수확 kg</button>
+            <button class="seg-btn" type="button" data-metric="actual">실제 상품 kg</button>
+          </div>
+        </div>
+        <div class="legend">
+          <span><i class="lg lg-main"></i><em id="legendMain" style="font-style:normal">예상 수확(kg)</em></span>
+          <span><i class="lg lg-len"></i>평균 가지 길이(m · 3.0m 기준)</span>
+        </div>
+        <p class="chart-hint">↔ 차트를 옆으로 밀면 노지 6구역까지 보여요 · 막대를 누르면 상세</p>
+        <div class="chart-scroll" id="chartScroll">
+          <div class="chart-inner" id="zoneChart"></div>
+        </div>
+        <div class="zone-detail" id="zoneDetail"></div>
+      </section>
+
+      <div class="ov-bottom">
+        <div class="ov-col">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>세력 분포</h2>
+                <p class="card-sub">528주 전수조사 · AI 실전처방 등급</p>
+              </div>
+              <span class="mono-dim">528주</span>
+            </div>
+            <div class="dist-bar" id="distBar" role="img" aria-label="정상 422주, 우수 79주, 경고 25주, 미판정 2주"></div>
+            <div class="dist-legend" id="distLegend"></div>
+          </section>
+          <div class="banner">
+            <span class="b-ic">✦</span>
+            <span><b>빠릿 AI 자동 파싱</b> → 528주 개별 처방 → 구역별 적재</span>
+            <span class="b-right">7~9월 41건 보강</span>
+          </div>
+        </div>
+        <div class="ov-col">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>오늘의 AI 인사이트</h2>
+                <p class="card-sub" id="insightSub">전수조사 · 기상 18,386건 · 영농일지 156건</p>
+              </div>
+            </div>
+            <div class="insights">
+              <article class="insight">
+                <div class="ins-ic ins-gold">🍇</div>
+                <div>
+                  <h3>수확 결산 — 상품률 50.6%</h3>
+                  <p>봉지 6,846송이·예상 <b>2,452kg</b> → 상품 <b>1,240kg</b>. 병해·열과 폐기가 <b>910kg(37.1%)</b>으로 절반 가까이 차지했고, 노지 4~6번(상품 161kg)이 손실의 중심이었어요. 가공·가정용 302kg은 별도.</p>
+                </div>
+              </article>
+              <article class="insight">
+                <div class="ins-ic ins-sky">💧</div>
+                <div>
+                  <h3>착색 지연 → 관수 조절</h3>
+                  <p>하우스 1동 2열(밀식·결과지 28개)과 노지 4번이 <b>7~10일 지연</b> → 주 2회 2.5톤을 <b>1.4톤으로 40% 감량</b>, 봉지 아래 잎 2~3장 제거로 8월 하순 착색률 90%까지 회복.</p>
+                </div>
+              </article>
+              <article class="insight">
+                <div class="ins-ic ins-violet">🌧️</div>
+                <div>
+                  <h3>이슬점 · 강우 후 방제</h3>
+                  <p>3/6 12시 0.7°C·습도 93% → 이슬점 <b>-0.3°C</b> (4~8월 저온다습 23시간). 8/29~9/1 강우 <b>96mm</b> 직후 48시간 안 유황자재 재살포 — 노지 4~6번 병반 12.5%.</p>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <p class="foot">솔이숲농장 · 충남 부여 · 2026 캠벨 수확예측 v2 · 기상 18,386건 · 완성본 2026-12-16<br>기존 기록 115건 + 빠릿 수확기 보강 41건 = 영농일지 156건</p>
+    </section>
+
+    <!-- ============ 2. 528주 처방 ============ -->
+    <section id="panel-rx" class="panel" role="tabpanel" aria-labelledby="tab-rx">
+      <div class="stat-row">
+        <div class="stat"><span>총 주수</span><b>528<small>주</small></b></div>
+        <div class="stat"><span>결과모지</span><b>8,585<small>개</small></b></div>
+        <div class="stat"><span>평균 가지</span><b id="avgLenAll">1.98<small>m</small></b></div>
+        <div class="stat"><span>경고 나무</span><b class="red">25<small>주</small></b></div>
+      </div>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>구역 선택</h2>
+            <p class="card-sub">12구역 · 하우스 6열 + 노지 6구역</p>
+          </div>
+        </div>
+        <div class="chip-row" id="zonePicker" style="margin-top:10px"></div>
+      </section>
+
+      <section class="card" id="zoneSummary"></section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>나무별 처방</h2>
+            <p class="card-sub" id="treeSub">구역을 선택하세요</p>
+          </div>
+        </div>
+        <div class="chip-row" id="statusFilter" style="margin-top:10px"></div>
+        <div class="table-wrap">
+          <table class="tree-table" id="treeTable" aria-label="나무별 세력과 AI 처방"></table>
+        </div>
+        <p class="table-note" id="treeNote">⚠ 가지 길이 3.2m 초과 4주(4.0·14.0·16.0·19.0m)는 원자료 오기 의심 — 현장 확인이 필요합니다.</p>
+      </section>
+    </section>
+
+    <!-- ============ 3. 영농일지 ============ -->
+    <section id="panel-log" class="panel" role="tabpanel" aria-labelledby="tab-log">
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>영농일지</h2>
+            <p class="card-sub" id="logSub">1~9월 · 기존 115 + 수확기 보강 41 = 156건</p>
+          </div>
+        </div>
+        <div class="filter-label">월별</div>
+        <div class="chip-row" id="monthChips"></div>
+        <div class="filter-label">카테고리</div>
+        <div class="chip-row" id="catChips"></div>
+        <div class="search-box">
+          <span class="s-ic">🔍</span>
+          <input id="logSearch" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="검색: 노지 4번, 당도, 유황자재, 빠릿…" aria-label="영농일지 검색">
+          <button class="search-clear" id="logClear" type="button" aria-label="검색어 지우기">✕</button>
+        </div>
+        <div class="log-count" id="logCount"></div>
+        <p class="log-note">※ 11월 날짜 기록 4건은 원본 자동 기록의 날짜 오류 의심 — 카드에 <b>날짜 확인</b> 배지로 표시합니다.</p>
+      </section>
+      <div class="timeline" id="logList"></div>
+    </section>
+
+    <!-- ============ 4. 빠릿 기록 ============ -->
+    <section id="panel-voice" class="panel" role="tabpanel" aria-labelledby="tab-voice">
+      <section class="card voice-hero">
+        <div class="vh-icon">🎙️</div>
+        <div>
+          <h2>빠릿에게 말하거나 톡으로 보내면 끝</h2>
+          <p>밭에서 음성메모로 남기거나 톡 한 줄만 보내면, 빠릿이 <b>카테고리·구역·수치</b>를 읽어 영농일지에 쌓아 드려요. 아래 예시를 눌러 바로 시험해 보세요.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>예시 3개</h2>
+            <p class="card-sub">누르면 아래 입력창에 채워집니다 · 그대로 기록해도 됩니다</p>
+          </div>
+        </div>
+        <div class="example-list">
+          <button class="example" type="button" data-src="빠릿 음성메모" data-text="오늘 아침 6시 하우스 2동 3열에 물 2톤 줬어. 착색 잘 올라오고 봉지 15개 다시 챘어.">
+            <span class="ex-ic">🎙</span><span><small>음성메모 예시 · 관수 + 생육</small>오늘 아침 6시 하우스 2동 3열에 물 2톤 줬어. 착색 잘 올라오고 봉지 15개 다시 챘어.</span>
+          </button>
+          <button class="example" type="button" data-src="빠릿 텍스트" data-text="9월 22일 노지 4번 열과 선별했고 상품 66kg 나왔어. 당도 13.9°Brix">
+            <span class="ex-ic">💬</span><span><small>텍스트 예시 · 수확 + 당도</small>9월 22일 노지 4번 열과 선별했고 상품 66kg 나왔어. 당도 13.9°Brix</span>
+          </button>
+          <button class="example" type="button" data-src="빠릿 음성메모" data-text="어제 비 많이 와서 오늘 하우스 전체에 유황자재 모두싹 200L 살포했어. 갈색무늬병 조심해야 해">
+            <span class="ex-ic">🎙</span><span><small>음성메모 예시 · 방제</small>어제 비 많이 와서 오늘 하우스 전체에 유황자재 모두싹 200L 살포했어. 갈색무늬병 조심해야 해</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="card compose-card">
+        <div class="card-head">
+          <div>
+            <h2>음성 · 텍스트 메모</h2>
+            <p class="card-sub">빠릿이 카테고리·구역·수치를 즉시 뽑아 기록합니다</p>
+          </div>
+          <div class="seg" id="srcSeg" role="group" aria-label="입력 출처">
+            <button class="seg-btn active" type="button" data-source="빠릿 음성메모">🎙 음성메모</button>
+            <button class="seg-btn" type="button" data-source="빠릿 텍스트">💬 텍스트</button>
+          </div>
+        </div>
+        <textarea id="memoInput" rows="4" placeholder="예: 7월 24일 하우스 1동 2열 관수 1.4톤으로 줄였어. 착색이 늦어서 물을 줄였고 봉지 아래 잎 2장 땄어." aria-label="영농 메모 입력"></textarea>
+        <div class="compose-row">
+          <label class="date-field">날짜<input id="memoDate" type="date" aria-label="기록 날짜 (비우면 오늘)"></label>
+          <button id="recordBtn" class="primary-btn" type="button">✦ 빠릿으로 자동 분류·기록</button>
+        </div>
+        <div id="parseResult" class="parse-result" hidden></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>내가 보낸 기록</h2>
+            <p class="card-sub">이 화면에서 기록한 메모 · 기기에 저장되고 영농일지·KPI에 바로 반영</p>
+          </div>
+        </div>
+        <div class="timeline" id="recentList" style="margin-top:11px"></div>
+      </section>
+
+      <section class="card chat-card">
+        <div>
+          <h2>피클 채팅으로 보내기</h2>
+          <p>채팅창에서 말하거나 글로 보내면 빠릿이 이 영농일지에 바로 기록해요.</p>
+        </div>
+        <a class="chat-link" href="prompt:포도밭 영농일지 기록해 줘">💬 피클 채팅으로 보내기</a>
+      </section>
+    </section>
+  </main>
 </div>
 
-<!-- 본문 -->
-<div class="content">
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <div class="card">
-    <div class="card-label">오늘 할 일</div>
-    <div id="tasks-area"><div class="empty">불러오는 중...</div></div>
-  </div>
+<noscript><p style="padding:20px;color:#C6CFE3">이 대시보드는 자바스크립트가 필요합니다.</p></noscript>
 
-  <div class="card" id="weather-card">
-    <div class="card-label">오늘 기상 · 충남 부여</div>
-    <div class="empty">불러오는 중...</div>
-  </div>
+<script>
+const FARM_DATA = {"meta":{"farm":"솔이숲농장","region":"충남 부여","updated":"2026-12-16","trees":528,"zones":12,"moji":8585,"avgLenAll":1.95,"weatherCount":18386,"weatherPeriod":"2026-01-01 ~ 2026-12-17","buns":6846,"forecastKg":2452.26,"actualKg":1240,"actualRate":50.6,"processedKg":302,"discardedKg":910.26,"baseLogs":156,"existingLogs":115,"addedLogs":41},"dist":{"n":422,"u":79,"w":25,"x":2},"zones":[{"id":"h1-1","sid":"하우스1동_1번","short":"1-1","name":"하우스 1동 1열","kind":"하우스","age":"4년생","trees_count":47,"moji":807,"avgLen":1.85,"buns":607,"forecastKg":212.45,"actualKg":122,"st":[35,8,4,0],"diag":"가지 2.8m 세력 강함. 1.5송이 착과 시도 및 수세 조절 권장."},{"id":"h1-2","sid":"하우스1동_2번","short":"1-2","name":"하우스 1동 2열","kind":"하우스","age":"4년생","trees_count":49,"moji":818,"avgLen":1.66,"buns":598,"forecastKg":209.3,"actualKg":114,"st":[40,5,4,0],"diag":"밀식 구간(결과지 28개). 1송이 엄수. 통풍 불량 및 착색 지연 주의."},{"id":"h1-3","sid":"하우스1동_3번","short":"1-3","name":"하우스 1동 3열","kind":"하우스","age":"4년생","trees_count":52,"moji":783,"avgLen":2.18,"buns":764,"forecastKg":267.4,"actualKg":160,"st":[42,6,4,0],"diag":"가지 2.3m 세력 우수. 잎 18장 확보 시 1.5송이(2송이 혼용) 전략 가능."},{"id":"h2-1","sid":"하우스2동_1번","short":"2-1","name":"하우스 2동 1열","kind":"하우스","age":"4년생","trees_count":46,"moji":744,"avgLen":1.62,"buns":721,"forecastKg":252.35,"actualKg":152,"st":[43,0,2,1],"diag":"신규 조성 구역 세력 확장기. 1송이 착과로 나무 틀 잡기 우선."},{"id":"h2-2","sid":"하우스2동_2번","short":"2-2","name":"하우스 2동 2열","kind":"하우스","age":"4년생","trees_count":46,"moji":765,"avgLen":1.63,"buns":535,"forecastKg":187.25,"actualKg":106,"st":[44,0,2,0],"diag":"가지 길이 1.8m 미달 시 무착과 권장. 수관 점유율 확대 집중."},{"id":"h2-3","sid":"하우스2동_3번","short":"2-3","name":"하우스 2동 3열","kind":"하우스","age":"4년생","trees_count":45,"moji":802,"avgLen":1.8,"buns":611,"forecastKg":213.85,"actualKg":126,"st":[44,0,1,0],"diag":"1동 대비 관수 10% 증량하여 신초 신장 유도."},{"id":"n1","sid":"노지 1번","short":"노지1","name":"노지 1번","kind":"노지","age":"11년생","trees_count":44,"moji":735,"avgLen":2.1,"buns":599,"forecastKg":227.62,"actualKg":105,"st":[29,13,2,0],"diag":"11년생 성목. 가지 3m 확보. 고품질 다수확 가능군. 2송이 혼용 권장."},{"id":"n2","sid":"노지 2번","short":"노지2","name":"노지 2번","kind":"노지","age":"11년생","trees_count":45,"moji":692,"avgLen":1.97,"buns":611,"forecastKg":213.85,"actualKg":92,"st":[37,6,1,1],"diag":"세력 약화(가지 1m 내외). 올해는 1송이만 달고 수세 회복에 집중."},{"id":"n3","sid":"노지 3번","short":"노지3","name":"노지 3번","kind":"노지","age":"11년생","trees_count":44,"moji":718,"avgLen":2.1,"buns":598,"forecastKg":227.24,"actualKg":102,"st":[29,13,2,0],"diag":"표준 세력. 1모지 1송이(380g) 고수 시 최상급 당도 확보 예상."},{"id":"n4","sid":"노지 4번","short":"노지4","name":"노지 4번","kind":"노지","age":"11년생","trees_count":43,"moji":679,"avgLen":2.13,"buns":527,"forecastKg":184.45,"actualKg":66,"st":[28,15,0,0],"diag":"결과모지 밀도 높음. 도장지 조기 제거 및 광 환경 개선 필수."},{"id":"n5","sid":"노지 5번","short":"노지5","name":"노지 5번","kind":"노지","age":"11년생","trees_count":44,"moji":642,"avgLen":2.02,"buns":562,"forecastKg":213.56,"actualKg":80,"st":[33,9,2,0],"diag":"수세 우수 구역. GDD 1,100도 도달 전 선행 착색 관리 필요."},{"id":"n6","sid":"노지 6번","short":"노지6","name":"노지 6번","kind":"노지","age":"11년생","trees_count":23,"moji":400,"avgLen":2.75,"buns":113,"forecastKg":42.94,"actualKg":15,"st":[18,4,1,0],"diag":"성목 안정기. 하반기 EC 조절 위해 관수량 정밀 제어 대상."}],"trees":{"h1-1":[[1,17,2,0],[2,14,1.9,0],[3,20,2,0],[4,23,2.1,0],[5,17,1.7,0],[6,24,2.2,0],[7,18,1.7,0],[8,12,1.6,0],[9,20,1.8,0],[10,17,1.8,0],[11,16,1.8,0],[12,28,3,1],[13,15,1.2,0],[14,15,1.7,0],[15,14,1.8,0],[16,11,1.2,0],[17,9,1,2],[18,13,1.6,0],[19,22,2.1,0],[20,17,1.6,0],[21,21,2.3,1],[22,23,2.7,1],[23,16,1.9,0],[24,11,4,1],[25,17,1.8,0],[26,18,1.6,0],[27,26,2.4,1],[28,17,1.7,0],[29,14,1.1,2],[30,21,1.8,0],[31,12,1.1,2],[32,15,1.7,0],[33,18,1.9,0],[34,16,1.6,0],[35,15,1.5,0],[36,14,1.4,0],[37,19,2,0],[38,9,1.4,0],[39,13,1.4,0],[40,17,2.1,0],[41,14,1.6,0],[42,16,1.9,0],[43,27,2.8,1],[44,28,2.8,1],[45,14,1.3,0],[46,8,0.5,2],[47,26,2.7,1]],"h1-2":[[1,15,1.8,0],[2,15,1.8,0],[3,19,2,0],[4,23,1.9,0],[5,18,1.9,0],[6,13,1.4,0],[7,16,1.5,0],[8,13,1.3,0],[9,14,1.5,0],[10,14,1.3,0],[11,19,2,0],[12,13,1.4,0],[13,18,1.8,0],[14,18,1.6,0],[15,21,1.8,0],[16,22,2.3,1],[17,18,1.7,0],[18,13,1.4,0],[19,13,1.4,0],[20,15,1.6,0],[21,15,1.3,0],[22,15,1.1,2],[23,4,0.5,2],[24,18,1.8,0],[25,21,2,0],[26,14,1.3,0],[27,20,2.1,0],[28,19,2,0],[29,16,1.6,0],[30,21,1.8,0],[31,14,1.4,0],[32,22,2.3,1],[33,12,1.5,0],[34,21,1.9,0],[35,14,1.5,0],[36,14,1.4,0],[37,11,0.9,2],[38,15,1.5,0],[39,19,2.1,0],[40,16,1.5,0],[41,20,2.2,0],[42,15,1.7,0],[43,24,2.4,1],[44,27,2.6,1],[45,18,1.5,0],[46,7,0.6,2],[47,23,2.5,1],[48,18,1.4,0],[49,15,1.7,0]],"h1-3":[[1,19,2.1,0],[2,14,1.8,0],[3,19,1.8,0],[4,12,1.1,2],[5,12,14,1],[6,14,1.7,0],[7,13,1.5,0],[8,13,1.6,0],[9,12,1.6,0],[10,13,1.6,0],[11,18,1.9,0],[12,14,1.6,0],[13,14,1.7,0],[14,14,1.6,0],[15,14,1.4,0],[16,17,2,0],[17,13,1.4,0],[18,13,16,1],[19,17,1.9,0],[20,14,1.5,0],[21,14,1.8,0],[22,15,1.6,0],[23,16,1.7,0],[24,15,1.6,0],[25,13,1.6,0],[26,15,1.7,0],[27,14,1.5,0],[28,16,1.8,0],[29,9,1.4,0],[30,22,2.3,1],[31,9,0.9,2],[32,16,1.5,0],[33,12,1.3,0],[34,16,1.9,0],[35,10,1.5,0],[36,12,1.1,2],[37,13,1.5,0],[38,17,1.9,0],[39,15,1.7,0],[40,13,1.7,0],[41,20,2.3,1],[42,22,2.4,1],[43,13,1.5,0],[44,26,2.9,1],[45,14,1.1,2],[46,16,1.6,0],[47,21,1.8,0],[48,14,1.3,0],[49,16,1.7,0],[50,17,1.8,0],[51,21,1.9,0],[52,12,1.3,0]],"h2-1":[[1,14,1.8,0],[2,16,1.7,0],[3,17,1.8,0],[4,19,1.8,0],[5,13,1.4,0],[6,17,1.6,0],[7,18,1.6,0],[8,15,1.7,0],[9,19,1.8,0],[10,17,1.5,0],[11,17,1.8,0],[12,15,1.6,0],[13,20,1.9,0],[14,17,1.8,0],[15,17,1.6,0],[16,17,1.8,0],[17,14,1.6,0],[18,17,1.7,0],[19,16,1.7,0],[20,15,1.7,0],[21,14,1.3,0],[22,9,1,2],[23,16,1.5,0],[24,20,1.8,0],[25,15,1.5,0],[26,17,1.8,0],[27,18,1.7,0],[28,16,1.1,2],[29,19,1.6,0],[30,18,1.7,0],[31,17,1.8,0],[32,17,1.6,0],[33,16,1.5,0],[34,16,1.5,0],[35,16,1.8,0],[36,0,0,3],[37,17,1.7,0],[38,17,1.7,0],[39,20,1.6,0],[40,17,1.7,0],[41,16,1.8,0],[42,17,1.8,0],[43,15,1.8,0],[44,19,2,0],[45,17,1.8,0],[46,15,1.7,0]],"h2-2":[[1,17,1.7,0],[2,16,1.7,0],[3,17,1.8,0],[4,21,1.8,0],[5,18,1.7,0],[6,19,1.5,0],[7,16,1.7,0],[8,17,1.6,0],[9,18,1.6,0],[10,17,1.5,0],[11,17,1.6,0],[12,15,1.5,0],[13,18,1.6,0],[14,16,1.6,0],[15,15,1.5,0],[16,18,1.9,0],[17,16,1.6,0],[18,16,1.7,0],[19,18,1.6,0],[20,17,1.4,0],[21,19,1.8,0],[22,7,0.6,2],[23,17,1.6,0],[24,21,1.9,0],[25,17,1.6,0],[26,15,1.8,0],[27,15,1.6,0],[28,21,2,0],[29,11,1.3,0],[30,18,1.8,0],[31,20,1.8,0],[32,13,1.5,0],[33,17,1.8,0],[34,15,1.7,0],[35,19,1.7,0],[36,15,1.5,0],[37,15,1.4,0],[38,14,1.5,0],[39,20,2.1,0],[40,13,1.5,0],[41,17,1.9,0],[42,17,1.5,0],[43,19,1.6,0],[44,16,1.9,0],[45,19,1.9,0],[46,13,1.1,2]],"h2-3":[[1,16,1.8,0],[2,20,1.9,0],[3,22,1.8,0],[4,17,1.8,0],[5,18,1.9,0],[6,20,2,0],[7,16,1.6,0],[8,21,2,0],[9,15,1.7,0],[10,18,1.9,0],[11,20,1.9,0],[12,15,1.7,0],[13,18,1.9,0],[14,13,1.6,0],[15,17,1.9,0],[16,17,1.9,0],[17,19,1.9,0],[18,17,1.5,0],[19,22,1.9,0],[20,21,1.9,0],[21,10,0.9,2],[22,22,2.1,0],[23,16,1.8,0],[24,19,1.8,0],[25,17,1.7,0],[26,16,1.8,0],[27,18,1.7,0],[28,17,1.9,0],[29,16,1.9,0],[30,23,1.9,0],[31,16,1.7,0],[32,19,1.9,0],[33,18,1.7,0],[34,22,2,0],[35,15,1.7,0],[36,17,1.9,0],[37,16,1.8,0],[38,19,1.8,0],[39,18,1.7,0],[40,17,1.8,0],[41,19,2.1,0],[42,21,1.6,0],[43,16,2,0],[44,17,1.7,0],[45,16,1.5,0]],"n1":[[1,10,1.1,2],[2,15,2.1,0],[3,18,2.2,0],[4,15,2.3,1],[5,8,0.8,2],[6,18,1.8,0],[7,14,2.1,0],[8,18,2.5,1],[9,16,1.8,0],[10,17,2.5,1],[11,16,1.9,0],[12,16,2.4,1],[13,17,2.2,0],[14,17,2.2,0],[15,17,2,0],[16,21,2.7,1],[17,18,2.2,0],[18,15,2,0],[19,20,2,0],[20,17,2.3,1],[21,19,1.9,0],[22,12,1.6,0],[23,11,1.5,0],[24,20,2.4,1],[25,17,1.8,0],[26,21,2.4,1],[27,14,2.2,0],[28,18,2.2,0],[29,13,2,0],[30,18,2.1,0],[31,19,2.3,1],[32,18,2.2,0],[33,14,2,0],[34,20,2.2,0],[35,16,2.1,0],[36,17,2.2,0],[37,18,2.2,0],[38,19,2.2,0],[39,17,2.3,1],[40,20,2.3,1],[41,21,2.3,1],[42,17,2.2,0],[43,21,2.6,1],[44,12,1.9,0]],"n2":[[1,null,null,3],[2,15,1.9,0],[3,13,1.6,0],[4,20,2.1,0],[5,15,1.9,0],[6,17,2.4,1],[7,16,2.1,0],[8,19,2,0],[9,18,2.1,0],[10,17,2,0],[11,20,2,0],[12,15,1.9,0],[13,16,2,0],[14,18,2.1,0],[15,15,1.9,0],[16,19,2.5,1],[17,19,2.1,0],[18,14,2,0],[19,21,2.5,1],[20,13,1.8,0],[21,17,1.9,0],[22,10,1.4,0],[23,10,1.6,0],[24,7,0.8,2],[25,11,1.5,0],[26,17,2.1,0],[27,15,2.4,1],[28,12,2,0],[29,20,2.1,0],[30,15,2.2,0],[31,12,1.6,0],[32,16,2.2,0],[33,17,2,0],[34,16,2.2,0],[35,16,1.9,0],[36,17,1.9,0],[37,15,2,0],[38,14,1.8,0],[39,19,2.2,0],[40,14,1.7,0],[41,16,2.4,1],[42,16,2,0],[43,21,2.5,1],[44,14,1.6,0],[45,15,1.8,0]],"n3":[[1,13,1.5,0],[2,12,1.7,0],[3,19,2.3,1],[4,21,2.4,1],[5,16,2.1,0],[6,19,2.1,0],[7,16,2.1,0],[8,19,2.2,0],[9,19,2.5,1],[10,17,2.1,0],[11,18,2.2,0],[12,20,2.5,1],[13,17,2.2,0],[14,15,2.2,0],[15,16,2.2,0],[16,19,2.1,0],[17,17,2.3,1],[18,20,2.1,0],[19,17,2.2,0],[20,19,2.4,1],[21,18,2.2,0],[22,9,1,2],[23,19,2.4,1],[24,13,1.6,0],[25,11,1.1,2],[26,14,1.8,0],[27,15,2.2,0],[28,18,2.1,0],[29,19,2.6,1],[30,14,2.1,0],[31,17,2.1,0],[32,15,1.9,0],[33,19,2.6,1],[34,17,2.3,1],[35,16,2.2,0],[36,15,2,0],[37,16,2.3,1],[38,19,2.4,1],[39,16,2,0],[40,17,2.2,0],[41,18,2.1,0],[42,15,1.8,0],[43,19,2.4,1],[44,null,1.5,0]],"n4":[[1,11,1.5,0],[2,15,1.8,0],[3,18,2.1,0],[4,20,2.3,1],[5,14,2.2,0],[6,20,2.2,0],[7,13,1.6,0],[8,19,2.5,1],[9,20,2.1,0],[10,16,2.3,1],[11,16,2.1,0],[12,16,2.1,0],[13,16,2.4,1],[14,17,2.3,1],[15,16,2.3,1],[16,16,2.2,0],[17,18,2.3,1],[18,13,2.2,0],[19,16,2.3,1],[20,16,2.2,0],[21,13,2,0],[22,10,1.3,0],[23,14,2.3,1],[24,18,2.5,1],[25,15,2.2,0],[26,13,2.3,1],[27,13,2.3,1],[28,14,2,0],[29,16,2.1,0],[30,14,2.1,0],[31,17,2.1,0],[32,18,2.1,0],[33,17,2.1,0],[34,16,2.2,0],[35,19,2,0],[36,17,2.3,1],[37,17,2.2,0],[38,20,2.5,1],[39,17,2.2,0],[40,16,2.2,0],[41,19,2.3,1],[42,14,1.7,0],[43,6,1.4,0]],"n5":[[1,12,1.5,0],[2,16,2,0],[3,13,2.1,0],[4,16,2.3,1],[5,16,2,0],[6,14,2,0],[7,15,2.2,0],[8,17,2.1,0],[9,15,2.2,0],[10,15,2.1,0],[11,13,1.9,0],[12,16,2.3,1],[13,16,2.3,1],[14,13,2.1,0],[15,18,2.2,0],[16,15,2.2,0],[17,15,2.2,0],[18,16,2.1,0],[19,12,1.7,0],[20,14,2.3,1],[21,16,2.2,0],[22,5,1.1,2],[23,14,2.1,0],[24,15,2.2,0],[25,13,1.9,0],[26,16,2.2,0],[27,20,2.7,1],[28,10,1.2,0],[29,16,2.4,1],[30,17,2.4,1],[31,16,2.4,1],[32,4,0.8,2],[33,22,1.8,0],[34,12,1.6,0],[35,18,2.2,0],[36,13,2.1,0],[37,18,2.3,1],[38,17,2.2,0],[39,15,2.2,0],[40,16,1.8,0],[41,12,2,0],[42,16,2.1,0],[43,13,1.8,0],[44,11,1.3,0]],"n6":[[1,7,1.1,2],[2,18,2,0],[3,19,2.1,0],[4,16,2,0],[5,16,2.3,1],[6,22,2.1,0],[7,21,2,0],[8,17,1.9,0],[9,21,2.2,0],[10,19,19,1],[11,21,1.9,0],[12,21,2,0],[13,20,2.1,0],[14,21,2.2,0],[15,18,2.1,0],[16,24,2.2,0],[17,12,2,0],[18,14,2.2,0],[19,14,2,0],[20,17,2.4,1],[21,18,2.4,1],[22,11,1.5,0],[23,13,1.6,0]]},"special":{"h1-1|1":{"note":"앞 라인 시작"},"h1-1|23":{"note":"뒷 라인 시작"},"h1-1|27":{"var":"샤인머스캣","note":"26~27번 가운데 1년생 캠벨 보식"},"h1-1|28":{"note":"27~28번 가운데 1년생 캠벨 보식"},"h1-1|38":{"var":"샤인머스캣","note":"37~38번 가운데 1년생 캠벨 보식"},"h1-1|41":{"var":"샤인머스캣"},"h1-1|43":{"var":"샤인머스캣","note":"42~43번 가운데 1년생 캠벨 보식"},"h1-1|44":{"var":"샤인머스캣"},"h1-1|45":{"note":"44~45번 가운데 1년생 캠벨 보식"},"h1-2|1":{"note":"앞 라인 시작"},"h1-2|25":{"note":"뒷 라인 시작"},"h1-2|33":{"note":"양쪽끝 2개씩 겹침"},"h1-2|42":{"note":"41~42번 가운데 1년생 캠벨 보식"},"h1-2|46":{"note":"3년생 캠벨"},"h1-3|1":{"note":"앞 라인 시작"},"h1-3|26":{"note":"뒷 라인 시작"},"h1-3|35":{"note":"34~35번 가운데 1년생 캠벨 보식"},"h1-3|45":{"note":"3년생 캠벨"},"h2-1|1":{"note":"앞 라인 시작"},"h2-1|23":{"note":"뒷 라인 시작"},"h2-1|36":{"note":"1년생 캠벨, 열매 없음"},"h2-2|1":{"note":"앞 라인 시작"},"h2-2|23":{"note":"뒷 라인 시작"},"h2-3|1":{"note":"앞 라인 시작","graft":"메가블랙_흑포도, 조생종"},"h2-3|3":{"graft":"낭만홍옌_적포도"},"h2-3|5":{"graft":"레드클라렛_적포도"},"h2-3|7":{"graft":"캔디 클라렛_청포도"},"h2-3|9":{"graft":"마이하트_적포도"},"h2-3|11":{"graft":"슈팅스타_청포도"},"h2-3|13":{"graft":"뉴써틴_청포도"},"h2-3|15":{"graft":"쥬얼머스캣_청포도"},"h2-3|17":{"graft":"BK씨들레스_흑포도"},"h2-3|19":{"graft":"오로라블랙_흑포도, 거봉타입"},"h2-3|21":{"graft":"아즈마씨즈쿠_흑포도, 거봉타입"},"h2-3|22":{"note":"뒷 라인 시작","graft":"자옥_흑포도, 거봉"},"h2-3|42":{"note":"3년생 캠벨"},"n1|1":{"note":"앞 라인 시작"},"n1|24":{"note":"뒷 라인 시작"},"n2|24":{"note":"뒷 라인 시작"},"n3|1":{"note":"앞 라인 시작"},"n3|23":{"note":"뒷 라인 시작"},"n4|23":{"note":"뒷 라인 시작"},"n5|1":{"note":"앞 라인 시작"},"n5|23":{"note":"뒷 라인 시작"},"n6|1":{"note":"앞 라인 시작"},"n6|17":{"note":"뒷 라인 시작"}},"logs":[{"d":"2026-03-06","c":"관수","z":"","t":"하우스 포도 물주기 1.5톤 2동","s":"farmmorning","id":"b001","k":1},{"d":"2026-03-07","c":"관수","z":"","t":"하우스 포도 물주기 5톤 2동","s":"farmmorning","id":"b002","k":2},{"d":"2026-03-09","c":"관수","z":"","t":"포도 하우스 관수 3동 4동 각 1.5톤씩. 포도 가지 파쇄(노지+하우스 전체). 하우스 이파리 정리","s":"farmmorning","id":"b003","k":3},{"d":"2026-03-11","c":"관수","z":"","t":"캠벨 포도 관수 3동 4동 가운데줄 2톤씩. 양배추 관수 2톤","s":"farmmorning","id":"b004","k":4},{"d":"2026-03-22","c":"관수","z":"","t":"캠벨 하우스 1동 2동 5톤 관수. 캠벨 노지 조피작업 4번줄 완료 5번줄 50%","s":"farmmorning","id":"b005","k":5},{"d":"2026-03-23","c":"관수","z":"","t":"캠벨 1,2동 하우스 관수 3톤. 캠벨 노지 조피작업 완료. 쌈채소 관수 2톤","s":"farmmorning","id":"b006","k":6},{"d":"2026-03-27","c":"관수","z":"","t":"양배추 관수 1.5톤 10:00. 캠벨 하우스 1동 2동 관수 360평기준 오전 2.5톤 오후 5톤","s":"farmmorning","id":"b007","k":7},{"d":"2026-03-29","c":"관수","z":"","t":"캠벨 하우스 1동 2동 5톤 관수. 캠벨 하우스 노지 5톤 관수","s":"farmmorning","id":"b008","k":8},{"d":"2026-03-30","c":"관수","z":"","t":"캠벨 하우스 노지 관수 오전 5톤+오후 5톤","s":"farmmorning","id":"b009","k":9},{"d":"2026-04-06","c":"관수","z":"","t":"시설 관주 2톤 3줄 08:30~. 양쪽시설 가운데 1동 좌측면 비 안맞은 곳","s":"farmmorning","id":"b010","k":10},{"d":"2026-03-06","c":"관수","z":"","t":"하우스 포도 물주기 1.5톤 2동","s":"farmmorning","id":"b011","k":11},{"d":"2026-03-07","c":"관수","z":"","t":"하우스 포도 물주기 5톤 2동","s":"farmmorning","id":"b012","k":12},{"d":"2026-03-09","c":"관수","z":"","t":"포도 하우스 관수 3동 4동 각 1.5톤씩. 포도 가지 파쇄(노지+하우스 전체). 하우스 이파리 정리","s":"farmmorning","id":"b013","k":13},{"d":"2026-03-11","c":"관수","z":"","t":"캠벨 포도 관수 3동 4동 가운데줄 2톤씩. 양배추 관수 2톤","s":"farmmorning","id":"b014","k":14},{"d":"2026-03-22","c":"관수","z":"","t":"캠벨 하우스 1동 2동 5톤 관수. 캠벨 노지 조피작업 4번줄 완료 5번줄 50%","s":"farmmorning","id":"b015","k":15},{"d":"2026-03-23","c":"관수","z":"","t":"캠벨 1,2동 하우스 관수 3톤. 캠벨 노지 조피작업 완료. 쌈채소 관수 2톤","s":"farmmorning","id":"b016","k":16},{"d":"2026-03-27","c":"관수","z":"","t":"양배추 관수 1.5톤 10:00. 캠벨 하우스 1동 2동 관수 360평기준 오전 2.5톤 오후 5톤","s":"farmmorning","id":"b017","k":17},{"d":"2026-03-29","c":"관수","z":"","t":"캠벨 하우스 1동 2동 5톤 관수. 캠벨 하우스 노지 5톤 관수","s":"farmmorning","id":"b018","k":18},{"d":"2026-03-30","c":"관수","z":"","t":"캠벨 하우스 노지 관수 오전 5톤+오후 5톤","s":"farmmorning","id":"b019","k":19},{"d":"2026-04-06","c":"관수","z":"","t":"시설 관주 2톤 3줄 08:30~. 양쪽시설 가운데 1동 좌측면 비 안맞은 곳","s":"farmmorning","id":"b020","k":20},{"d":"2026-04-17","c":"관수","z":"1동","t":"1동 · 2톤 · 점적","s":"claude","id":"b021","k":21},{"d":"2026-04-13","c":"관수","z":"1동2번줄,2동2번줄,2동3번줄","t":"1동2번줄,2동2번줄,2동3번줄 · 7톤 · 점적 · 뒷쪽부분마름상태","s":"claude","id":"b022","k":22},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 상태","s":"claude","id":"b023","k":23},{"d":"2026-05-12","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b024","k":24},{"d":"2026-05-26","c":"관수","z":"","t":"노지 물고이는 바깥쪽","s":"claude","id":"b025","k":25},{"d":"2026-05-26","c":"관수","z":"","t":"물고이는 바깥쪽 자리","s":"claude","id":"b026","k":26},{"d":"2026-06-05","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b027","k":27},{"d":"2026-04-19","c":"관수","z":"","t":"물이 고이는 바깥쪽","s":"claude","id":"b028","k":28},{"d":"2026-04-19","c":"관수","z":"","t":"물고임","s":"claude","id":"b029","k":29},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b030","k":30},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 바깥쪽 자리","s":"claude","id":"b031","k":31},{"d":"2026-07-09","c":"관수","z":"","t":"물고임","s":"claude","id":"b032","k":32},{"d":"2026-07-10","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b033","k":33},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b034","k":34},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 상태","s":"claude","id":"b035","k":35},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b036","k":36},{"d":"2026-07-12","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b037","k":37},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 상태","s":"claude","id":"b038","k":38},{"d":"2026-07-14","c":"관수","z":"","t":"물고임","s":"claude","id":"b039","k":39},{"d":"2026-07-14","c":"관수","z":"","t":"물고이는 현상 발생","s":"claude","id":"b040","k":40},{"d":"2026-07-15","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b041","k":41},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 바깥쪽 자리","s":"claude","id":"b042","k":42},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b043","k":43},{"d":"2026-07-17","c":"관수","z":"","t":"노지물고이는바깥쪽","s":"claude","id":"b044","k":44},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b045","k":45},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 현상 발생","s":"claude","id":"b046","k":46},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 현상 발생","s":"claude","id":"b047","k":47},{"d":"2026-11-10","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b048","k":48},{"d":"2026-11-10","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b049","k":49},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b050","k":50},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b051","k":51},{"d":"2026-04-06","c":"생육","z":"","t":"신초신장기 · 잎상태 전반적 양호, 3번줄 2주 잎끝 황화 의심 · 추가 관찰 필요 · (내부 22, 습도 75)","s":"claude","id":"b052","k":52},{"d":"2026-03-14","c":"생육","z":"","t":"정식 1년생 포도 접목묘 식재. 랑만홍옌 1주, 메가블랙(캠벨615) 1주 · (내부 5.2)","s":"farmmorning","id":"b053","k":53},{"d":"2026-04-12","c":"생육","z":"","t":"휴면기 · 토양수분+절단면곰팡이 토양 적습~약건조 경계. 관수 내일로 연기. 전정 절단면 곳곳 검은 곰팡이 발견. 일비현상 수액 부패균 번식 추정. 유황자재 살포 완료 · 친환경 석회보르도 도포 고려","s":"claude","id":"b054","k":54},{"d":"2026-03-14","c":"생육","z":"","t":"정식 1년생 포도 접목묘 식재. 랑만홍옌 1주, 메가블랙(캠벨615) 1주 · (내부 5.2)","s":"farmmorning","id":"b055","k":55},{"d":"2026-04-12","c":"생육","z":"하우스1동앞/중간/뒤 하우스2동중간/앞 노지앞/중간/뒤","t":"발아기 · 신초발아상태 전체 1cm 내외 부풀음. 하우스5개체 노지3개체. 발아기 진입 확인 · 첫 샘플 측정 기록","s":"claude","id":"b056","k":56},{"d":"2026-04-17","c":"생육","z":"1동","t":"잎색 진하고 좋음 · (내부 28, 습도 65)","s":"claude","id":"b057","k":57},{"d":"2026-04-18","c":"생육","z":"","t":"초생재배시작후완료","s":"claude","id":"b058","k":58},{"d":"2026-05-14","c":"생육","z":"","t":"예초 실시, 하우스2차 완료, 노지비가림1차","s":"claude","id":"b059","k":59},{"d":"2026-04-12","c":"생육","z":"","t":"휴면기 · 토양수분+절단면곰팡이 토양 적습~약건조 경계. 관수 내일로 연기. 전정 절단면 곳곳 검은 곰팡이 발견. 일비현상 수액 부패균 번식 추정. 유황자재 살포 완료 · 친환경 석회보르도 도포 고려","s":"claude","id":"b060","k":60},{"d":"2026-07-11","c":"생육","z":"","t":"예초, 하우스2차완료, 노지비가림1차, 물고이는바깥쪽자리, 잡초무성","s":"claude","id":"b061","k":61},{"d":"2026-07-14","c":"생육","z":"","t":"예초 완료","s":"claude","id":"b062","k":62},{"d":"2026-03-25","c":"시비","z":"","t":"엽면시비 20L. 팜쓰리160ml+키토나이스플러스20ml","s":"farmmorning","id":"b063","k":63},{"d":"2026-03-25","c":"시비","z":"","t":"엽면시비 20L. 팜쓰리160ml+키토나이스플러스20ml","s":"farmmorning","id":"b064","k":64},{"d":"2026-04-12","c":"방제","z":"","t":"균방제 · 모두싹(나라바이오) 유황자재 살포. 공시-3-6-016. 주성분 황15%+항진균미생물추출물. 일비현상 절단면 곰팡이 예방. 하우스+노지 전체. 희석 20L당 40ml. 총 70L 사용(140ml).","s":"farmmorning","id":"b065","k":65},{"d":"2026-04-15","c":"방제","z":"","t":"방조망설치 하우스1동2동상단측창 설치완료","s":"claude","id":"b066","k":66},{"d":"2026-04-19","c":"방제","z":"","t":"하우스 예초 완료","s":"claude","id":"b067","k":67},{"d":"2026-05-26","c":"방제","z":"","t":"예초 실시, 하우스 2차 완료, 노지 비가림 1차","s":"claude","id":"b068","k":68},{"d":"2026-04-12","c":"방제","z":"","t":"유황자재 · 일비현상 곰팡이 예방 연하게 살포","s":"claude","id":"b069","k":69},{"d":"2026-04-19","c":"방제","z":"","t":"예초 실시","s":"claude","id":"b070","k":70},{"d":"2026-04-19","c":"방제","z":"","t":"예초 실시","s":"claude","id":"b071","k":71},{"d":"2026-04-19","c":"방제","z":"","t":"예초 작업","s":"claude","id":"b072","k":72},{"d":"2026-07-15","c":"방제","z":"","t":"예초 실시","s":"claude","id":"b073","k":73},{"d":"2026-04-19","c":"방제","z":"","t":"예초 실시","s":"claude","id":"b074","k":74},{"d":"2026-04-19","c":"방제","z":"","t":"예초 작업 수행","s":"claude","id":"b075","k":75},{"d":"2026-04-19","c":"방제","z":"","t":"예초 실시","s":"claude","id":"b076","k":76},{"d":"2026-04-12","c":"병해","z":"온실 곳곳","t":"전지작업_절단면 부패 곰팡이 · 온실 곳곳 · 심도 경 · 20% · 다싹_유황자재 살포 · 석회보르도 도포 추가 고려","s":"claude","id":"b077","k":77},{"d":"2026-04-14","c":"병해","z":"","t":"방조망설치 · 가설치추후보수","s":"claude","id":"b078","k":78},{"d":"2026-04-18","c":"병해","z":"","t":"하우스 예초","s":"claude","id":"b079","k":79},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽, 수로 부근","t":"초생재배중, 잡초관리 철저 · 노지 바깥쪽, 수로 부근 · 노지 예초 · 잡초 무성","s":"claude","id":"b080","k":80},{"d":"2026-05-12","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초 완료, 비가림 1차 완료 · 잡초 무성","s":"claude","id":"b081","k":81},{"d":"2026-05-12","c":"병해","z":"","t":"예초 하우스2차완료, 노지비가림1차, 물고이는바깥쪽자리 잡초무성","s":"claude","id":"b082","k":82},{"d":"2026-05-14","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 물고이는 현상, 잡초 무성","s":"claude","id":"b083","k":83},{"d":"2026-05-20","c":"병해","z":"","t":"예초 하우스2차완료, 노지비가림1차, 물고이는바깥쪽자리잡초무성","s":"claude","id":"b084","k":84},{"d":"2026-05-20","c":"병해","z":"","t":"예초 완료, 하우스2차 완료, 노지비가림1차, 물고이는 바깥쪽 자리, 잡초무성","s":"claude","id":"b085","k":85},{"d":"2026-05-26","c":"병해","z":"노지","t":"노지 · 잡초 무성","s":"claude","id":"b086","k":86},{"d":"2026-05-26","c":"병해","z":"노지","t":"노지 · 예초, 하우스2차완료, 노지비가림1차 · 잡초무성","s":"claude","id":"b087","k":87},{"d":"2026-06-05","c":"병해","z":"","t":"예초, 하우스2차완료, 노지비가림1차 · 잡초무성","s":"claude","id":"b088","k":88},{"d":"2026-04-19","c":"병해","z":"","t":"물고이는 바깥쪽자리 잡초무성","s":"claude","id":"b089","k":89},{"d":"2026-06-14","c":"병해","z":"","t":"예초 하우스2차완료 노지비가림1차 물고이는바깥쪽자리 잡초무성","s":"claude","id":"b090","k":90},{"d":"2026-04-12","c":"병해","z":"온실 곳곳","t":"절단면부패곰팡이 · 온실 곳곳 · 심도 경 · 20% · 유황자재 살포 · 석회보르도 도포 추가 고려","s":"claude","id":"b091","k":91},{"d":"2026-04-19","c":"병해","z":"","t":"예초, 하우스2차완료, 노지비가림1차 · 잡초무성","s":"claude","id":"b092","k":92},{"d":"2026-04-19","c":"병해","z":"노지비가림바깥쪽","t":"노지비가림바깥쪽 · 예초, 비가림 시공 · 잡초무성","s":"claude","id":"b093","k":93},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 잡초 무성","s":"claude","id":"b094","k":94},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 잡초 무성","s":"claude","id":"b095","k":95},{"d":"2026-07-09","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초 · 잡초무성","s":"claude","id":"b096","k":96},{"d":"2026-07-10","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초 실시, 비가림 1차 완료 · 잡초 무성","s":"claude","id":"b097","k":97},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초, 비가림 1차 완료 · 잡초 무성","s":"claude","id":"b098","k":98},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초 · 잡초 무성","s":"claude","id":"b099","k":99},{"d":"2026-04-19","c":"병해","z":"","t":"예초, 하우스2차 완료, 노지비가림1차 · 잡초무성","s":"claude","id":"b100","k":100},{"d":"2026-07-12","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초, 비가림 1차 완료 · 잡초 무성","s":"claude","id":"b101","k":101},{"d":"2026-04-19","c":"병해","z":"바깥쪽자리","t":"바깥쪽자리 · 잡초무성","s":"claude","id":"b102","k":102},{"d":"2026-07-14","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초, 비가림 1차 완료 · 잡초무성","s":"claude","id":"b103","k":103},{"d":"2026-07-14","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 잡초 무성","s":"claude","id":"b104","k":104},{"d":"2026-07-15","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 잡초 무성","s":"claude","id":"b105","k":105},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 잡초 무성","s":"claude","id":"b106","k":106},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초, 비가림 1차 완료 · 잡초 무성","s":"claude","id":"b107","k":107},{"d":"2026-07-17","c":"병해","z":"노지","t":"노지 · 예초 · 잡초무성","s":"claude","id":"b108","k":108},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초, 비가림 1차 완료 · 잡초 무성","s":"claude","id":"b109","k":109},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 잡초 무성","s":"claude","id":"b110","k":110},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 잡초 무성","s":"claude","id":"b111","k":111},{"d":"2026-11-10","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초, 비가림 1차 · 잡초무성","s":"claude","id":"b112","k":112},{"d":"2026-11-10","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초, 비가림 1차 완료 · 잡초 무성","s":"claude","id":"b113","k":113},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초, 비가림 1차 완료 · 잡초 무성","s":"claude","id":"b114","k":114},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초, 비가림 1차 완료 · 잡초 무성","s":"claude","id":"b115","k":115},{"d":"2026-07-22","c":"관수","z":"하우스 1동 2열 · 노지 4번","t":"착색 지연 구역(하우스 1동 2열·노지 4번) 물줄임 시작. 주 2회 2.5톤 → 1.4톤으로 40% 감량. 밀식으로 통풍이 나빠 봉지 안 습도부터 낮추는 목적","s":"빠릿 텍스트","rx":"관수 줄임 기록 저장. 다음 관수 전에 토양 수분(적습)과 봉지 안 습도를 먼저 확인하세요.","b":1,"id":"b116","k":116},{"d":"2026-07-25","c":"관수","z":"하우스 1동 3열 · 하우스 2동 3열","t":"착색 순조로운 구역(1동 3열·2동 3열)은 기존대로 2.5톤 유지. 2동 3열은 1동 대비 10% 증량 지시대로 유지","s":"빠릿 음성메모","rx":"관수 기록 저장. 관수량은 토양 수분과 착색 상태를 보고 다음 날 조정하세요.","b":1,"id":"b117","k":117},{"d":"2026-07-30","c":"관수","z":"하우스 전체","t":"폭염(33~36도) 대응 이른 아침 관수로 전환. 06:30 이전 완료하고 낮 관수는 중단","s":"빠릿 음성메모","rx":"폭염 대응 관수 기록 저장. 이른 아침·해질 무렵으로 나누고 낮 관수는 피하세요.","b":1,"id":"b118","k":118},{"d":"2026-08-06","c":"관수","z":"노지 1~5번","t":"노지 폭염 건조 대응 3톤 관수. 노지 5번 선행 착색 구간은 오전·저녁 2회로 나눠 분산","s":"빠릿 텍스트","rx":"폭염 대응 관수 기록 저장. 이른 아침·해질 무렵으로 나누고 낮 관수는 피하세요.","b":1,"id":"b119","k":119},{"d":"2026-08-18","c":"관수","z":"하우스 1동 2열","t":"장마 후 과습 구역 배수로 점검. 1동 2열 물고임 자리 흙 수분 확인 후 관수를 0.8톤으로 추가 감량","s":"빠릿 음성메모","rx":"관수 줄임 기록 저장. 다음 관수 전에 토양 수분(적습)과 봉지 안 습도를 먼저 확인하세요. 1동 2열은 밀식(결과모지 28개)으로 착색이 7~10일 지연 — 관수 40% 감량을 유지하고 봉지 아래 잎 2~3장을 제거하세요.","b":1,"id":"b120","k":120},{"d":"2026-08-25","c":"관수","z":"하우스 전체","t":"수확기 진입, 수확 전 단수 시작. 하우스 관수를 1.2톤으로 줄여 당도 상승 유도","s":"빠릿 음성메모","rx":"관수 줄임 기록 저장. 다음 관수 전에 토양 수분(적습)과 봉지 안 습도를 먼저 확인하세요.","b":1,"id":"b121","k":121},{"d":"2026-09-03","c":"관수","z":"노지 4~6번","t":"노지 4~6번 수확 전 완전 단수(4일차). 9/1 강우(38mm) 이후 추가 관수는 보류","s":"빠릿 텍스트","rx":"관수 줄임 기록 저장. 다음 관수 전에 토양 수분(적습)과 봉지 안 습도를 먼저 확인하세요.","b":1,"id":"b122","k":122},{"d":"2026-09-28","c":"관수","z":"전 구역","t":"수확 종료 후 수세 회복 관수 4톤. 내년 예비지와 하우스 토양 수분 회복 목적","s":"빠릿 텍스트","rx":"관수 기록 저장. 관수량은 토양 수분과 착색 상태를 보고 다음 날 조정하세요.","b":1,"id":"b123","k":123},{"d":"2026-07-24","c":"생육","z":"하우스 1동 3열","t":"하우스 1동 3열 착색 가장 빠름(30~40%). 1동 2열·노지 4번은 10% 미만으로 7~10일 지연","s":"빠릿 음성메모","rx":"생육·봉지 점검 기록 저장. 착색 지연 구역은 관수 40% 감량, 봉지 이탈·파손은 그날 재채움하세요. 1동 3열은 착색이 가장 빠른 구역 — 당도 13.5°Brix 이상이면 수확을 앞당겨도 좋습니다.","b":1,"id":"b124","k":124},{"d":"2026-07-31","c":"생육","z":"하우스 전체 · 노지 1~6번","t":"하우스 평균 45%, 노지 25%. 세력이 약한 노지 2번은 착색도 느림","s":"빠릿 텍스트","rx":"생육·봉지 점검 기록 저장. 착색 지연 구역은 관수 40% 감량, 봉지 이탈·파손은 그날 재채움하세요.","b":1,"id":"b125","k":125},{"d":"2026-08-07","c":"생육","z":"하우스 6구역 · 노지 6구역","t":"전 구역 봉지 점검. 이탈 23송이·파손 11송이 재채움. 조류 쪼임 의심 6송이는 따로 표시","s":"빠릿 음성메모","rx":"생육·봉지 점검 기록 저장. 착색 지연 구역은 관수 40% 감량, 봉지 이탈·파손은 그날 재채움하세요.","b":1,"id":"b126","k":126},{"d":"2026-08-14","c":"생육","z":"하우스 1동 2열","t":"1동 2열 착색 60%로 여전히 지연. 봉지 아래쪽 잎 2~3장 제거해 광 노출 확대","s":"빠릿 텍스트","rx":"생육·봉지 점검 기록 저장. 착색 지연 구역은 관수 40% 감량, 봉지 이탈·파손은 그날 재채움하세요. 1동 2열은 밀식(결과모지 28개)으로 착색이 7~10일 지연 — 관수 40% 감량을 유지하고 봉지 아래 잎 2~3장을 제거하세요.","b":1,"id":"b127","k":127},{"d":"2026-08-21","c":"생육","z":"전 구역","t":"하우스 거의 완료. 노지 4번 밀식 구간만 70%로 늦음. 8/28 강우 예보로 하우스 수확 앞당김 검토","s":"빠릿 음성메모","rx":"생육·봉지 점검 기록 저장. 착색 지연 구역은 관수 40% 감량, 봉지 이탈·파손은 그날 재채움하세요.","b":1,"id":"b128","k":128},{"d":"2026-08-31","c":"생육","z":"하우스 6구역","t":"하우스 수확 개시 전 봉지 해체 점검. 병해·열과로 빠진 송이를 제외하면 상품 가능 62% 추정","s":"빠릿 텍스트","rx":"생육·봉지 점검 기록 저장. 착색 지연 구역은 관수 40% 감량, 봉지 이탈·파손은 그날 재채움하세요.","b":1,"id":"b129","k":129},{"d":"2026-09-03","c":"생육","z":"노지 4~6번","t":"노지 봉지 해체. 8/29~9/1 강우(누적 96mm)로 열과·갈색무늬병 확산. 상품 가능 42% 추정","s":"빠릿 음성메모","rx":"생육·봉지 점검 기록 저장. 착색 지연 구역은 관수 40% 감량, 봉지 이탈·파손은 그날 재채움하세요.","b":1,"id":"b130","k":130},{"d":"2026-09-17","c":"생육","z":"노지 1~6번","t":"노지 마지막 구역(노지 6번) 수확 마감. 봉지 6,846송이 전량 손대기 완료","s":"빠릿 음성메모","rx":"생육·봉지 점검 기록 저장. 착색 지연 구역은 관수 40% 감량, 봉지 이탈·파손은 그날 재채움하세요.","b":1,"id":"b131","k":131},{"d":"2026-09-29","c":"생육","z":"하우스 1동 2열","t":"수확 후 하우스 잔가지 정리·수세 점검. 내년 결과모지 확보를 위해 하우스 1동 2열 도장지 정리 완료","s":"빠릿 텍스트","rx":"생육·봉지 점검 기록 저장. 착색 지연 구역은 관수 40% 감량, 봉지 이탈·파손은 그날 재채움하세요. 1동 2열은 밀식(결과모지 28개)으로 착색이 7~10일 지연 — 관수 40% 감량을 유지하고 봉지 아래 잎 2~3장을 제거하세요.","b":1,"id":"b132","k":132},{"d":"2026-07-23","c":"방제","z":"","t":"장마 후 첫 재살포. 7/20~22 강우(누적 82mm) 뒤 하우스+노지 전체 유황자재 살포. 무농약 인증 자재만 사용","s":"빠릿 음성메모","rx":"방제 기록 저장. 무농약 자재는 수확·출하 일정과 충돌이 없어요. 강우 뒤 48시간 안 재살포, 기온 30°C 이상 낮 살포는 피하세요.","b":1,"id":"b133","k":133},{"d":"2026-08-03","c":"방제","z":"","t":"폭염 구간이라 엽면살포는 일몰 후(19:30)에 실시. 키토나이스플러스 180L","s":"빠릿 텍스트","rx":"방제 기록 저장. 무농약 자재는 수확·출하 일정과 충돌이 없어요. 강우 뒤 48시간 안 재살포, 기온 30°C 이상 낮 살포는 피하세요.","b":1,"id":"b134","k":134},{"d":"2026-08-16","c":"방제","z":"","t":"8/13~15 강우(누적 64mm) 후 재살포. 노지 4번 열과·병반 확인 구역에 집중 살포","s":"빠릿 음성메모","rx":"방제 기록 저장. 사용한 자재의 안전사용기준(safe_days)을 확인하고 수확일과 간격을 꼭 지키세요.","b":1,"id":"b135","k":135},{"d":"2026-08-22","c":"방제","z":"","t":"장마철 마무리 석회보르도액 살포. 하우스 2동 3열과 노지 바깥쪽 위주","s":"빠릿 텍스트","rx":"방제 기록 저장. 무농약 자재는 수확·출하 일정과 충돌이 없어요. 강우 뒤 48시간 안 재살포, 기온 30°C 이상 낮 살포는 피하세요.","b":1,"id":"b136","k":136},{"d":"2026-09-02","c":"방제","z":"","t":"8/29~9/1 강우(누적 96mm) 직후 48시간 안에 노지 전 구역 재살포. 무농약 자재라 수확 일정과 충돌 없음","s":"빠릿 음성메모","rx":"방제 기록 저장. 무농약 자재는 수확·출하 일정과 충돌이 없어요. 강우 뒤 48시간 안 재살포, 기온 30°C 이상 낮 살포는 피하세요.","b":1,"id":"b137","k":137},{"d":"2026-09-20","c":"방제","z":"","t":"남은 엽면 자재로 수확 후 수세 회복 살포. 노지 4~6번 위주","s":"빠릿 텍스트","rx":"방제 기록 저장. 사용한 자재의 안전사용기준(safe_days)을 확인하고 수확일과 간격을 꼭 지키세요.","b":1,"id":"b138","k":138},{"d":"2026-07-28","c":"병해","z":"노지 4번 바깥쪽","t":"잎 3~4장에 갈색 반점. 장마 후 과습한 바깥쪽 자리에서 발생. 7/23 방제 후 경과 관찰","s":"빠릿 음성메모","rx":"병해 대응: 이환된 송이·잎은 즉시 떼어내고 유황자재를 살포하세요. 노지 4~6번은 선별 기준을 더 높여요.","b":1,"id":"b139","k":139},{"d":"2026-08-10","c":"병해","z":"노지 1~5번","t":"장마 후 수분 급변으로 열과 발생. 노지 4번이 가장 많고 하우스는 관수 조절로 1% 미만","s":"빠릿 텍스트","rx":"병해 대응: 이환된 송이·잎은 즉시 떼어내고 유황자재를 살포하세요. 노지 4~6번은 선별 기준을 더 높여요.","b":1,"id":"b140","k":140},{"d":"2026-08-19","c":"병해","z":"하우스 1동 2열 · 노지 4번","t":"봉지를 쪼린 자리 6송이 확인. 방조망 이탈부 보수 완료","s":"빠릿 음성메모","rx":"병해 대응: 이환된 송이·잎은 즉시 떼어내고 유황자재를 살포하세요. 노지 4~6번은 선별 기준을 더 높여요.","b":1,"id":"b141","k":141},{"d":"2026-09-02","c":"병해","z":"노지 4~6번","t":"8/29~9/1 강우(누적 96mm) 후 확산. 노지 6번 바깥쪽 집중. 상품률 하락의 주 원인","s":"빠릿 텍스트","rx":"병해 대응: 이환된 송이·잎은 즉시 떼어내고 유황자재를 살포하세요. 노지 4~6번은 선별 기준을 더 높여요.","b":1,"id":"b142","k":142},{"d":"2026-09-10","c":"병해","z":"노지 2번 · 노지 4번","t":"수확 중 열과 송이 추가 확인. 세력이 약한 노지 2번 나무에서 많음","s":"빠릿 음성메모","rx":"병해 대응: 이환된 송이·잎은 즉시 떼어내고 유황자재를 살포하세요. 노지 4~6번은 선별 기준을 더 높여요.","b":1,"id":"b143","k":143},{"d":"2026-09-22","c":"병해","z":"전 구역","t":"최종 선별 결과: 병해·열과 폐기 910.26kg(37.1%), 가공·가정용 302kg(12.3%), 상품 1,240kg(50.6%)","s":"빠릿 텍스트","rx":"병해 대응: 이환된 송이·잎은 즉시 떼어내고 유황자재를 살포하세요. 노지 4~6번은 선별 기준을 더 높여요.","b":1,"id":"b144","k":144},{"d":"2026-07-26","c":"시비","z":"하우스 1동 2열 · 노지 4번","t":"착색 지연 구역 엽면시비 20L. 팜쓰리 160ml + 키토나이스플러스 20ml + 황산가리 200g(당도·착색 보조). 일몰 후 살포","s":"빠릿 텍스트","rx":"시비 기록 저장. 착색기 이후 질소는 빼고 황산가리·칼슘 위주로 일몰 후 엽면시비, 수확 후엔 완숙퇴비를 보충하세요.","b":1,"id":"b145","k":145},{"d":"2026-08-12","c":"시비","z":"하우스 6구역 · 노지 1~5번","t":"수확 전 마지막 추비. 황산가리 12kg 관주. 질소는 제외하고 수세 유지·착색 우선","s":"빠릿 음성메모","rx":"시비 기록 저장. 착색기 이후 질소는 빼고 황산가리·칼슘 위주로 일몰 후 엽면시비, 수확 후엔 완숙퇴비를 보충하세요.","b":1,"id":"b146","k":146},{"d":"2026-09-26","c":"시비","z":"전 구역","t":"수확 후 완숙퇴비 800kg 전면 살포. 내년 도장지 억제와 토양 유기물 보충 목적","s":"빠릿 음성메모","rx":"시비 기록 저장. 착색기 이후 질소는 빼고 황산가리·칼슘 위주로 일몰 후 엽면시비, 수확 후엔 완숙퇴비를 보충하세요.","b":1,"id":"b147","k":147},{"d":"2026-08-22","c":"수확","z":"하우스 1동 3열","t":"수확 전 당도 1차 측정. 하우스 1동 3열 13.8°Brix로 가장 높음. 출하 기준 13.5°Brix 충족","s":"빠릿 음성메모","rx":"당도 13.8°Brix — 출하 기준(13.5) 충족. 3kg 박스 선별·출하를 진행하세요. 1동 3열은 착색이 가장 빠른 구역 — 당도 13.5°Brix 이상이면 수확을 앞당겨도 좋습니다.","b":1,"id":"b148","k":148},{"d":"2026-08-26","c":"수확","z":"하우스 1동 2열","t":"착색 지연 구역(하우스 1동 2열) 12.4°Brix. 8/28 강우 예보 때문에 8/27 수확 강행 결정","s":"빠릿 텍스트","rx":"당도 12.4°Brix — 출하 기준(13.5)에 조금 못 미쳐요. 착색 대기 또는 가공·가정용으로 분류하세요. 1동 2열은 밀식(결과모지 28개)으로 착색이 7~10일 지연 — 관수 40% 감량을 유지하고 봉지 아래 잎 2~3장을 제거하세요.","b":1,"id":"b149","k":149},{"d":"2026-08-27","c":"수확","z":"하우스 1동 3열","t":"하우스 첫 수확. 1동 3열 봉지 764송이 중 상품 160kg 수확","s":"빠릿 음성메모","rx":"당도 14.1°Brix — 출하 기준(13.5) 충족. 3kg 박스 선별·출하를 진행하세요. 1동 3열은 착색이 가장 빠른 구역 — 당도 13.5°Brix 이상이면 수확을 앞당겨도 좋습니다.","b":1,"id":"b150","k":150},{"d":"2026-09-05","c":"수확","z":"하우스 전체","t":"하우스 6구역 수확 완료(누적). 봉지 3,836송이 → 상품 780kg, 예상 1,342.6kg의 58%","s":"빠릿 텍스트","rx":"당도 13.9°Brix — 출하 기준(13.5) 충족. 3kg 박스 선별·출하를 진행하세요.","b":1,"id":"b151","k":151},{"d":"2026-09-06","c":"수확","z":"노지 1~3번","t":"노지 수확 전 당도 측정. 노지 1번 13.6·노지 3번 13.9°Brix로 기준 충족, 노지 2번은 12.8°Brix","s":"빠릿 음성메모","rx":"당도 13.6°Brix — 출하 기준(13.5) 충족. 3kg 박스 선별·출하를 진행하세요.","b":1,"id":"b152","k":152},{"d":"2026-09-08","c":"수확","z":"노지 1~3번","t":"노지 1~3번 수확. 봉지 1,808송이 → 상품 299kg (노지 1번 105·2번 92·3번 102kg)","s":"빠릿 텍스트","rx":"당도 13.4°Brix — 출하 기준(13.5)에 조금 못 미쳐요. 착색 대기 또는 가공·가정용으로 분류하세요.","b":1,"id":"b153","k":153},{"d":"2026-09-16","c":"수확","z":"노지 4~6번","t":"노지 4~6번 수확 마무리. 봉지 1,202송이 → 상품 161kg (노지 4번 66·5번 80·6번 15kg). 당도는 노지 6번이 14.8°Brix로 최고","s":"빠릿 음성메모","rx":"당도 14.8°Brix — 출하 기준(13.5) 충족. 3kg 박스 선별·출하를 진행하세요.","b":1,"id":"b154","k":154},{"d":"2026-09-22","c":"수확","z":"전 구역","t":"최종 선별 집계. 봉지 6,846송이·예상 2,452.26kg 중 상품 1,240kg(50.6%), 가공·가정용 302kg(12.3%), 병해·열과 폐기 910.26kg(37.1%)","s":"빠릿 텍스트","rx":"수확·선별 기록 저장. 예상 2,452kg 중 상품 1,240kg(50.6%)이 기준입니다. 누적 상품량으로 관리하세요.","b":1,"id":"b155","k":155},{"d":"2026-09-24","c":"수확","z":"전 구역","t":"상품 1,240kg을 3kg 박스 413박스로 출하 완료(직거래·로컬푸드·스마트스토어 분산). 가공용 302kg은 주스·가정용","s":"빠릿 음성메모","rx":"수확·선별 기록 저장. 예상 2,452kg 중 상품 1,240kg(50.6%)이 기준입니다. 누적 상품량으로 관리하세요.","b":1,"id":"b156","k":156}]};
+</script>
+<script>
+(function(){
+  'use strict';
+  var D = FARM_DATA;
+  var LS_KEY = 'soli_farm_added_logs';
+  var SEASON_YEAR = 2026;
+  var CATS = ['관수','생육','방제','병해','시비','수확'];
+  var CAT_CLASS = {관수:'irr', 생육:'grow', 방제:'prot', 병해:'dis', 시비:'fer', 수확:'harv'};
+  var CAT_ICON = {관수:'💧', 생육:'🌱', 방제:'🛡️', 병해:'⚠️', 시비:'🧪', 수확:'🍇'};
+  var ST_TEXT = ['정상','우수','경고','미판정'];
+  var ST_CLASS = ['st-0','st-1','st-2','st-3'];
+  var ST_RX = ['표준 세력 · 1모지 1송이 유지','세력 강함 · 1.5~2송이로 수세 조절','세력 약함 · 1송이 엄수 + 추비·수세 회복','미판정 · 현장 재조사 필요'];
+  var ZONE_HINT = {
+    '하우스 1동 1열': '1동 1열은 가지 2.8m로 세력이 강한 구역 — 1.5송이 착과로 수세를 조절하세요',
+    '하우스 1동 2열': '1동 2열은 밀식(결과모지 28개)으로 착색이 7~10일 지연 — 관수 40% 감량을 유지하고 봉지 아래 잎 2~3장을 제거하세요',
+    '하우스 1동 3열': '1동 3열은 착색이 가장 빠른 구역 — 당도 13.5°Brix 이상이면 수확을 앞당겨도 좋습니다',
+    '하우스 2동 1열': '2동 1열은 신규 조성 구역 — 수세 확장기라 1송이 착과로 나무 틀 잡기를 우선하세요',
+    '하우스 2동 2열': '2동 2열은 가지 1.8m 미달 나무가 있어 수관 점유율 확대가 우선입니다',
+    '하우스 2동 3열': '2동 3열은 1동 대비 관수 10% 증량 구간 — 신초 신장을 유도하세요',
+    '노지 1번': '노지 1번은 11년생 성목 — 2송이 혼용도 가능한 고품질 다수확 구역입니다',
+    '노지 2번': '노지 2번은 세력 약화 구역 — 1송이 엄수하고 수세 회복에 집중하세요',
+    '노지 3번': '노지 3번은 표준 세력 — 1모지 1송이(380g) 고수로 최상급 당도를 노리세요',
+    '노지 4번': '노지 4번은 결과모지 밀도가 높아 도장지 조기 제거와 광 환경 개선이 필수입니다',
+    '노지 5번': '노지 5번은 수세 우수 구역 — GDD 1,100도 도달 전 선행 착색을 관리하세요',
+    '노지 6번': '노지 6번은 성목 안정기 — 하반기 EC 조절을 위한 정밀 관수 대상입니다'
+  };
 
-  <div class="card" id="gdd-card">
-    <div class="card-label">적산온도</div>
-    <div class="empty">불러오는 중...</div>
-  </div>
+  var state = {tab:'overview', metric:'forecast', zone:'h1-3', prescZone:'h1-3', prescStatus:'all', logMonth:'all', logCat:'all', logQuery:'', src:'빠릿 음성메모', flashId:null};
+  var addedLogs = [];
+  var ZONE = {};
+  for (var zi = 0; zi < D.zones.length; zi++) { ZONE[D.zones[zi].id] = D.zones[zi]; }
 
-  <div class="card" id="harvest-card" style="display:none">
-    <div class="card-label">수확량 예측</div>
-  </div>
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function fmt(n){ return Number(n).toLocaleString('ko-KR'); }
 
-  <div class="card" id="water-card">
-    <div class="card-label">관수 현황</div>
-    <div class="empty">불러오는 중...</div>
-  </div>
+  /* =========================================================
+     메모 파서 (순수 함수 · DOM 없어도 동작)
+     ========================================================= */
+  var CAT_PATTERNS = [
+    ['관수', [[/관수/,4],[/관주/,4],[/물\s*주기/,4],[/물\s*\d+(?:\.\d+)?\s*(?:톤|L|리터|ℓ)/,4],[/물\s*(?:을|를)?\s*(?:줬|주었|줌|주고|주세요|줘)/,4],[/단수/,4],[/점적/,2],[/급수/,4]]],
+    ['수확', [[/수확/,4],[/당도/,3],[/브릭스|brix/i,3],[/선별/,4],[/출하/,4],[/상품/,2],[/박스/,2]]],
+    ['방제', [[/방제/,4],[/살포/,3],[/유황/,4],[/모두싹/,4],[/보르도/,4],[/키토나이스/,4],[/팜쓰리/,4],[/농약/,4],[/자재/,1]]],
+    ['시비', [[/시비/,4],[/비료/,4],[/퇴비/,4],[/추비/,4],[/황산가리/,4],[/웃거름/,4],[/칼슘/,2]]],
+    ['병해', [[/병해/,4],[/병반/,3],[/열과/,3],[/갈색무늬/,3],[/탄저/,3],[/새눈무늬/,3],[/곰팡이/,3],[/썩/,2],[/조류/,2],[/피해/,1]]],
+    ['생육', [[/생육/,4],[/착색/,2],[/봉지/,2],[/점검/,1],[/신초/,2],[/세력/,2],[/수세/,2],[/착과/,2],[/새순/,2],[/생장/,2]]]
+  ];
 
-  <div class="card" id="safety-card">
-    <div class="card-label">방제 이력</div>
-    <div class="empty">불러오는 중...</div>
-  </div>
+  function parseCategory(text){
+    var bestCat = '생육', bestScore = 0;
+    for (var i = 0; i < CAT_PATTERNS.length; i++){
+      var cat = CAT_PATTERNS[i][0], rules = CAT_PATTERNS[i][1], s = 0;
+      for (var j = 0; j < rules.length; j++){
+        if (rules[j][0].test(text)) s += rules[j][1];
+      }
+      if (s > bestScore){ bestScore = s; bestCat = cat; }
+    }
+    return bestCat;
+  }
 
-  <div class="card" id="disease-card">
-    <div class="card-label">병해 경보</div>
-    <div class="empty">불러오는 중...</div>
-  </div>
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
 
-</div>
+  function parseDate(text, fallbackDate){
+    var m, now = new Date();
+    m = text.match(/(20\d{2})\s*[-.\/년]\s*(\d{1,2})\s*[-.\/월]\s*(\d{1,2})\s*일?/);
+    if (m) return m[1] + '-' + pad2(parseInt(m[2], 10)) + '-' + pad2(parseInt(m[3], 10));
+    m = text.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
+    if (m) return SEASON_YEAR + '-' + pad2(parseInt(m[1], 10)) + '-' + pad2(parseInt(m[2], 10));
+    m = text.match(/(?:^|[^0-9.])(\d{1,2})\s*\/\s*(\d{1,2})(?![0-9])/);
+    if (m) return SEASON_YEAR + '-' + pad2(parseInt(m[1], 10)) + '-' + pad2(parseInt(m[2], 10));
+    if (/오늘|지금|방금/.test(text)) return now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
+    if (/그저께|그제/.test(text)){ var d2 = new Date(now.getTime()); d2.setDate(d2.getDate() - 2); return d2.getFullYear() + '-' + pad2(d2.getMonth() + 1) + '-' + pad2(d2.getDate()); }
+    if (/어제/.test(text)){ var d1 = new Date(now.getTime()); d1.setDate(d1.getDate() - 1); return d1.getFullYear() + '-' + pad2(d1.getMonth() + 1) + '-' + pad2(d1.getDate()); }
+    if (fallbackDate) return fallbackDate;
+    return now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
+  }
 
-<script src="/js/config.js"></script>
-<script src="/js/weather.js"></script>
-<script src="/js/gdd.js"></script>
-<script src="/js/water.js"></script>
-<script src="/js/pest.js"></script>
-<script src="/js/tasks.js"></script>
-<script src="/js/main.js"></script>
+  function parseZone(text){
+    var m;
+    m = text.match(/하우스\s*([12])\s*동\s*([123])\s*(?:열|번)/);
+    if (m) return '하우스 ' + m[1] + '동 ' + m[2] + '열';
+    m = text.match(/([12])\s*동\s*([123])\s*(?:열|번)/);
+    if (m) return '하우스 ' + m[1] + '동 ' + m[2] + '열';
+    m = text.match(/하우스\s*([12])\s*동/);
+    if (m) return '하우스 ' + m[1] + '동 전체';
+    m = text.match(/노지\s*([1-6])\s*[~\-]\s*([1-6])\s*번/);
+    if (m) return '노지 ' + m[1] + '~' + m[2] + '번';
+    m = text.match(/노지\s*([1-6])\s*(?:번)?(?![0-9])/);
+    if (m) return '노지 ' + m[1] + '번';
+    if (/하우스\s*(?:전체|전\s*구역|모두|일괄)/.test(text)) return '하우스 전체';
+    if (/노지\s*(?:전체|전\s*구역|모두|일괄)/.test(text)) return '노지 전체';
+    if (/전\s*구역|전체|밭\s*전체|농장\s*전체|모든\s*구역/.test(text)) return '전 구역';
+    if (/하우스/.test(text)) return '하우스 전체';
+    if (/노지/.test(text)) return '노지 전체';
+    return '구역 미지정';
+  }
+
+  function parseNums(text){
+    var out = [], seen = {}, m;
+    var re = /(\d+(?:\.\d+)?)\s*°?\s*(?:brix|브릭스)/gi;
+    while ((m = re.exec(text)) !== null){
+      var b = m[1] + '°Brix';
+      if (!seen[b]){ seen[b] = 1; out.push(b); }
+    }
+    re = /당도\s*(\d+(?:\.\d+)?)/g;
+    while ((m = re.exec(text)) !== null){
+      var b2 = m[1] + '°Brix';
+      if (!seen[b2]){ seen[b2] = 1; out.push(b2); }
+    }
+    re = /(\d+(?:\.\d+)?)\s*(톤|리터|L|ℓ|kg|킬로|송이|박스|봉지|포기|포|개|주|장|%|mm)(?![a-zA-Z])/g;
+    while ((m = re.exec(text)) !== null){
+      var u = m[1] + m[2];
+      if (!seen[u]){ seen[u] = 1; out.push(u); }
+    }
+    re = /(\d+(?:\.\d+)?)\s*m(?![a-zA-Z])/g;
+    while ((m = re.exec(text)) !== null){
+      var mm = m[1] + 'm';
+      if (!seen[mm]){ seen[mm] = 1; out.push(mm); }
+    }
+    return out;
+  }
+
+  function parseBrix(text){
+    var mb = text.match(/(\d+(?:\.\d+)?)\s*°?\s*(?:brix|브릭스)/i) || text.match(/당도\s*(\d+(?:\.\d+)?)/);
+    return mb ? parseFloat(mb[1]) : null;
+  }
+
+  function genRx(cat, zone, text, brix){
+    var eco = /무농약|친환경|유황|모두싹|보르도|키토나이스|팜쓰리|탄산칼슘|석회/.test(text);
+    var hint = ZONE_HINT[zone] || '';
+    var main;
+    if (cat === '관수'){
+      if (/줄|감량|단수|줄여|줄였/.test(text)) main = '관수 줄임 기록 저장. 다음 관수 전에 토양 수분(적습)과 봉지 안 습도를 먼저 확인하세요.';
+      else if (/폭염|고온|3[3-6]/.test(text)) main = '폭염 대응 관수 기록 저장. 이른 아침·해질 무렵으로 나누고 낮 관수는 피하세요.';
+      else main = '관수 기록 저장. 관수량은 토양 수분과 착색 상태를 보고 다음 날 조정하세요.';
+    } else if (cat === '생육'){
+      main = '생육·봉지 점검 기록 저장. 착색 지연 구역은 관수 40% 감량, 봉지 이탈·파손은 그날 재채움하세요.';
+    } else if (cat === '방제'){
+      main = eco
+        ? '방제 기록 저장. 무농약 자재는 수확·출하 일정과 충돌이 없어요. 강우 뒤 48시간 안 재살포, 기온 30°C 이상 낮 살포는 피하세요.'
+        : '방제 기록 저장. 사용한 자재의 안전사용기준(safe_days)을 확인하고 수확일과 간격을 꼭 지키세요.';
+    } else if (cat === '병해'){
+      main = '병해 대응: 이환된 송이·잎은 즉시 떼어내고 유황자재를 살포하세요. 노지 4~6번은 선별 기준을 더 높여요.';
+    } else if (cat === '시비'){
+      main = '시비 기록 저장. 착색기 이후 질소는 빼고 황산가리·칼슘 위주로 일몰 후 엽면시비, 수확 후엔 완숙퇴비를 보충하세요.';
+    } else {
+      if (brix !== null && brix !== undefined){
+        if (brix >= 13.5) main = '당도 ' + brix + '°Brix — 출하 기준(13.5) 충족. 3kg 박스 선별·출하를 진행하세요.';
+        else main = '당도 ' + brix + '°Brix — 출하 기준(13.5)에 조금 못 미쳐요. 착색 대기 또는 가공·가정용으로 분류하세요.';
+      } else {
+        main = '수확·선별 기록 저장. 예상 2,452kg 중 상품 1,240kg(50.6%)이 기준입니다. 누적 상품량으로 관리하세요.';
+      }
+    }
+    return hint ? (main + ' ' + hint + '.') : main;
+  }
+
+  function parseMemo(text, fallbackDate){
+    var c = parseCategory(text);
+    var z = parseZone(text);
+    var d = parseDate(text, fallbackDate);
+    var nums = parseNums(text);
+    var brix = parseBrix(text);
+    var rx = genRx(c, z, text, brix);
+    return {c:c, z:z, d:d, nums:nums, brix:brix, rx:rx};
+  }
+
+  /* =========================================================
+     저장 (localStorage: soli_farm_added_logs 하나만 사용)
+     ========================================================= */
+  function loadAdded(){
+    try {
+      var raw = window.localStorage.getItem(LS_KEY);
+      if (!raw) return;
+      var arr = JSON.parse(raw);
+      if (Object.prototype.toString.call(arr) === '[object Array]'){
+        addedLogs = arr.filter(function(x){ return x && x.d && x.c && x.t; });
+      }
+    } catch (e) { addedLogs = []; }
+  }
+  function saveAdded(){
+    try { window.localStorage.setItem(LS_KEY, JSON.stringify(addedLogs)); } catch (e) {}
+  }
+
+  /* =========================================================
+     탭
+     ========================================================= */
+  function switchTab(name){
+    state.tab = name;
+    var btns = document.querySelectorAll('.tab-btn');
+    for (var i = 0; i < btns.length; i++){
+      var on = btns[i].getAttribute('data-tab') === name;
+      btns[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      btns[i].classList.toggle('active', on);
+    }
+    var panels = document.querySelectorAll('.panel');
+    for (var j = 0; j < panels.length; j++){
+      panels[j].classList.toggle('active', panels[j].id === 'panel-' + name);
+    }
+    window.scrollTo(0, 0);
+  }
+
+  /* =========================================================
+     종합 탭
+     ========================================================= */
+  function renderKPI(){
+    var total = D.meta.baseLogs + addedLogs.length;
+    $('kpiLogs').innerHTML = fmt(total) + '<span class="unit">건</span>';
+    var sub = '기존 ' + D.meta.existingLogs + ' · 수확기 보강 ' + D.meta.addedLogs;
+    if (addedLogs.length) sub += ' · 내 기록 +' + addedLogs.length;
+    $('kpiLogsSub').textContent = sub;
+    $('insightSub').textContent = '전수조사 · 기상 ' + fmt(D.meta.weatherCount) + '건 · 영농일지 ' + fmt(total) + '건';
+    var ls = '1~9월 · 기존 ' + D.meta.existingLogs + ' + 수확기 보강 ' + D.meta.addedLogs + ' = ' + fmt(total) + '건';
+    if (addedLogs.length) ls += ' (내 기록 ' + addedLogs.length + '건 포함)';
+    $('logSub').textContent = ls;
+    if (D.meta.avgLenAll && $('avgLenAll')) $('avgLenAll').innerHTML = D.meta.avgLenAll.toFixed(2) + '<small>m</small>';
+  }
+
+  function renderChart(){
+    var W = 720, H = 312, ml = 44, mr = 12, mt = 30, mb = 50, gap = 18;
+    var slot = (W - ml - mr - gap) / 12;
+    var plotH = H - mt - mb;
+    var baseY = mt + plotH;
+    var isF = state.metric === 'forecast';
+    var yMax = isF ? 300 : 200;
+    var ticks = isF ? [0, 100, 200, 300] : [0, 50, 100, 150, 200];
+    var s = '';
+    s += '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="12구역 수확량 막대 차트">';
+    s += '<defs>';
+    s += '<linearGradient id="gForecast" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B79CFF"/><stop offset="1" stop-color="#6D4AE6"/></linearGradient>';
+    s += '<linearGradient id="gActual" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6EE7B7"/><stop offset="1" stop-color="#0F9F7A"/></linearGradient>';
+    s += '<linearGradient id="gLen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DD3FC"/><stop offset="1" stop-color="#0E7490"/></linearGradient>';
+    s += '</defs>';
+    for (var t = 0; t < ticks.length; t++){
+      var y = baseY - (ticks[t] / yMax) * plotH;
+      s += '<line x1="' + ml + '" y1="' + y + '" x2="' + (W - mr) + '" y2="' + y + '" stroke="rgba(255,255,255,' + (ticks[t] === 0 ? '0.17' : '0.06') + ')" stroke-width="1"/>';
+      s += '<text x="' + (ml - 8) + '" y="' + (y + 3.5) + '" text-anchor="end" font-size="10.5" fill="#64708B" font-family="JetBrains Mono, monospace">' + ticks[t] + '</text>';
+    }
+    s += '<text x="' + (ml + slot * 3) + '" y="15" text-anchor="middle" font-size="12" font-weight="700" fill="#C4B5FD">하우스 1·2동</text>';
+    s += '<text x="' + (ml + slot * 6 + gap + slot * 3) + '" y="15" text-anchor="middle" font-size="12" font-weight="700" fill="#6EE7B7">노지 1~6번</text>';
+    s += '<line x1="' + (ml + slot * 6 + gap / 2) + '" y1="' + (mt - 10) + '" x2="' + (ml + slot * 6 + gap / 2) + '" y2="' + (H - 16) + '" stroke="rgba(255,255,255,0.10)" stroke-dasharray="3 4"/>';
+    var mainFill = isF ? 'url(#gForecast)' : 'url(#gActual)';
+    for (var i = 0; i < D.zones.length; i++){
+      var z = D.zones[i];
+      var x0 = ml + i * slot + (i >= 6 ? gap : 0);
+      var cx = x0 + slot / 2;
+      var val = isF ? z.forecastKg : z.actualKg;
+      var mh = Math.max(3, (val / yMax) * plotH);
+      var lh = Math.max(3, (z.avgLen / 3.0) * plotH);
+      var sel = state.zone === z.id;
+      var valTxt = isF ? String(Math.round(z.forecastKg)) : String(z.actualKg);
+      s += '<g class="zbar' + (sel ? ' sel' : '') + '" data-z="' + z.id + '" tabindex="0" role="button" aria-label="' + esc(z.name) + ' ' + (isF ? '예상 ' + z.forecastKg + '킬로그램' : '실제 상품 ' + z.actualKg + '킬로그램') + '">';
+      s += '<title>' + esc(z.name) + ' · ' + (isF ? '예상 ' + z.forecastKg + 'kg' : '상품 ' + z.actualKg + 'kg') + ' · 평균 가지 ' + z.avgLen + 'm</title>';
+      if (sel) s += '<rect x="' + (x0 + 2) + '" y="' + (mt - 8) + '" width="' + (slot - 4) + '" height="' + (plotH + 12) + '" rx="10" fill="rgba(139,92,246,0.13)" stroke="rgba(167,139,250,0.5)"/>';
+      s += '<rect class="bar-main" x="' + (cx - 13) + '" y="' + (baseY - mh) + '" width="20" height="' + mh + '" rx="5" fill="' + mainFill + '"/>';
+      s += '<rect class="bar-len" x="' + (cx + 6) + '" y="' + (baseY - lh) + '" width="8" height="' + lh + '" rx="3" fill="url(#gLen)" opacity="0.94"/>';
+      s += '<text x="' + cx + '" y="' + (baseY - mh - 6) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#EEF2FF" font-family="JetBrains Mono, monospace">' + valTxt + '</text>';
+      s += '<text x="' + cx + '" y="' + (baseY + 18) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#D6DDF0">' + esc(z.short) + '</text>';
+      s += '<text x="' + cx + '" y="' + (baseY + 32) + '" text-anchor="middle" font-size="9.5" fill="#64708B">' + esc(z.kind) + '</text>';
+      s += '<rect class="hit" x="' + x0 + '" y="' + (mt - 16) + '" width="' + slot + '" height="' + (plotH + 60) + '" fill="transparent" pointer-events="all"/>';
+      s += '</g>';
+    }
+    s += '</svg>';
+    $('zoneChart').innerHTML = s;
+    $('legendMain').textContent = isF ? '예상 수확(kg)' : '실제 상품(kg)';
+    var segs = document.querySelectorAll('#metricSeg .seg-btn');
+    for (var k = 0; k < segs.length; k++){ segs[k].classList.toggle('active', segs[k].getAttribute('data-metric') === state.metric); }
+  }
+
+  function selectZone(id){
+    if (!ZONE[id]) return;
+    state.zone = id;
+    renderChart();
+    renderZoneDetail();
+  }
+
+  function renderZoneDetail(){
+    var z = ZONE[state.zone];
+    if (!z) return;
+    var st = z.st, total = st[0] + st[1] + st[2] + st[3];
+    var rate = z.forecastKg ? (z.actualKg / z.forecastKg * 100) : 0;
+    var cols = ['#4ADE80', '#60A5FA', '#F87171', '#94A3B8'];
+    var h = '';
+    h += '<div class="zd-top"><div class="zd-title"><span class="zd-name">' + esc(z.name) + '</span><span class="tag ' + (z.kind === '하우스' ? 'tag-house' : 'tag-field') + '">' + esc(z.kind) + ' · ' + esc(z.age) + '</span></div>';
+    h += '<div class="zd-kg"><span class="zd-for">예상 ' + fmt(z.forecastKg) + 'kg</span><span class="arr">→</span><b>상품 ' + fmt(z.actualKg) + '<small>kg</small></b><span class="zd-rate">' + rate.toFixed(1) + '%</span></div></div>';
+    h += '<div class="zd-grid">';
+    h += '<div><span>주수</span><b>' + z.trees_count + '주</b></div>';
+    h += '<div><span>결과모지</span><b>' + fmt(z.moji) + '개</b></div>';
+    h += '<div><span>평균 가지</span><b>' + z.avgLen.toFixed(2) + 'm</b></div>';
+    h += '<div><span>봉지</span><b>' + fmt(z.buns) + '송이</b></div>';
+    h += '</div>';
+    h += '<div class="zd-st"><div class="zd-stbar" aria-hidden="true">';
+    for (var i = 0; i < 4; i++){ if (st[i] > 0) h += '<i style="width:' + (st[i] / total * 100) + '%;background:' + cols[i] + '"></i>'; }
+    h += '</div><div class="zd-stleg"><span><i style="background:#4ADE80"></i>정상 ' + st[0] + '</span><span><i style="background:#60A5FA"></i>우수 ' + st[1] + '</span><span><i style="background:#F87171"></i>경고 ' + st[2] + '</span>' + (st[3] ? '<span><i style="background:#94A3B8"></i>미판정 ' + st[3] + '</span>' : '') + '</div></div>';
+    h += '<p class="zd-diag"><span>✦ AI 진단</span>' + esc(z.diag) + '</p>';
+    $('zoneDetail').innerHTML = h;
+  }
+
+  function renderDist(){
+    var d = D.dist, tot = d.n + d.u + d.w + d.x;
+    var segs = [
+      {k: 'n', v: d.n, c: '#4ADE80'},
+      {k: 'u', v: d.u, c: '#60A5FA'},
+      {k: 'w', v: d.w, c: '#F87171'},
+      {k: 'x', v: d.x, c: '#94A3B8'}
+    ];
+    var bh = '';
+    for (var i = 0; i < segs.length; i++){ bh += '<i style="width:' + (segs[i].v / tot * 100).toFixed(2) + '%;background:' + segs[i].c + '"></i>'; }
+    $('distBar').innerHTML = bh;
+    $('distLegend').innerHTML =
+      '<span><i class="dot d-n"></i>정상 <b>' + d.n + '</b> (' + (d.n / tot * 100).toFixed(1) + '%)</span>' +
+      '<span><i class="dot d-u"></i>우수 <b>' + d.u + '</b> (' + (d.u / tot * 100).toFixed(1) + '%)</span>' +
+      '<span><i class="dot d-w"></i>경고 <b>' + d.w + '</b> (' + (d.w / tot * 100).toFixed(1) + '%)</span>' +
+      '<span><i class="dot d-x"></i>미판정 <b>' + d.x + '</b></span>' +
+      '<span class="dist-warn">경고 비율 ' + (d.w / tot * 100).toFixed(1) + '%</span>';
+  }
+
+  /* =========================================================
+     528주 처방 탭
+     ========================================================= */
+  function zonePickLabel(z){
+    if (z.kind === '하우스') return '하우스 ' + z.short;
+    return z.name;
+  }
+
+  function renderZonePicker(){
+    var h = '';
+    for (var i = 0; i < D.zones.length; i++){
+      var z = D.zones[i];
+      h += '<button class="chip' + (state.prescZone === z.id ? ' on' : '') + '" type="button" data-zone="' + z.id + '" title="' + esc(z.name) + '">' + esc(zonePickLabel(z)) + '<small>' + z.trees_count + '주</small></button>';
+    }
+    $('zonePicker').innerHTML = h;
+  }
+
+  function renderZoneSummary(){
+    var z = ZONE[state.prescZone];
+    var st = z.st, total = st[0] + st[1] + st[2] + st[3];
+    var cols = ['#4ADE80', '#60A5FA', '#F87171', '#94A3B8'];
+    var warnRate = (st[2] / total * 100).toFixed(1);
+    var h = '';
+    h += '<div class="zs-top"><span class="zs-name">' + esc(z.name) + '</span><span class="tag ' + (z.kind === '하우스' ? 'tag-house' : 'tag-field') + '">' + esc(z.kind) + ' · ' + esc(z.age) + '</span></div>';
+    h += '<p class="card-sub">' + esc(z.diag) + '</p>';
+    h += '<div class="zs-grid">';
+    h += '<div><span>주수</span><b>' + z.trees_count + '주</b></div>';
+    h += '<div><span>결과모지</span><b>' + fmt(z.moji) + '개</b></div>';
+    h += '<div><span>평균 가지</span><b>' + z.avgLen.toFixed(2) + 'm</b></div>';
+    h += '<div><span>봉지</span><b>' + fmt(z.buns) + '송이</b></div>';
+    h += '<div><span>예상 수확</span><b>' + fmt(z.forecastKg) + 'kg</b></div>';
+    h += '<div><span>실제 상품</span><b class="gold">' + fmt(z.actualKg) + 'kg</b></div>';
+    h += '</div>';
+    h += '<div class="zd-st"><div class="zd-stbar" aria-hidden="true">';
+    for (var i = 0; i < 4; i++){ if (st[i] > 0) h += '<i style="width:' + (st[i] / total * 100) + '%;background:' + cols[i] + '"></i>'; }
+    h += '</div><div class="zd-stleg"><span><i style="background:#4ADE80"></i>정상 ' + st[0] + '</span><span><i style="background:#60A5FA"></i>우수 ' + st[1] + '</span><span><i style="background:#F87171"></i>경고 ' + st[2] + '</span>' + (st[3] ? '<span><i style="background:#94A3B8"></i>미판정 ' + st[3] + '</span>' : '') + '<span class="dist-warn" style="color:' + (st[2] ? '#FCA5A5' : '#86EFAC') + '">경고 비율 ' + warnRate + '%</span></div></div>';
+    $('zoneSummary').innerHTML = h;
+  }
+
+  function renderStatusFilter(){
+    var z = ZONE[state.prescZone], st = z.st, total = st[0] + st[1] + st[2] + st[3];
+    var items = [['all', '전체', total, ''], ['0', '정상', st[0], '#4ADE80'], ['1', '우수', st[1], '#60A5FA'], ['2', '경고', st[2], '#F87171']];
+    var h = '';
+    for (var i = 0; i < items.length; i++){
+      var it = items[i];
+      h += '<button class="chip' + (state.prescStatus === it[0] ? ' on' : '') + '" type="button" data-status="' + it[0] + '">' +
+        (it[3] ? '<i class="dot" style="background:' + it[3] + '"></i>' : '') + it[1] + '<small>' + it[2] + '</small></button>';
+    }
+    $('statusFilter').innerHTML = h;
+  }
+
+  function renderTreeTable(){
+    var zid = state.prescZone, z = ZONE[zid];
+    var arr = D.trees[zid] || [];
+    var code = state.prescStatus === 'all' ? null : parseInt(state.prescStatus, 10);
+    var rows = arr.filter(function(t){ return code === null || t[3] === code; });
+    rows.sort(function(a, b){ return a[0] - b[0]; });
+    var hasOut = false;
+    var h = '<thead><tr><th class="num">번호</th><th>품종 · 메모</th><th class="num">결과모지</th><th class="num">가지(m)</th><th>세력</th><th class="col-rx">AI 처방</th></tr></thead><tbody>';
+    for (var i = 0; i < rows.length; i++){
+      var t = rows[i];
+      var sp = D.special[zid + '|' + t[0]] || {};
+      var varLabel = esc(sp.var || '캠벨');
+      if (sp.graft) varLabel += '<span class="graft">보식 ' + esc(sp.graft) + '</span>';
+      var note = sp.note ? '<span class="tnote">' + esc(sp.note) + '</span>' : '';
+      var lenOut = (t[2] !== null && t[2] > 3.2);
+      if (lenOut) hasOut = true;
+      h += '<tr>';
+      h += '<td class="num">' + t[0] + '</td>';
+      h += '<td>' + varLabel + note + '<span class="m-rx">' + esc(ST_RX[t[3]]) + '</span></td>';
+      h += '<td class="num">' + (t[1] === null || t[1] === undefined ? '<span class="dim">-</span>' : t[1]) + '</td>';
+      h += '<td class="num">' + (t[2] === null || t[2] === undefined ? '<span class="dim">-</span>' : Number(t[2]).toFixed(1)) + (lenOut ? ' <span class="warn-mark" title="원자료 이상치 의심 — 현장 확인 필요">⚠</span>' : '') + '</td>';
+      h += '<td><span class="st ' + ST_CLASS[t[3]] + '">' + ST_TEXT[t[3]] + '</span></td>';
+      h += '<td class="rx-cell col-rx">' + esc(ST_RX[t[3]]) + '</td>';
+      h += '</tr>';
+    }
+    h += '</tbody>';
+    $('treeTable').innerHTML = h;
+    $('treeSub').textContent = z.name + ' · ' + rows.length + ' / ' + arr.length + '주 표시' + (state.prescStatus !== 'all' ? ' (' + ST_TEXT[parseInt(state.prescStatus, 10)] + '만)' : '');
+    $('treeNote').style.display = hasOut ? 'block' : 'none';
+  }
+
+  /* =========================================================
+     영농일지 탭
+     ========================================================= */
+  function allLogs(){
+    var arr = D.logs.slice();
+    for (var i = 0; i < addedLogs.length; i++){ arr.push(addedLogs[i]); }
+    return arr;
+  }
+  function sortedLogs(){
+    return allLogs().sort(function(a, b){
+      if (a.d !== b.d) return a.d < b.d ? 1 : -1;
+      return (b.k || 0) - (a.k || 0);
+    });
+  }
+  function logHay(l){
+    return (l.d + ' ' + l.c + ' ' + (l.z || '') + ' ' + l.t + ' ' + (l.s || '') + ' ' + (l.rx || '') + ' ' + ((l.nums || []).join(' '))).toLowerCase();
+  }
+  function matchesLog(l, skip){
+    if (skip !== 'month' && state.logMonth !== 'all' && l.d.slice(5, 7) !== state.logMonth) return false;
+    if (skip !== 'cat' && state.logCat !== 'all' && l.c !== state.logCat) return false;
+    var q = state.logQuery.trim().toLowerCase();
+    if (q && logHay(l).indexOf(q) === -1) return false;
+    return true;
+  }
+
+  function renderLogChips(){
+    var logs = sortedLogs();
+    var mcount = {}, total = 0, mh = '', ch = '', ccount = {}, ctotal = 0, i;
+    for (i = 0; i < logs.length; i++){
+      if (matchesLog(logs[i], 'month')){ var mm = logs[i].d.slice(5, 7); mcount[mm] = (mcount[mm] || 0) + 1; total++; }
+    }
+    mh += '<button class="chip' + (state.logMonth === 'all' ? ' on' : '') + '" type="button" data-month="all">전체<small>' + total + '</small></button>';
+    for (var m = 1; m <= 9; m++){
+      var key = (m < 10 ? '0' : '') + m;
+      mh += '<button class="chip' + (state.logMonth === key ? ' on' : '') + '" type="button" data-month="' + key + '">' + m + '월<small>' + (mcount[key] || 0) + '</small></button>';
+    }
+    $('monthChips').innerHTML = mh;
+
+    for (i = 0; i < logs.length; i++){
+      if (matchesLog(logs[i], 'cat')){ ccount[logs[i].c] = (ccount[logs[i].c] || 0) + 1; ctotal++; }
+    }
+    ch += '<button class="chip' + (state.logCat === 'all' ? ' on' : '') + '" type="button" data-cat="all">전체<small>' + ctotal + '</small></button>';
+    for (i = 0; i < CATS.length; i++){
+      var c = CATS[i];
+      ch += '<button class="chip' + (state.logCat === c ? ' on' : '') + '" type="button" data-cat="' + c + '">' + CAT_ICON[c] + ' ' + c + '<small>' + (ccount[c] || 0) + '</small></button>';
+    }
+    $('catChips').innerHTML = ch;
+  }
+
+  function logCardHTML(l, dupCount){
+    var cls = 'log-card' + (l.u ? ' is-user' : '') + (l.b ? ' is-added' : '') + (state.flashId === l.id ? ' flash' : '');
+    var isPick = l.s && l.s.indexOf('빠릿') === 0;
+    var srcIcon = l.s === '빠릿 음성메모' ? '🎙 ' : (l.s === '빠릿 텍스트' ? '💬 ' : '');
+    var h = '<article class="' + cls + '" data-logid="' + esc(l.id) + '">';
+    h += '<div class="log-top">';
+    h += '<span class="log-date">' + esc(l.d.slice(5).replace('-', '.')) + '</span>';
+    if (l.d.slice(5, 7) === '10' || l.d.slice(5, 7) === '11' || l.d.slice(5, 7) === '12') h += '<span class="date-warn" title="원본 자동 기록의 날짜 오류 의심 — 확인 필요">날짜 확인</span>';
+    h += '<span class="cat-badge cb-' + CAT_CLASS[l.c] + '">' + CAT_ICON[l.c] + ' ' + esc(l.c) + '</span>';
+    if (l.z) h += '<span class="log-zone">' + esc(l.z) + '</span>';
+    if (dupCount > 1) h += '<span class="dup-badge" title="원자료에 같은 기록이 여러 건 있어 합쳐 표시">×' + dupCount + '</span>';
+    h += '<span class="src-badge' + (isPick ? ' pick' : '') + '">' + srcIcon + esc(l.s) + '</span>';
+    h += '</div>';
+    h += '<p class="log-text">' + esc(l.t) + '</p>';
+    if (l.rx) h += '<div class="log-rx"><b>✦ AI 처방</b>' + esc(l.rx) + '</div>';
+    if (l.u) h += '<div class="log-actions"><button class="mini-del" type="button" data-del="' + esc(l.id) + '">삭제</button></div>';
+    h += '</article>';
+    return h;
+  }
+
+  function renderLogs(){
+    var logs = sortedLogs().filter(function(l){ return matchesLog(l, 'none'); });
+    var order = [], groups = {}, i;
+    for (i = 0; i < logs.length; i++){
+      var l = logs[i];
+      var key = l.d + '|' + l.c + '|' + (l.z || '') + '|' + l.t + '|' + (l.s || '');
+      if (!groups[key]){ groups[key] = {log: l, n: 0}; order.push(key); }
+      groups[key].n++;
+    }
+    var monthCounts = {}, totalShown = 0;
+    for (i = 0; i < order.length; i++){ var ymk = groups[order[i]].log.d.slice(0, 7); monthCounts[ymk] = (monthCounts[ymk] || 0) + 1; totalShown += groups[order[i]].n; }
+    var h = '', lastMonth = '';
+    for (i = 0; i < order.length; i++){
+      var g = groups[order[i]], lg = g.log;
+      var ym = lg.d.slice(0, 7);
+      if (ym !== lastMonth){
+        lastMonth = ym;
+        h += '<div class="month-sep">' + ym.slice(0, 4) + '년 ' + parseInt(ym.slice(5, 7), 10) + '월 <small>' + monthCounts[ym] + '건</small></div>';
+      }
+      h += logCardHTML(lg, g.n);
+    }
+    $('logList').innerHTML = h || '<div class="empty">조건에 맞는 영농일지가 없어요.<br>월·카테고리·검색어를 바꿔 보세요.</div>';
+    var totalAll = sortedLogs().length;
+    var dup = totalShown - order.length;
+    $('logCount').innerHTML = '표시 <b>' + totalShown + '건</b>' + (dup > 0 ? ' (같은 날짜·내용 ' + dup + '건은 ×표시로 합침)' : '') + ' · 전체 ' + totalAll + '건';
+    var clr = $('logClear');
+    if (clr) clr.classList.toggle('show', state.logQuery.length > 0);
+  }
+
+  var lastDeleted = null;
+  function deleteLog(id){
+    var idx = -1;
+    for (var i = 0; i < addedLogs.length; i++){ if (addedLogs[i].id === id){ idx = i; break; } }
+    if (idx < 0) return;
+    var removed = addedLogs.splice(idx, 1)[0];
+    saveAdded();
+    renderAfterChange();
+    toast('기록을 지웠어요', '되돌리기', function(){
+      addedLogs.splice(Math.min(idx, addedLogs.length), 0, removed);
+      saveAdded();
+      renderAfterChange();
+    });
+  }
+
+  function renderAfterChange(){
+    renderKPI();
+    renderLogChips();
+    renderLogs();
+    renderRecent();
+  }
+
+  /* =========================================================
+     빠릿 기록 탭
+     ========================================================= */
+  function setSource(src){
+    state.src = src;
+    var btns = document.querySelectorAll('#srcSeg .seg-btn');
+    for (var i = 0; i < btns.length; i++){ btns[i].classList.toggle('active', btns[i].getAttribute('data-source') === src); }
+  }
+
+  function renderParsed(l){
+    var el = $('parseResult');
+    el.classList.remove('err');
+    var h = '';
+    h += '<div class="pr-head"><span class="pr-ok">✓ 영농일지에 기록했어요</span><span class="pr-count">영농일지 총 ' + fmt(D.meta.baseLogs + addedLogs.length) + '건</span></div>';
+    h += '<div class="pr-chips">';
+    h += '<span class="pr-chip"><i>카테고리</i><b>' + CAT_ICON[l.c] + ' ' + esc(l.c) + '</b></span>';
+    h += '<span class="pr-chip"><i>구역</i><b>' + esc(l.z) + '</b></span>';
+    h += '<span class="pr-chip"><i>날짜</i><b>' + esc(l.d) + '</b></span>';
+    h += '<span class="pr-chip"><i>수치</i><b>' + (l.nums && l.nums.length ? esc(l.nums.join(' · ')) : '—') + '</b></span>';
+    h += '</div>';
+    h += '<div class="pr-rx"><b>✦ AI 처방</b>' + esc(l.rx) + '</div>';
+    h += '<div class="pr-actions"><button class="link-btn" type="button" id="viewLogBtn">영농일지에서 보기 →</button><span class="pr-hint">기기에 저장됨 · ' + esc(l.s) + '</span></div>';
+    el.innerHTML = h;
+    el.hidden = false;
+    $('viewLogBtn').onclick = function(){
+      state.logMonth = 'all'; state.logCat = 'all'; state.logQuery = '';
+      $('logSearch').value = '';
+      state.flashId = l.id;
+      renderLogChips();
+      renderLogs();
+      switchTab('log');
+      var cards = document.querySelectorAll('#logList .log-card');
+      for (var i = 0; i < cards.length; i++){
+        if (cards[i].getAttribute('data-logid') === l.id){
+          cards[i].scrollIntoView({behavior:'smooth', block:'center'});
+          break;
+        }
+      }
+      window.setTimeout(function(){ if (state.flashId === l.id){ state.flashId = null; } }, 6000);
+    };
+  }
+
+  function showParseError(msg){
+    var el = $('parseResult');
+    el.classList.add('err');
+    el.innerHTML = '<div class="pr-head"><span class="pr-ok">메모를 조금 더 적어 주세요</span></div><div class="pr-rx" style="color:#FDE68A">' + esc(msg) + '</div>';
+    el.hidden = false;
+  }
+
+  function handleRecord(){
+    var ta = $('memoInput');
+    var text = ta.value.trim();
+    if (text.length < 4){
+      showParseError('예: "하우스 2동 3열에 물 2톤 줬어" · "오늘 유황자재 살포했어" · "당도 13.9 나왔어"');
+      return;
+    }
+    var parsed = parseMemo(text, $('memoDate').value || '');
+    var now = Date.now();
+    var log = {
+      id: 'u_' + now + '_' + Math.floor(Math.random() * 900 + 100),
+      d: parsed.d, c: parsed.c, z: parsed.z, t: text, nums: parsed.nums, rx: parsed.rx,
+      s: state.src, u: 1, k: now, at: new Date().toISOString()
+    };
+    addedLogs.push(log);
+    saveAdded();
+    renderParsed(log);
+    ta.value = '';
+    renderAfterChange();
+    toast('영농일지에 기록했어요 · 총 ' + fmt(D.meta.baseLogs + addedLogs.length) + '건');
+  }
+
+  function renderRecent(){
+    var arr = addedLogs.slice().sort(function(a, b){ return (b.k || 0) - (a.k || 0); });
+    if (!arr.length){
+      $('recentList').innerHTML = '<div class="empty small">아직 보낸 기록이 없어요. 위 예시 버튼을 눌러 바로 시험해 보세요.</div>';
+      return;
+    }
+    var h = '';
+    for (var i = 0; i < arr.length; i++){ h += logCardHTML(arr[i], 1); }
+    $('recentList').innerHTML = h;
+  }
+
+  /* =========================================================
+     toast
+     ========================================================= */
+  var toastTimer = null;
+  function toast(msg, actionLabel, fn){
+    var el = $('toast');
+    el.innerHTML = '<span>' + esc(msg) + '</span>';
+    if (actionLabel && fn){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'toast-btn';
+      b.textContent = actionLabel;
+      b.onclick = function(){ el.classList.remove('show'); window.clearTimeout(toastTimer); fn(); };
+      el.appendChild(b);
+    }
+    el.classList.add('show');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function(){ el.classList.remove('show'); }, 3400);
+  }
+
+  /* =========================================================
+     이벤트 연결 & 시작
+     ========================================================= */
+  function init(){
+    loadAdded();
+
+    // 탭
+    var tb = document.querySelectorAll('.tab-btn');
+    for (var i = 0; i < tb.length; i++){
+      tb[i].addEventListener('click', function(){ switchTab(this.getAttribute('data-tab')); });
+    }
+
+    // 차트 : 기준 토글 + 막대 클릭
+    document.addEventListener('click', function(e){
+      var el = e.target;
+      if (!el || !el.closest) return;
+      var metricBtn = el.closest('#metricSeg .seg-btn');
+      if (metricBtn){ state.metric = metricBtn.getAttribute('data-metric'); renderChart(); return; }
+      var bar = el.closest('.zbar');
+      if (bar){ selectZone(bar.getAttribute('data-z')); return; }
+      var zbtn = el.closest('#zonePicker .chip');
+      if (zbtn){
+        state.prescZone = zbtn.getAttribute('data-zone');
+        state.prescStatus = 'all';
+        renderZonePicker(); renderZoneSummary(); renderStatusFilter(); renderTreeTable();
+        return;
+      }
+      var sbtn = el.closest('#statusFilter .chip');
+      if (sbtn){ state.prescStatus = sbtn.getAttribute('data-status'); renderStatusFilter(); renderTreeTable(); return; }
+      var mbtn = el.closest('#monthChips .chip');
+      if (mbtn){ state.logMonth = mbtn.getAttribute('data-month'); state.flashId = null; renderLogChips(); renderLogs(); return; }
+      var cbtn = el.closest('#catChips .chip');
+      if (cbtn){ state.logCat = cbtn.getAttribute('data-cat'); state.flashId = null; renderLogChips(); renderLogs(); return; }
+      var dbtn = el.closest('[data-del]');
+      if (dbtn){ deleteLog(dbtn.getAttribute('data-del')); return; }
+      var srcBtn = el.closest('#srcSeg .seg-btn');
+      if (srcBtn){ setSource(srcBtn.getAttribute('data-source')); return; }
+      var exBtn = el.closest('.example');
+      if (exBtn){
+        $('memoInput').value = exBtn.getAttribute('data-text');
+        setSource(exBtn.getAttribute('data-src'));
+        $('memoInput').focus();
+        return;
+      }
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){
+        var el = e.target;
+        if (el && el.closest){
+          var bar = el.closest('.zbar');
+          if (bar){ e.preventDefault(); selectZone(bar.getAttribute('data-z')); }
+        }
+      }
+    });
+
+    // 검색
+    var si = $('logSearch');
+    si.addEventListener('input', function(){ state.logQuery = si.value; state.flashId = null; renderLogChips(); renderLogs(); });
+    $('logClear').addEventListener('click', function(){ si.value = ''; state.logQuery = ''; renderLogChips(); renderLogs(); si.focus(); });
+
+    // 빠릿 기록
+    $('recordBtn').addEventListener('click', handleRecord);
+
+    // 초기 렌더
+    renderKPI();
+    renderChart();
+    renderZoneDetail();
+    renderDist();
+    renderZonePicker();
+    renderZoneSummary();
+    renderStatusFilter();
+    renderTreeTable();
+    renderLogChips();
+    renderLogs();
+    renderRecent();
+    setSource(state.src);
+  }
+
+  if (typeof document !== 'undefined' && document.getElementById) { init(); }
+  if (typeof window !== 'undefined') {
+    window.__FARM_TEST__ = {
+      parseMemo: parseMemo, parseCategory: parseCategory, parseZone: parseZone, parseDate: parseDate,
+      parseNums: parseNums, parseBrix: parseBrix, genRx: genRx,
+      state: state, allLogs: allLogs, sortedLogs: sortedLogs, addedLogs: function(){ return addedLogs; },
+      init: init, switchTab: switchTab, selectZone: selectZone, setSource: setSource,
+      renderKPI: renderKPI, renderChart: renderChart, renderZoneDetail: renderZoneDetail,
+      renderZonePicker: renderZonePicker, renderZoneSummary: renderZoneSummary, renderStatusFilter: renderStatusFilter,
+      renderTreeTable: renderTreeTable, renderLogChips: renderLogChips, renderLogs: renderLogs,
+      renderRecent: renderRecent, renderParsed: renderParsed, handleRecord: handleRecord, deleteLog: deleteLog
+    };
+  }
+})();
+</script>
 </body>
 </html>
