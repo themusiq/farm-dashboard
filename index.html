@@ -365,6 +365,120 @@
   }
   .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
   .toast-btn{border:0;border-radius:8px;background:rgba(139,92,246,.5);color:#fff;font:700 12px var(--sans);padding:6px 10px;cursor:pointer;white-space:nowrap}
+
+  /* ---------- v2: 오늘의 통합 예보 ---------- */
+  .forecast-card{background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(27,35,56,.94) 46%,rgba(139,92,246,.16));border-color:rgba(125,211,252,.32)}
+  .fc-meta{display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center;font-size:11px;color:var(--muted)}
+  .fc-meta .fc-now{font-family:var(--mono);font-size:10.5px;color:#BAE6FD;background:rgba(56,189,248,.13);border:1px solid rgba(56,189,248,.3);border-radius:999px;padding:3px 8px;white-space:nowrap}
+  .fc-list{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin-top:11px}
+  @media (min-width:820px){ .fc-list{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  .fc-item{border:1px solid var(--line);border-radius:14px;background:rgba(13,17,28,.55);padding:12px 12px 11px;min-width:0;display:flex;flex-direction:column;gap:8px}
+  .fc-item.acked{border-color:rgba(52,211,153,.42);background:rgba(52,211,153,.07)}
+  .fc-top{display:flex;align-items:flex-start;gap:9px}
+  .fc-ic{flex:0 0 auto;width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;border:1px solid var(--line)}
+  .fc-ic.frost{background:rgba(56,189,248,.15);border-color:rgba(56,189,248,.32)}
+  .fc-ic.rain{background:rgba(96,165,250,.16);border-color:rgba(96,165,250,.34)}
+  .fc-ic.color{background:rgba(251,191,36,.15);border-color:rgba(251,191,36,.32)}
+  .fc-title{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.01em;color:#fff}
+  .fc-when{display:block;margin-top:2px;font-size:10.5px;font-weight:700;color:var(--violet-2);letter-spacing:.01em}
+  .fc-body{margin:0;font-size:12px;line-height:1.55;color:var(--ink-2)}
+  .fc-body b{color:#fff}
+  .fc-evidence{font-size:10.5px;line-height:1.45;color:var(--muted);background:rgba(255,255,255,.035);border:1px solid var(--line-2);border-radius:9px;padding:6px 8px}
+  .fc-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+  .fc-btn{min-height:40px;flex:1 1 auto;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink-2);font:700 12px var(--sans);cursor:pointer;white-space:nowrap}
+  .fc-btn:hover{border-color:rgba(167,139,250,.5)}
+  .fc-btn.ack.on{color:#052E22;background:linear-gradient(180deg,#6EE7B7,#34D399);border-color:rgba(110,231,183,.7)}
+  .fc-btn.rec{color:#EDE9FE;background:rgba(139,92,246,.22);border-color:rgba(167,139,250,.45)}
+  .quick-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;padding-top:11px;border-top:1px dashed var(--line)}
+  @media (min-width:760px){ .quick-row{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  .quick-label{grid-column:1/-1;font-size:11px;font-weight:800;color:var(--violet-2);letter-spacing:.02em}
+  .preset-btn{
+    display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;
+    min-height:58px;padding:9px 11px;border-radius:14px;border:1px solid rgba(167,139,250,.36);
+    background:linear-gradient(180deg,rgba(139,92,246,.2),rgba(139,92,246,.08));color:#fff;
+    font:800 13.5px/1.3 var(--sans);cursor:pointer;letter-spacing:-.01em;min-width:0;word-break:keep-all;
+  }
+  .preset-btn:hover{border-color:rgba(196,181,253,.65);filter:brightness(1.08)}
+  .preset-btn:active{transform:translateY(1px)}
+  .preset-btn small{display:block;font-size:10px;font-weight:600;color:var(--muted);letter-spacing:0}
+  .preset-btn.photo{background:linear-gradient(180deg,rgba(56,189,248,.18),rgba(56,189,248,.07));border-color:rgba(125,211,252,.36)}
+  .preset-btn.harv{background:linear-gradient(180deg,rgba(251,191,36,.17),rgba(251,191,36,.06));border-color:rgba(251,191,36,.34)}
+  .preset-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:11px}
+  @media (min-width:780px){ .preset-grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  .preset-grid .preset-btn{min-height:72px;font-size:13.5px;padding:11px 12px;line-height:1.35}
+  .preset-result{margin-top:10px;font-size:12px;color:var(--mint-2);line-height:1.5}
+
+  /* ---------- v2: 12줄(열) 관리 ---------- */
+  #lineKindChips, #lineVigorChips{flex-wrap:wrap;overflow:visible}
+  .line-count{margin-top:8px;font-size:11.5px;color:var(--dim)}
+  .line-count b{color:var(--ink-2);font-family:var(--mono)}
+  .line-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:11px}
+  @media (min-width:820px){ .line-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px} }
+  @media (min-width:820px){ .line-card.open{grid-column:1/-1} }
+  .line-card{background:linear-gradient(180deg,rgba(27,35,56,.92),rgba(19,25,42,.92));border:1px solid var(--line);border-radius:16px;padding:13px;min-width:0;box-shadow:0 10px 26px rgba(0,0,0,.22)}
+  .line-card.open{border-color:rgba(167,139,250,.5)}
+  .lc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .lc-title{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+  .lc-name{font-size:16px;font-weight:800;letter-spacing:-.02em;color:#fff}
+  .vig{font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 8px;border:1px solid transparent;white-space:nowrap}
+  .vig-normal{color:#86EFAC;background:rgba(74,222,128,.13);border-color:rgba(74,222,128,.3)}
+  .vig-strong{color:#93C5FD;background:rgba(96,165,250,.15);border-color:rgba(96,165,250,.34)}
+  .vig-warning{color:#FCD34D;background:rgba(251,191,36,.13);border-color:rgba(251,191,36,.32)}
+  .lc-kg{display:flex;align-items:baseline;gap:5px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+  .lc-kg b{font-family:var(--mono);font-size:14.5px;color:#FDE68A;letter-spacing:-.02em}
+  .lc-kg b small{font-size:10px;font-weight:600;margin-left:1px}
+  .lc-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
+  @media (min-width:520px){ .lc-metrics{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  .lc-metrics>div{background:rgba(255,255,255,.03);border:1px solid var(--line-2);border-radius:10px;padding:7px 8px;min-width:0}
+  .lc-metrics span{display:block;font-size:10px;color:var(--dim);white-space:nowrap}
+  .lc-metrics b{display:block;font-family:var(--mono);font-size:13px;font-weight:700;color:var(--ink);margin-top:2px;white-space:nowrap;letter-spacing:-.02em}
+  .lc-metrics em{display:block;font-style:normal;font-size:10px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lc-st{margin-top:9px}
+  .lc-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+  .lc-btn{flex:1 1 130px;min-height:40px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--ink-2);font:700 12px var(--sans);cursor:pointer;white-space:nowrap}
+  .lc-btn:hover{border-color:rgba(167,139,250,.5);color:#fff}
+  .lc-btn.rec{background:rgba(139,92,246,.18);border-color:rgba(167,139,250,.42);color:#EDE9FE}
+  .line-detail{margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)}
+  .line-detail[hidden]{display:none}
+  .ld-diag{margin:0 0 9px;font-size:12px;line-height:1.55;color:var(--ink-2);background:rgba(139,92,246,.09);border:1px solid rgba(167,139,250,.2);border-radius:10px;padding:8px 10px}
+  .ld-diag span{display:inline-block;font-size:10.5px;font-weight:800;color:var(--violet-2);margin-right:6px;letter-spacing:.02em}
+  .ld-meta{display:flex;flex-wrap:wrap;gap:5px 11px;font-size:11px;color:var(--muted);margin-bottom:8px}
+  .ld-meta b{font-family:var(--mono);color:var(--ink-2)}
+
+  /* ---------- v2: 친환경 CSV / 사진 ---------- */
+  .csv-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:48px;margin-top:11px;
+    padding:10px 14px;border-radius:12px;border:1px solid rgba(52,211,153,.5);cursor:pointer;
+    background:linear-gradient(180deg,rgba(52,211,153,.26),rgba(13,148,136,.16));color:#D1FAE5;
+    font:800 13.5px var(--sans);letter-spacing:-.01em;text-align:center;
+  }
+  .csv-btn:hover{filter:brightness(1.08)}
+  .csv-hint{margin:6px 0 0;font-size:10.8px;color:var(--dim);line-height:1.45}
+  .photo-field{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line)}
+  .photo-head{font-size:12px;font-weight:800;color:var(--ink-2);margin-bottom:8px;line-height:1.45}
+  .photo-head span{font-weight:500;color:var(--dim);font-size:11px;margin-left:4px}
+  .photo-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+  .photo-btn{
+    position:relative;overflow:hidden;flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:44px;padding:9px 13px;border-radius:11px;border:1px dashed rgba(125,211,252,.5);
+    background:rgba(56,189,248,.12);color:#BAE6FD;font:700 12.5px var(--sans);cursor:pointer;white-space:nowrap;
+  }
+  .photo-btn input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+  .chat-link.mini{min-height:44px;padding:9px 12px;font-size:12px;white-space:normal;line-height:1.35;text-align:center;justify-content:center;flex:1 1 190px;box-shadow:none}
+  .photo-preview{margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:rgba(13,17,28,.55);border:1px solid var(--line);border-radius:12px;padding:9px 10px}
+  .photo-preview[hidden]{display:none}
+  .photo-preview img{width:104px;height:104px;object-fit:cover;border-radius:10px;border:1px solid var(--line);flex:0 0 auto;background:#0D111C}
+  .photo-meta{flex:1 1 140px;min-width:0;font-size:11.5px;color:var(--muted);line-height:1.5}
+  .photo-meta b{display:block;color:var(--ink-2);font-size:12.5px;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .photo-rm{border:1px solid var(--line);background:transparent;color:var(--muted);font:700 11px var(--sans);border-radius:8px;padding:6px 9px;cursor:pointer;min-height:34px}
+  .new-badge{font-size:10px;font-weight:700;color:#86EFAC;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.32);border-radius:6px;padding:1px 5px;white-space:nowrap}
+  .log-photo-wrap{margin-top:8px}
+  .log-photo{display:block;width:140px;max-width:100%;height:auto;max-height:160px;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;background:#0D111C}
+  .photo-modal{position:fixed;inset:0;z-index:90;background:rgba(5,8,14,.86);display:flex;align-items:center;justify-content:center;padding:18px}
+  .photo-modal[hidden]{display:none}
+  .photo-modal img{max-width:100%;max-height:82vh;border-radius:14px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+  .photo-modal-close{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;min-width:44px;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(21,27,43,.9);color:#fff;font:800 16px var(--sans);cursor:pointer}
+  @media (max-width:430px){ .tab-btn{font-size:11.5px;padding:8px 6px;gap:3px} }
 </style>
 </head>
 <body>
@@ -398,14 +512,14 @@
           <h1>스마트 영농 대시보드</h1>
         </div>
       </div>
-      <span class="season-pill"><i></i>2026 시즌 완성본</span>
+      <span class="season-pill"><i></i>2026 시즌 완성본 · v2</span>
     </div>
-    <p class="hero-sub">2026 캠벨 · 하우스 2동 6열 + 노지 6구역 · 528주 · 결과모지 8,585개</p>
+    <p class="hero-sub">2026 캠벨 · 12줄(열) 공통 관리 — 하우스 2동 6열 + 노지 6구역 · 528주 · 결과모지 8,585개</p>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="대시보드 탭">
     <button class="tab-btn active" type="button" role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview" data-tab="overview">📊 종합</button>
-    <button class="tab-btn" type="button" role="tab" id="tab-rx" aria-selected="false" aria-controls="panel-rx" data-tab="rx">🍇 528주 처방</button>
+    <button class="tab-btn" type="button" role="tab" id="tab-rx" aria-selected="false" aria-controls="panel-rx" data-tab="rx">🍇 12줄(열) 관리</button>
     <button class="tab-btn" type="button" role="tab" id="tab-log" aria-selected="false" aria-controls="panel-log" data-tab="log">📝 영농일지</button>
     <button class="tab-btn" type="button" role="tab" id="tab-voice" aria-selected="false" aria-controls="panel-voice" data-tab="voice">🎙️ 빠릿 기록</button>
   </nav>
@@ -413,6 +527,19 @@
   <main>
     <!-- ============ 1. 종합 ============ -->
     <section id="panel-overview" class="panel active" role="tabpanel" aria-labelledby="tab-overview">
+      <!-- v2: 오늘의 통합 예보 (최상단) -->
+      <section class="card forecast-card" id="forecastCard" aria-labelledby="fcHeading">
+        <div class="card-head">
+          <div>
+            <h2 id="fcHeading">🌤️ 오늘의 통합 예보 &amp; 선제 대비</h2>
+            <p class="card-sub">이전 데이터 + 기상 예보 결합 · 2026 실측 이력 기반 계절별·조건별 선제 대비 시나리오</p>
+          </div>
+          <div class="fc-meta"><span class="fc-now" id="fcToday">오늘</span><span id="fcPhase">비작기 · 다음 시즌 대비</span></div>
+        </div>
+        <div class="fc-list" id="forecastList"></div>
+        <div class="quick-row" id="homePresets" aria-label="홈 상단 퀵 액션 3초 원터치"></div>
+      </section>
+
       <div class="kpi-grid">
         <div class="kpi" style="--accent:#4ADE80">
           <div class="kpi-label">전수조사</div>
@@ -440,8 +567,8 @@
       <section class="card chart-card">
         <div class="card-head">
           <div>
-            <h2>구역별 세력 · 수확량</h2>
-            <p class="card-sub">12구역 · 봉지 6,846송이 기준 · 막대를 누르면 구역 상세가 열립니다</p>
+            <h2>12줄(열)별 세력 · 수확량</h2>
+            <p class="card-sub">하우스 6열 + 노지 6번 = 12줄 · 봉지 6,846송이 기준 · 막대를 누르면 줄 상세가 열립니다</p>
           </div>
           <div class="seg" id="metricSeg" role="group" aria-label="차트 기준">
             <button class="seg-btn active" type="button" data-metric="forecast">예상 수확 kg</button>
@@ -516,40 +643,32 @@
       <p class="foot">솔이숲농장 · 충남 부여 · 2026 캠벨 수확예측 v2 · 기상 18,386건 · 완성본 2026-12-16<br>기존 기록 115건 + 빠릿 수확기 보강 41건 = 영농일지 156건</p>
     </section>
 
-    <!-- ============ 2. 528주 처방 ============ -->
+    <!-- ============ 2. 12줄(열) 관리 ============ -->
     <section id="panel-rx" class="panel" role="tabpanel" aria-labelledby="tab-rx">
       <div class="stat-row">
+        <div class="stat"><span>관리 단위</span><b>12<small>줄(열)</small></b></div>
         <div class="stat"><span>총 주수</span><b>528<small>주</small></b></div>
         <div class="stat"><span>결과모지</span><b>8,585<small>개</small></b></div>
-        <div class="stat"><span>평균 가지</span><b id="avgLenAll">1.98<small>m</small></b></div>
         <div class="stat"><span>경고 나무</span><b class="red">25<small>주</small></b></div>
       </div>
 
       <section class="card">
         <div class="card-head">
           <div>
-            <h2>구역 선택</h2>
-            <p class="card-sub">12구역 · 하우스 6열 + 노지 6구역</p>
+            <h2>12줄(열) 한눈에 보기</h2>
+            <p class="card-sub">하우스 1동 1~3열 · 하우스 2동 1~3열 · 노지 1~6번 = 12줄 공통 관리</p>
           </div>
+          <span class="mono-dim" id="lineAvgLen">평균 가지 1.95m</span>
         </div>
-        <div class="chip-row" id="zonePicker" style="margin-top:10px"></div>
+        <div class="filter-label">구분</div>
+        <div class="chip-row" id="lineKindChips"></div>
+        <div class="filter-label">대표 세력</div>
+        <div class="chip-row" id="lineVigorChips"></div>
+        <div class="line-count" id="lineCount"></div>
+        <p class="card-sub" style="margin-top:6px">줄 카드에서 대표 세력 · 평균 모지 · 최근 관수/방제일 · 병해 이력 · 예상/실제 상품 수확량을 보고, <b>528주 상세 펼치기</b>로 기존 나무별 처방표를 그대로 확인하세요.</p>
       </section>
 
-      <section class="card" id="zoneSummary"></section>
-
-      <section class="card">
-        <div class="card-head">
-          <div>
-            <h2>나무별 처방</h2>
-            <p class="card-sub" id="treeSub">구역을 선택하세요</p>
-          </div>
-        </div>
-        <div class="chip-row" id="statusFilter" style="margin-top:10px"></div>
-        <div class="table-wrap">
-          <table class="tree-table" id="treeTable" aria-label="나무별 세력과 AI 처방"></table>
-        </div>
-        <p class="table-note" id="treeNote">⚠ 가지 길이 3.2m 초과 4주(4.0·14.0·16.0·19.0m)는 원자료 오기 의심 — 현장 확인이 필요합니다.</p>
-      </section>
+      <div class="line-grid" id="lineCards"></div>
     </section>
 
     <!-- ============ 3. 영농일지 ============ -->
@@ -561,6 +680,8 @@
             <p class="card-sub" id="logSub">1~9월 · 기존 115 + 수확기 보강 41 = 156건</p>
           </div>
         </div>
+        <button class="csv-btn" id="csvExportBtn" type="button">📄 친환경 인증용 내역서 내보내기 (CSV)</button>
+        <p class="csv-hint">포도_방제 · 포도_시비 · 포도_관수 · 포도_수확 기록 → 날짜 · 구분 · 구역 · 자재명 · 희석배수/투입량 · 출처 (UTF-8 BOM · Excel 한글 안 깨짐)</p>
         <div class="filter-label">월별</div>
         <div class="chip-row" id="monthChips"></div>
         <div class="filter-label">카테고리</div>
@@ -571,7 +692,7 @@
           <button class="search-clear" id="logClear" type="button" aria-label="검색어 지우기">✕</button>
         </div>
         <div class="log-count" id="logCount"></div>
-        <p class="log-note">※ 11월 날짜 기록 4건은 원본 자동 기록의 날짜 오류 의심 — 카드에 <b>날짜 확인</b> 배지로 표시합니다.</p>
+        <p class="log-note">※ 과거 1~9월 밖 <b>11월 원본 기록 4건</b>만 <b>11월 원본·참고</b> 배지로 표시합니다. 오늘(12.16) 이후·내년(2027) 기록과 내가 추가한 기록은 <b>신규 기록</b> 배지로 정상 표시합니다.</p>
       </section>
       <div class="timeline" id="logList"></div>
     </section>
@@ -584,6 +705,17 @@
           <h2>빠릿에게 말하거나 톡으로 보내면 끝</h2>
           <p>밭에서 음성메모로 남기거나 톡 한 줄만 보내면, 빠릿이 <b>카테고리·구역·수치</b>를 읽어 영농일지에 쌓아 드려요. 아래 예시를 눌러 바로 시험해 보세요.</p>
         </div>
+      </section>
+
+      <section class="card" id="voicePresetCard">
+        <div class="card-head">
+          <div>
+            <h2>3초 원터치 프리셋</h2>
+            <p class="card-sub">장갑 끼고 누르기 쉬운 큰 버튼 · 관수·방제는 누르는 즉시 영농일지에 기록됩니다</p>
+          </div>
+        </div>
+        <div class="preset-grid" id="voicePresets"></div>
+        <div class="preset-result" id="presetResult" aria-live="polite"></div>
       </section>
 
       <section class="card">
@@ -622,6 +754,14 @@
           <label class="date-field">날짜<input id="memoDate" type="date" aria-label="기록 날짜 (비우면 오늘)"></label>
           <button id="recordBtn" class="primary-btn" type="button">✦ 빠릿으로 자동 분류·기록</button>
         </div>
+        <div class="photo-field">
+          <div class="photo-head">📷 병해 사진 첨부 <span>선택 → 320px 자동 축소 미리보기 → 일지에 함께 저장</span></div>
+          <div class="photo-actions">
+            <label class="photo-btn" for="photoInput">📎 사진 선택 / 촬영<input id="photoInput" type="file" accept="image/*" aria-label="병해 사진 선택"></label>
+            <a class="chat-link mini" href="prompt:포도밭 병해 사진 보낼게, 판독해서 일지에 기록해 줘">💬 피클 채팅으로 사진 판독 요청</a>
+          </div>
+          <div id="photoPreview" class="photo-preview" hidden></div>
+        </div>
         <div id="parseResult" class="parse-result" hidden></div>
       </section>
 
@@ -646,19 +786,53 @@
   </main>
 </div>
 
+<div class="photo-modal" id="photoModal" hidden role="dialog" aria-modal="true" aria-label="병해 사진 크게 보기">
+  <button class="photo-modal-close" type="button" id="photoModalClose" aria-label="사진 닫기">✕</button>
+  <img id="photoModalImg" alt="병해 사진 크게 보기">
+</div>
+
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <noscript><p style="padding:20px;color:#C6CFE3">이 대시보드는 자바스크립트가 필요합니다.</p></noscript>
 
 <script>
-const FARM_DATA = {"meta":{"farm":"솔이숲농장","region":"충남 부여","updated":"2026-12-16","trees":528,"zones":12,"moji":8585,"avgLenAll":1.95,"weatherCount":18386,"weatherPeriod":"2026-01-01 ~ 2026-12-17","buns":6846,"forecastKg":2452.26,"actualKg":1240,"actualRate":50.6,"processedKg":302,"discardedKg":910.26,"baseLogs":156,"existingLogs":115,"addedLogs":41},"dist":{"n":422,"u":79,"w":25,"x":2},"zones":[{"id":"h1-1","sid":"하우스1동_1번","short":"1-1","name":"하우스 1동 1열","kind":"하우스","age":"4년생","trees_count":47,"moji":807,"avgLen":1.85,"buns":607,"forecastKg":212.45,"actualKg":122,"st":[35,8,4,0],"diag":"가지 2.8m 세력 강함. 1.5송이 착과 시도 및 수세 조절 권장."},{"id":"h1-2","sid":"하우스1동_2번","short":"1-2","name":"하우스 1동 2열","kind":"하우스","age":"4년생","trees_count":49,"moji":818,"avgLen":1.66,"buns":598,"forecastKg":209.3,"actualKg":114,"st":[40,5,4,0],"diag":"밀식 구간(결과지 28개). 1송이 엄수. 통풍 불량 및 착색 지연 주의."},{"id":"h1-3","sid":"하우스1동_3번","short":"1-3","name":"하우스 1동 3열","kind":"하우스","age":"4년생","trees_count":52,"moji":783,"avgLen":2.18,"buns":764,"forecastKg":267.4,"actualKg":160,"st":[42,6,4,0],"diag":"가지 2.3m 세력 우수. 잎 18장 확보 시 1.5송이(2송이 혼용) 전략 가능."},{"id":"h2-1","sid":"하우스2동_1번","short":"2-1","name":"하우스 2동 1열","kind":"하우스","age":"4년생","trees_count":46,"moji":744,"avgLen":1.62,"buns":721,"forecastKg":252.35,"actualKg":152,"st":[43,0,2,1],"diag":"신규 조성 구역 세력 확장기. 1송이 착과로 나무 틀 잡기 우선."},{"id":"h2-2","sid":"하우스2동_2번","short":"2-2","name":"하우스 2동 2열","kind":"하우스","age":"4년생","trees_count":46,"moji":765,"avgLen":1.63,"buns":535,"forecastKg":187.25,"actualKg":106,"st":[44,0,2,0],"diag":"가지 길이 1.8m 미달 시 무착과 권장. 수관 점유율 확대 집중."},{"id":"h2-3","sid":"하우스2동_3번","short":"2-3","name":"하우스 2동 3열","kind":"하우스","age":"4년생","trees_count":45,"moji":802,"avgLen":1.8,"buns":611,"forecastKg":213.85,"actualKg":126,"st":[44,0,1,0],"diag":"1동 대비 관수 10% 증량하여 신초 신장 유도."},{"id":"n1","sid":"노지 1번","short":"노지1","name":"노지 1번","kind":"노지","age":"11년생","trees_count":44,"moji":735,"avgLen":2.1,"buns":599,"forecastKg":227.62,"actualKg":105,"st":[29,13,2,0],"diag":"11년생 성목. 가지 3m 확보. 고품질 다수확 가능군. 2송이 혼용 권장."},{"id":"n2","sid":"노지 2번","short":"노지2","name":"노지 2번","kind":"노지","age":"11년생","trees_count":45,"moji":692,"avgLen":1.97,"buns":611,"forecastKg":213.85,"actualKg":92,"st":[37,6,1,1],"diag":"세력 약화(가지 1m 내외). 올해는 1송이만 달고 수세 회복에 집중."},{"id":"n3","sid":"노지 3번","short":"노지3","name":"노지 3번","kind":"노지","age":"11년생","trees_count":44,"moji":718,"avgLen":2.1,"buns":598,"forecastKg":227.24,"actualKg":102,"st":[29,13,2,0],"diag":"표준 세력. 1모지 1송이(380g) 고수 시 최상급 당도 확보 예상."},{"id":"n4","sid":"노지 4번","short":"노지4","name":"노지 4번","kind":"노지","age":"11년생","trees_count":43,"moji":679,"avgLen":2.13,"buns":527,"forecastKg":184.45,"actualKg":66,"st":[28,15,0,0],"diag":"결과모지 밀도 높음. 도장지 조기 제거 및 광 환경 개선 필수."},{"id":"n5","sid":"노지 5번","short":"노지5","name":"노지 5번","kind":"노지","age":"11년생","trees_count":44,"moji":642,"avgLen":2.02,"buns":562,"forecastKg":213.56,"actualKg":80,"st":[33,9,2,0],"diag":"수세 우수 구역. GDD 1,100도 도달 전 선행 착색 관리 필요."},{"id":"n6","sid":"노지 6번","short":"노지6","name":"노지 6번","kind":"노지","age":"11년생","trees_count":23,"moji":400,"avgLen":2.75,"buns":113,"forecastKg":42.94,"actualKg":15,"st":[18,4,1,0],"diag":"성목 안정기. 하반기 EC 조절 위해 관수량 정밀 제어 대상."}],"trees":{"h1-1":[[1,17,2,0],[2,14,1.9,0],[3,20,2,0],[4,23,2.1,0],[5,17,1.7,0],[6,24,2.2,0],[7,18,1.7,0],[8,12,1.6,0],[9,20,1.8,0],[10,17,1.8,0],[11,16,1.8,0],[12,28,3,1],[13,15,1.2,0],[14,15,1.7,0],[15,14,1.8,0],[16,11,1.2,0],[17,9,1,2],[18,13,1.6,0],[19,22,2.1,0],[20,17,1.6,0],[21,21,2.3,1],[22,23,2.7,1],[23,16,1.9,0],[24,11,4,1],[25,17,1.8,0],[26,18,1.6,0],[27,26,2.4,1],[28,17,1.7,0],[29,14,1.1,2],[30,21,1.8,0],[31,12,1.1,2],[32,15,1.7,0],[33,18,1.9,0],[34,16,1.6,0],[35,15,1.5,0],[36,14,1.4,0],[37,19,2,0],[38,9,1.4,0],[39,13,1.4,0],[40,17,2.1,0],[41,14,1.6,0],[42,16,1.9,0],[43,27,2.8,1],[44,28,2.8,1],[45,14,1.3,0],[46,8,0.5,2],[47,26,2.7,1]],"h1-2":[[1,15,1.8,0],[2,15,1.8,0],[3,19,2,0],[4,23,1.9,0],[5,18,1.9,0],[6,13,1.4,0],[7,16,1.5,0],[8,13,1.3,0],[9,14,1.5,0],[10,14,1.3,0],[11,19,2,0],[12,13,1.4,0],[13,18,1.8,0],[14,18,1.6,0],[15,21,1.8,0],[16,22,2.3,1],[17,18,1.7,0],[18,13,1.4,0],[19,13,1.4,0],[20,15,1.6,0],[21,15,1.3,0],[22,15,1.1,2],[23,4,0.5,2],[24,18,1.8,0],[25,21,2,0],[26,14,1.3,0],[27,20,2.1,0],[28,19,2,0],[29,16,1.6,0],[30,21,1.8,0],[31,14,1.4,0],[32,22,2.3,1],[33,12,1.5,0],[34,21,1.9,0],[35,14,1.5,0],[36,14,1.4,0],[37,11,0.9,2],[38,15,1.5,0],[39,19,2.1,0],[40,16,1.5,0],[41,20,2.2,0],[42,15,1.7,0],[43,24,2.4,1],[44,27,2.6,1],[45,18,1.5,0],[46,7,0.6,2],[47,23,2.5,1],[48,18,1.4,0],[49,15,1.7,0]],"h1-3":[[1,19,2.1,0],[2,14,1.8,0],[3,19,1.8,0],[4,12,1.1,2],[5,12,14,1],[6,14,1.7,0],[7,13,1.5,0],[8,13,1.6,0],[9,12,1.6,0],[10,13,1.6,0],[11,18,1.9,0],[12,14,1.6,0],[13,14,1.7,0],[14,14,1.6,0],[15,14,1.4,0],[16,17,2,0],[17,13,1.4,0],[18,13,16,1],[19,17,1.9,0],[20,14,1.5,0],[21,14,1.8,0],[22,15,1.6,0],[23,16,1.7,0],[24,15,1.6,0],[25,13,1.6,0],[26,15,1.7,0],[27,14,1.5,0],[28,16,1.8,0],[29,9,1.4,0],[30,22,2.3,1],[31,9,0.9,2],[32,16,1.5,0],[33,12,1.3,0],[34,16,1.9,0],[35,10,1.5,0],[36,12,1.1,2],[37,13,1.5,0],[38,17,1.9,0],[39,15,1.7,0],[40,13,1.7,0],[41,20,2.3,1],[42,22,2.4,1],[43,13,1.5,0],[44,26,2.9,1],[45,14,1.1,2],[46,16,1.6,0],[47,21,1.8,0],[48,14,1.3,0],[49,16,1.7,0],[50,17,1.8,0],[51,21,1.9,0],[52,12,1.3,0]],"h2-1":[[1,14,1.8,0],[2,16,1.7,0],[3,17,1.8,0],[4,19,1.8,0],[5,13,1.4,0],[6,17,1.6,0],[7,18,1.6,0],[8,15,1.7,0],[9,19,1.8,0],[10,17,1.5,0],[11,17,1.8,0],[12,15,1.6,0],[13,20,1.9,0],[14,17,1.8,0],[15,17,1.6,0],[16,17,1.8,0],[17,14,1.6,0],[18,17,1.7,0],[19,16,1.7,0],[20,15,1.7,0],[21,14,1.3,0],[22,9,1,2],[23,16,1.5,0],[24,20,1.8,0],[25,15,1.5,0],[26,17,1.8,0],[27,18,1.7,0],[28,16,1.1,2],[29,19,1.6,0],[30,18,1.7,0],[31,17,1.8,0],[32,17,1.6,0],[33,16,1.5,0],[34,16,1.5,0],[35,16,1.8,0],[36,0,0,3],[37,17,1.7,0],[38,17,1.7,0],[39,20,1.6,0],[40,17,1.7,0],[41,16,1.8,0],[42,17,1.8,0],[43,15,1.8,0],[44,19,2,0],[45,17,1.8,0],[46,15,1.7,0]],"h2-2":[[1,17,1.7,0],[2,16,1.7,0],[3,17,1.8,0],[4,21,1.8,0],[5,18,1.7,0],[6,19,1.5,0],[7,16,1.7,0],[8,17,1.6,0],[9,18,1.6,0],[10,17,1.5,0],[11,17,1.6,0],[12,15,1.5,0],[13,18,1.6,0],[14,16,1.6,0],[15,15,1.5,0],[16,18,1.9,0],[17,16,1.6,0],[18,16,1.7,0],[19,18,1.6,0],[20,17,1.4,0],[21,19,1.8,0],[22,7,0.6,2],[23,17,1.6,0],[24,21,1.9,0],[25,17,1.6,0],[26,15,1.8,0],[27,15,1.6,0],[28,21,2,0],[29,11,1.3,0],[30,18,1.8,0],[31,20,1.8,0],[32,13,1.5,0],[33,17,1.8,0],[34,15,1.7,0],[35,19,1.7,0],[36,15,1.5,0],[37,15,1.4,0],[38,14,1.5,0],[39,20,2.1,0],[40,13,1.5,0],[41,17,1.9,0],[42,17,1.5,0],[43,19,1.6,0],[44,16,1.9,0],[45,19,1.9,0],[46,13,1.1,2]],"h2-3":[[1,16,1.8,0],[2,20,1.9,0],[3,22,1.8,0],[4,17,1.8,0],[5,18,1.9,0],[6,20,2,0],[7,16,1.6,0],[8,21,2,0],[9,15,1.7,0],[10,18,1.9,0],[11,20,1.9,0],[12,15,1.7,0],[13,18,1.9,0],[14,13,1.6,0],[15,17,1.9,0],[16,17,1.9,0],[17,19,1.9,0],[18,17,1.5,0],[19,22,1.9,0],[20,21,1.9,0],[21,10,0.9,2],[22,22,2.1,0],[23,16,1.8,0],[24,19,1.8,0],[25,17,1.7,0],[26,16,1.8,0],[27,18,1.7,0],[28,17,1.9,0],[29,16,1.9,0],[30,23,1.9,0],[31,16,1.7,0],[32,19,1.9,0],[33,18,1.7,0],[34,22,2,0],[35,15,1.7,0],[36,17,1.9,0],[37,16,1.8,0],[38,19,1.8,0],[39,18,1.7,0],[40,17,1.8,0],[41,19,2.1,0],[42,21,1.6,0],[43,16,2,0],[44,17,1.7,0],[45,16,1.5,0]],"n1":[[1,10,1.1,2],[2,15,2.1,0],[3,18,2.2,0],[4,15,2.3,1],[5,8,0.8,2],[6,18,1.8,0],[7,14,2.1,0],[8,18,2.5,1],[9,16,1.8,0],[10,17,2.5,1],[11,16,1.9,0],[12,16,2.4,1],[13,17,2.2,0],[14,17,2.2,0],[15,17,2,0],[16,21,2.7,1],[17,18,2.2,0],[18,15,2,0],[19,20,2,0],[20,17,2.3,1],[21,19,1.9,0],[22,12,1.6,0],[23,11,1.5,0],[24,20,2.4,1],[25,17,1.8,0],[26,21,2.4,1],[27,14,2.2,0],[28,18,2.2,0],[29,13,2,0],[30,18,2.1,0],[31,19,2.3,1],[32,18,2.2,0],[33,14,2,0],[34,20,2.2,0],[35,16,2.1,0],[36,17,2.2,0],[37,18,2.2,0],[38,19,2.2,0],[39,17,2.3,1],[40,20,2.3,1],[41,21,2.3,1],[42,17,2.2,0],[43,21,2.6,1],[44,12,1.9,0]],"n2":[[1,null,null,3],[2,15,1.9,0],[3,13,1.6,0],[4,20,2.1,0],[5,15,1.9,0],[6,17,2.4,1],[7,16,2.1,0],[8,19,2,0],[9,18,2.1,0],[10,17,2,0],[11,20,2,0],[12,15,1.9,0],[13,16,2,0],[14,18,2.1,0],[15,15,1.9,0],[16,19,2.5,1],[17,19,2.1,0],[18,14,2,0],[19,21,2.5,1],[20,13,1.8,0],[21,17,1.9,0],[22,10,1.4,0],[23,10,1.6,0],[24,7,0.8,2],[25,11,1.5,0],[26,17,2.1,0],[27,15,2.4,1],[28,12,2,0],[29,20,2.1,0],[30,15,2.2,0],[31,12,1.6,0],[32,16,2.2,0],[33,17,2,0],[34,16,2.2,0],[35,16,1.9,0],[36,17,1.9,0],[37,15,2,0],[38,14,1.8,0],[39,19,2.2,0],[40,14,1.7,0],[41,16,2.4,1],[42,16,2,0],[43,21,2.5,1],[44,14,1.6,0],[45,15,1.8,0]],"n3":[[1,13,1.5,0],[2,12,1.7,0],[3,19,2.3,1],[4,21,2.4,1],[5,16,2.1,0],[6,19,2.1,0],[7,16,2.1,0],[8,19,2.2,0],[9,19,2.5,1],[10,17,2.1,0],[11,18,2.2,0],[12,20,2.5,1],[13,17,2.2,0],[14,15,2.2,0],[15,16,2.2,0],[16,19,2.1,0],[17,17,2.3,1],[18,20,2.1,0],[19,17,2.2,0],[20,19,2.4,1],[21,18,2.2,0],[22,9,1,2],[23,19,2.4,1],[24,13,1.6,0],[25,11,1.1,2],[26,14,1.8,0],[27,15,2.2,0],[28,18,2.1,0],[29,19,2.6,1],[30,14,2.1,0],[31,17,2.1,0],[32,15,1.9,0],[33,19,2.6,1],[34,17,2.3,1],[35,16,2.2,0],[36,15,2,0],[37,16,2.3,1],[38,19,2.4,1],[39,16,2,0],[40,17,2.2,0],[41,18,2.1,0],[42,15,1.8,0],[43,19,2.4,1],[44,null,1.5,0]],"n4":[[1,11,1.5,0],[2,15,1.8,0],[3,18,2.1,0],[4,20,2.3,1],[5,14,2.2,0],[6,20,2.2,0],[7,13,1.6,0],[8,19,2.5,1],[9,20,2.1,0],[10,16,2.3,1],[11,16,2.1,0],[12,16,2.1,0],[13,16,2.4,1],[14,17,2.3,1],[15,16,2.3,1],[16,16,2.2,0],[17,18,2.3,1],[18,13,2.2,0],[19,16,2.3,1],[20,16,2.2,0],[21,13,2,0],[22,10,1.3,0],[23,14,2.3,1],[24,18,2.5,1],[25,15,2.2,0],[26,13,2.3,1],[27,13,2.3,1],[28,14,2,0],[29,16,2.1,0],[30,14,2.1,0],[31,17,2.1,0],[32,18,2.1,0],[33,17,2.1,0],[34,16,2.2,0],[35,19,2,0],[36,17,2.3,1],[37,17,2.2,0],[38,20,2.5,1],[39,17,2.2,0],[40,16,2.2,0],[41,19,2.3,1],[42,14,1.7,0],[43,6,1.4,0]],"n5":[[1,12,1.5,0],[2,16,2,0],[3,13,2.1,0],[4,16,2.3,1],[5,16,2,0],[6,14,2,0],[7,15,2.2,0],[8,17,2.1,0],[9,15,2.2,0],[10,15,2.1,0],[11,13,1.9,0],[12,16,2.3,1],[13,16,2.3,1],[14,13,2.1,0],[15,18,2.2,0],[16,15,2.2,0],[17,15,2.2,0],[18,16,2.1,0],[19,12,1.7,0],[20,14,2.3,1],[21,16,2.2,0],[22,5,1.1,2],[23,14,2.1,0],[24,15,2.2,0],[25,13,1.9,0],[26,16,2.2,0],[27,20,2.7,1],[28,10,1.2,0],[29,16,2.4,1],[30,17,2.4,1],[31,16,2.4,1],[32,4,0.8,2],[33,22,1.8,0],[34,12,1.6,0],[35,18,2.2,0],[36,13,2.1,0],[37,18,2.3,1],[38,17,2.2,0],[39,15,2.2,0],[40,16,1.8,0],[41,12,2,0],[42,16,2.1,0],[43,13,1.8,0],[44,11,1.3,0]],"n6":[[1,7,1.1,2],[2,18,2,0],[3,19,2.1,0],[4,16,2,0],[5,16,2.3,1],[6,22,2.1,0],[7,21,2,0],[8,17,1.9,0],[9,21,2.2,0],[10,19,19,1],[11,21,1.9,0],[12,21,2,0],[13,20,2.1,0],[14,21,2.2,0],[15,18,2.1,0],[16,24,2.2,0],[17,12,2,0],[18,14,2.2,0],[19,14,2,0],[20,17,2.4,1],[21,18,2.4,1],[22,11,1.5,0],[23,13,1.6,0]]},"special":{"h1-1|1":{"note":"앞 라인 시작"},"h1-1|23":{"note":"뒷 라인 시작"},"h1-1|27":{"var":"샤인머스캣","note":"26~27번 가운데 1년생 캠벨 보식"},"h1-1|28":{"note":"27~28번 가운데 1년생 캠벨 보식"},"h1-1|38":{"var":"샤인머스캣","note":"37~38번 가운데 1년생 캠벨 보식"},"h1-1|41":{"var":"샤인머스캣"},"h1-1|43":{"var":"샤인머스캣","note":"42~43번 가운데 1년생 캠벨 보식"},"h1-1|44":{"var":"샤인머스캣"},"h1-1|45":{"note":"44~45번 가운데 1년생 캠벨 보식"},"h1-2|1":{"note":"앞 라인 시작"},"h1-2|25":{"note":"뒷 라인 시작"},"h1-2|33":{"note":"양쪽끝 2개씩 겹침"},"h1-2|42":{"note":"41~42번 가운데 1년생 캠벨 보식"},"h1-2|46":{"note":"3년생 캠벨"},"h1-3|1":{"note":"앞 라인 시작"},"h1-3|26":{"note":"뒷 라인 시작"},"h1-3|35":{"note":"34~35번 가운데 1년생 캠벨 보식"},"h1-3|45":{"note":"3년생 캠벨"},"h2-1|1":{"note":"앞 라인 시작"},"h2-1|23":{"note":"뒷 라인 시작"},"h2-1|36":{"note":"1년생 캠벨, 열매 없음"},"h2-2|1":{"note":"앞 라인 시작"},"h2-2|23":{"note":"뒷 라인 시작"},"h2-3|1":{"note":"앞 라인 시작","graft":"메가블랙_흑포도, 조생종"},"h2-3|3":{"graft":"낭만홍옌_적포도"},"h2-3|5":{"graft":"레드클라렛_적포도"},"h2-3|7":{"graft":"캔디 클라렛_청포도"},"h2-3|9":{"graft":"마이하트_적포도"},"h2-3|11":{"graft":"슈팅스타_청포도"},"h2-3|13":{"graft":"뉴써틴_청포도"},"h2-3|15":{"graft":"쥬얼머스캣_청포도"},"h2-3|17":{"graft":"BK씨들레스_흑포도"},"h2-3|19":{"graft":"오로라블랙_흑포도, 거봉타입"},"h2-3|21":{"graft":"아즈마씨즈쿠_흑포도, 거봉타입"},"h2-3|22":{"note":"뒷 라인 시작","graft":"자옥_흑포도, 거봉"},"h2-3|42":{"note":"3년생 캠벨"},"n1|1":{"note":"앞 라인 시작"},"n1|24":{"note":"뒷 라인 시작"},"n2|24":{"note":"뒷 라인 시작"},"n3|1":{"note":"앞 라인 시작"},"n3|23":{"note":"뒷 라인 시작"},"n4|23":{"note":"뒷 라인 시작"},"n5|1":{"note":"앞 라인 시작"},"n5|23":{"note":"뒷 라인 시작"},"n6|1":{"note":"앞 라인 시작"},"n6|17":{"note":"뒷 라인 시작"}},"logs":[{"d":"2026-03-06","c":"관수","z":"","t":"하우스 포도 물주기 1.5톤 2동","s":"farmmorning","id":"b001","k":1},{"d":"2026-03-07","c":"관수","z":"","t":"하우스 포도 물주기 5톤 2동","s":"farmmorning","id":"b002","k":2},{"d":"2026-03-09","c":"관수","z":"","t":"포도 하우스 관수 3동 4동 각 1.5톤씩. 포도 가지 파쇄(노지+하우스 전체). 하우스 이파리 정리","s":"farmmorning","id":"b003","k":3},{"d":"2026-03-11","c":"관수","z":"","t":"캠벨 포도 관수 3동 4동 가운데줄 2톤씩. 양배추 관수 2톤","s":"farmmorning","id":"b004","k":4},{"d":"2026-03-22","c":"관수","z":"","t":"캠벨 하우스 1동 2동 5톤 관수. 캠벨 노지 조피작업 4번줄 완료 5번줄 50%","s":"farmmorning","id":"b005","k":5},{"d":"2026-03-23","c":"관수","z":"","t":"캠벨 1,2동 하우스 관수 3톤. 캠벨 노지 조피작업 완료. 쌈채소 관수 2톤","s":"farmmorning","id":"b006","k":6},{"d":"2026-03-27","c":"관수","z":"","t":"양배추 관수 1.5톤 10:00. 캠벨 하우스 1동 2동 관수 360평기준 오전 2.5톤 오후 5톤","s":"farmmorning","id":"b007","k":7},{"d":"2026-03-29","c":"관수","z":"","t":"캠벨 하우스 1동 2동 5톤 관수. 캠벨 하우스 노지 5톤 관수","s":"farmmorning","id":"b008","k":8},{"d":"2026-03-30","c":"관수","z":"","t":"캠벨 하우스 노지 관수 오전 5톤+오후 5톤","s":"farmmorning","id":"b009","k":9},{"d":"2026-04-06","c":"관수","z":"","t":"시설 관주 2톤 3줄 08:30~. 양쪽시설 가운데 1동 좌측면 비 안맞은 곳","s":"farmmorning","id":"b010","k":10},{"d":"2026-03-06","c":"관수","z":"","t":"하우스 포도 물주기 1.5톤 2동","s":"farmmorning","id":"b011","k":11},{"d":"2026-03-07","c":"관수","z":"","t":"하우스 포도 물주기 5톤 2동","s":"farmmorning","id":"b012","k":12},{"d":"2026-03-09","c":"관수","z":"","t":"포도 하우스 관수 3동 4동 각 1.5톤씩. 포도 가지 파쇄(노지+하우스 전체). 하우스 이파리 정리","s":"farmmorning","id":"b013","k":13},{"d":"2026-03-11","c":"관수","z":"","t":"캠벨 포도 관수 3동 4동 가운데줄 2톤씩. 양배추 관수 2톤","s":"farmmorning","id":"b014","k":14},{"d":"2026-03-22","c":"관수","z":"","t":"캠벨 하우스 1동 2동 5톤 관수. 캠벨 노지 조피작업 4번줄 완료 5번줄 50%","s":"farmmorning","id":"b015","k":15},{"d":"2026-03-23","c":"관수","z":"","t":"캠벨 1,2동 하우스 관수 3톤. 캠벨 노지 조피작업 완료. 쌈채소 관수 2톤","s":"farmmorning","id":"b016","k":16},{"d":"2026-03-27","c":"관수","z":"","t":"양배추 관수 1.5톤 10:00. 캠벨 하우스 1동 2동 관수 360평기준 오전 2.5톤 오후 5톤","s":"farmmorning","id":"b017","k":17},{"d":"2026-03-29","c":"관수","z":"","t":"캠벨 하우스 1동 2동 5톤 관수. 캠벨 하우스 노지 5톤 관수","s":"farmmorning","id":"b018","k":18},{"d":"2026-03-30","c":"관수","z":"","t":"캠벨 하우스 노지 관수 오전 5톤+오후 5톤","s":"farmmorning","id":"b019","k":19},{"d":"2026-04-06","c":"관수","z":"","t":"시설 관주 2톤 3줄 08:30~. 양쪽시설 가운데 1동 좌측면 비 안맞은 곳","s":"farmmorning","id":"b020","k":20},{"d":"2026-04-17","c":"관수","z":"1동","t":"1동 · 2톤 · 점적","s":"claude","id":"b021","k":21},{"d":"2026-04-13","c":"관수","z":"1동2번줄,2동2번줄,2동3번줄","t":"1동2번줄,2동2번줄,2동3번줄 · 7톤 · 점적 · 뒷쪽부분마름상태","s":"claude","id":"b022","k":22},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 상태","s":"claude","id":"b023","k":23},{"d":"2026-05-12","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b024","k":24},{"d":"2026-05-26","c":"관수","z":"","t":"노지 물고이는 바깥쪽","s":"claude","id":"b025","k":25},{"d":"2026-05-26","c":"관수","z":"","t":"물고이는 바깥쪽 자리","s":"claude","id":"b026","k":26},{"d":"2026-06-05","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b027","k":27},{"d":"2026-04-19","c":"관수","z":"","t":"물이 고이는 바깥쪽","s":"claude","id":"b028","k":28},{"d":"2026-04-19","c":"관수","z":"","t":"물고임","s":"claude","id":"b029","k":29},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b030","k":30},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 바깥쪽 자리","s":"claude","id":"b031","k":31},{"d":"2026-07-09","c":"관수","z":"","t":"물고임","s":"claude","id":"b032","k":32},{"d":"2026-07-10","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b033","k":33},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b034","k":34},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 상태","s":"claude","id":"b035","k":35},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b036","k":36},{"d":"2026-07-12","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b037","k":37},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 상태","s":"claude","id":"b038","k":38},{"d":"2026-07-14","c":"관수","z":"","t":"물고임","s":"claude","id":"b039","k":39},{"d":"2026-07-14","c":"관수","z":"","t":"물고이는 현상 발생","s":"claude","id":"b040","k":40},{"d":"2026-07-15","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b041","k":41},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 바깥쪽 자리","s":"claude","id":"b042","k":42},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b043","k":43},{"d":"2026-07-17","c":"관수","z":"","t":"노지물고이는바깥쪽","s":"claude","id":"b044","k":44},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b045","k":45},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 현상 발생","s":"claude","id":"b046","k":46},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 현상 발생","s":"claude","id":"b047","k":47},{"d":"2026-11-10","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b048","k":48},{"d":"2026-11-10","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b049","k":49},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b050","k":50},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b051","k":51},{"d":"2026-04-06","c":"생육","z":"","t":"신초신장기 · 잎상태 전반적 양호, 3번줄 2주 잎끝 황화 의심 · 추가 관찰 필요 · (내부 22, 습도 75)","s":"claude","id":"b052","k":52},{"d":"2026-03-14","c":"생육","z":"","t":"정식 1년생 포도 접목묘 식재. 랑만홍옌 1주, 메가블랙(캠벨615) 1주 · (내부 5.2)","s":"farmmorning","id":"b053","k":53},{"d":"2026-04-12","c":"생육","z":"","t":"휴면기 · 토양수분+절단면곰팡이 토양 적습~약건조 경계. 관수 내일로 연기. 전정 절단면 곳곳 검은 곰팡이 발견. 일비현상 수액 부패균 번식 추정. 유황자재 살포 완료 · 친환경 석회보르도 도포 고려","s":"claude","id":"b054","k":54},{"d":"2026-03-14","c":"생육","z":"","t":"정식 1년생 포도 접목묘 식재. 랑만홍옌 1주, 메가블랙(캠벨615) 1주 · (내부 5.2)","s":"farmmorning","id":"b055","k":55},{"d":"2026-04-12","c":"생육","z":"하우스1동앞/중간/뒤 하우스2동중간/앞 노지앞/중간/뒤","t":"발아기 · 신초발아상태 전체 1cm 내외 부풀음. 하우스5개체 노지3개체. 발아기 진입 확인 · 첫 샘플 측정 기록","s":"claude","id":"b056","k":56},{"d":"2026-04-17","c":"생육","z":"1동","t":"잎색 진하고 좋음 · (내부 28, 습도 65)","s":"claude","id":"b057","k":57},{"d":"2026-04-18","c":"생육","z":"","t":"초생재배시작후완료","s":"claude","id":"b058","k":58},{"d":"2026-05-14","c":"생육","z":"","t":"예초 실시, 하우스2차 완료, 노지비가림1차","s":"claude","id":"b059","k":59},{"d":"2026-04-12","c":"생육","z":"","t":"휴면기 · 토양수분+절단면곰팡이 토양 적습~약건조 경계. 관수 내일로 연기. 전정 절단면 곳곳 검은 곰팡이 발견. 일비현상 수액 부패균 번식 추정. 유황자재 살포 완료 · 친환경 석회보르도 도포 고려","s":"claude","id":"b060","k":60},{"d":"2026-07-11","c":"생육","z":"","t":"예초, 하우스2차완료, 노지비가림1차, 물고이는바깥쪽자리, 잡초무성","s":"claude","id":"b061","k":61},{"d":"2026-07-14","c":"생육","z":"","t":"예초 완료","s":"claude","id":"b062","k":62},{"d":"2026-03-25","c":"시비","z":"","t":"엽면시비 20L. 팜쓰리160ml+키토나이스플러스20ml","s":"farmmorning","id":"b063","k":63},{"d":"2026-03-25","c":"시비","z":"","t":"엽면시비 20L. 팜쓰리160ml+키토나이스플러스20ml","s":"farmmorning","id":"b064","k":64},{"d":"2026-04-12","c":"방제","z":"","t":"균방제 · 모두싹(나라바이오) 유황자재 살포. 공시-3-6-016. 주성분 황15%+항진균미생물추출물. 일비현상 절단면 곰팡이 예방. 하우스+노지 전체. 희석 20L당 40ml. 총 70L 사용(140ml).","s":"farmmorning","id":"b065","k":65},{"d":"2026-04-15","c":"방제","z":"","t":"방조망설치 하우스1동2동상단측창 설치완료","s":"claude","id":"b066","k":66},{"d":"2026-04-19","c":"방제","z":"","t":"하우스 예초 완료","s":"claude","id":"b067","k":67},{"d":"2026-05-26","c":"방제","z":"","t":"예초 실시, 하우스 2차 완료, 노지 비가림 1차","s":"claude","id":"b068","k":68},{"d":"2026-04-12","c":"방제","z":"","t":"유황자재 · 일비현상 곰팡이 예방 연하게 살포","s":"claude","id":"b069","k":69},{"d":"2026-04-19","c":"방제","z":"","t":"예초 실시","s":"claude","id":"b070","k":70},{"d":"2026-04-19","c":"방제","z":"","t":"예초 실시","s":"claude","id":"b071","k":71},{"d":"2026-04-19","c":"방제","z":"","t":"예초 작업","s":"claude","id":"b072","k":72},{"d":"2026-07-15","c":"방제","z":"","t":"예초 실시","s":"claude","id":"b073","k":73},{"d":"2026-04-19","c":"방제","z":"","t":"예초 실시","s":"claude","id":"b074","k":74},{"d":"2026-04-19","c":"방제","z":"","t":"예초 작업 수행","s":"claude","id":"b075","k":75},{"d":"2026-04-19","c":"방제","z":"","t":"예초 실시","s":"claude","id":"b076","k":76},{"d":"2026-04-12","c":"병해","z":"온실 곳곳","t":"전지작업_절단면 부패 곰팡이 · 온실 곳곳 · 심도 경 · 20% · 다싹_유황자재 살포 · 석회보르도 도포 추가 고려","s":"claude","id":"b077","k":77},{"d":"2026-04-14","c":"병해","z":"","t":"방조망설치 · 가설치추후보수","s":"claude","id":"b078","k":78},{"d":"2026-04-18","c":"병해","z":"","t":"하우스 예초","s":"claude","id":"b079","k":79},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽, 수로 부근","t":"초생재배중, 잡초관리 철저 · 노지 바깥쪽, 수로 부근 · 노지 예초 · 잡초 무성","s":"claude","id":"b080","k":80},{"d":"2026-05-12","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초 완료, 비가림 1차 완료 · 잡초 무성","s":"claude","id":"b081","k":81},{"d":"2026-05-12","c":"병해","z":"","t":"예초 하우스2차완료, 노지비가림1차, 물고이는바깥쪽자리 잡초무성","s":"claude","id":"b082","k":82},{"d":"2026-05-14","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 물고이는 현상, 잡초 무성","s":"claude","id":"b083","k":83},{"d":"2026-05-20","c":"병해","z":"","t":"예초 하우스2차완료, 노지비가림1차, 물고이는바깥쪽자리잡초무성","s":"claude","id":"b084","k":84},{"d":"2026-05-20","c":"병해","z":"","t":"예초 완료, 하우스2차 완료, 노지비가림1차, 물고이는 바깥쪽 자리, 잡초무성","s":"claude","id":"b085","k":85},{"d":"2026-05-26","c":"병해","z":"노지","t":"노지 · 잡초 무성","s":"claude","id":"b086","k":86},{"d":"2026-05-26","c":"병해","z":"노지","t":"노지 · 예초, 하우스2차완료, 노지비가림1차 · 잡초무성","s":"claude","id":"b087","k":87},{"d":"2026-06-05","c":"병해","z":"","t":"예초, 하우스2차완료, 노지비가림1차 · 잡초무성","s":"claude","id":"b088","k":88},{"d":"2026-04-19","c":"병해","z":"","t":"물고이는 바깥쪽자리 잡초무성","s":"claude","id":"b089","k":89},{"d":"2026-06-14","c":"병해","z":"","t":"예초 하우스2차완료 노지비가림1차 물고이는바깥쪽자리 잡초무성","s":"claude","id":"b090","k":90},{"d":"2026-04-12","c":"병해","z":"온실 곳곳","t":"절단면부패곰팡이 · 온실 곳곳 · 심도 경 · 20% · 유황자재 살포 · 석회보르도 도포 추가 고려","s":"claude","id":"b091","k":91},{"d":"2026-04-19","c":"병해","z":"","t":"예초, 하우스2차완료, 노지비가림1차 · 잡초무성","s":"claude","id":"b092","k":92},{"d":"2026-04-19","c":"병해","z":"노지비가림바깥쪽","t":"노지비가림바깥쪽 · 예초, 비가림 시공 · 잡초무성","s":"claude","id":"b093","k":93},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 잡초 무성","s":"claude","id":"b094","k":94},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 잡초 무성","s":"claude","id":"b095","k":95},{"d":"2026-07-09","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초 · 잡초무성","s":"claude","id":"b096","k":96},{"d":"2026-07-10","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초 실시, 비가림 1차 완료 · 잡초 무성","s":"claude","id":"b097","k":97},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초, 비가림 1차 완료 · 잡초 무성","s":"claude","id":"b098","k":98},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초 · 잡초 무성","s":"claude","id":"b099","k":99},{"d":"2026-04-19","c":"병해","z":"","t":"예초, 하우스2차 완료, 노지비가림1차 · 잡초무성","s":"claude","id":"b100","k":100},{"d":"2026-07-12","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초, 비가림 1차 완료 · 잡초 무성","s":"claude","id":"b101","k":101},{"d":"2026-04-19","c":"병해","z":"바깥쪽자리","t":"바깥쪽자리 · 잡초무성","s":"claude","id":"b102","k":102},{"d":"2026-07-14","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초, 비가림 1차 완료 · 잡초무성","s":"claude","id":"b103","k":103},{"d":"2026-07-14","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 잡초 무성","s":"claude","id":"b104","k":104},{"d":"2026-07-15","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 잡초 무성","s":"claude","id":"b105","k":105},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 잡초 무성","s":"claude","id":"b106","k":106},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초, 비가림 1차 완료 · 잡초 무성","s":"claude","id":"b107","k":107},{"d":"2026-07-17","c":"병해","z":"노지","t":"노지 · 예초 · 잡초무성","s":"claude","id":"b108","k":108},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초, 비가림 1차 완료 · 잡초 무성","s":"claude","id":"b109","k":109},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 잡초 무성","s":"claude","id":"b110","k":110},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 잡초 무성","s":"claude","id":"b111","k":111},{"d":"2026-11-10","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초, 비가림 1차 · 잡초무성","s":"claude","id":"b112","k":112},{"d":"2026-11-10","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초, 비가림 1차 완료 · 잡초 무성","s":"claude","id":"b113","k":113},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초, 비가림 1차 완료 · 잡초 무성","s":"claude","id":"b114","k":114},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초, 비가림 1차 완료 · 잡초 무성","s":"claude","id":"b115","k":115},{"d":"2026-07-22","c":"관수","z":"하우스 1동 2열 · 노지 4번","t":"착색 지연 구역(하우스 1동 2열·노지 4번) 물줄임 시작. 주 2회 2.5톤 → 1.4톤으로 40% 감량. 밀식으로 통풍이 나빠 봉지 안 습도부터 낮추는 목적","s":"빠릿 텍스트","rx":"관수 줄임 기록 저장. 다음 관수 전에 토양 수분(적습)과 봉지 안 습도를 먼저 확인하세요.","b":1,"id":"b116","k":116},{"d":"2026-07-25","c":"관수","z":"하우스 1동 3열 · 하우스 2동 3열","t":"착색 순조로운 구역(1동 3열·2동 3열)은 기존대로 2.5톤 유지. 2동 3열은 1동 대비 10% 증량 지시대로 유지","s":"빠릿 음성메모","rx":"관수 기록 저장. 관수량은 토양 수분과 착색 상태를 보고 다음 날 조정하세요.","b":1,"id":"b117","k":117},{"d":"2026-07-30","c":"관수","z":"하우스 전체","t":"폭염(33~36도) 대응 이른 아침 관수로 전환. 06:30 이전 완료하고 낮 관수는 중단","s":"빠릿 음성메모","rx":"폭염 대응 관수 기록 저장. 이른 아침·해질 무렵으로 나누고 낮 관수는 피하세요.","b":1,"id":"b118","k":118},{"d":"2026-08-06","c":"관수","z":"노지 1~5번","t":"노지 폭염 건조 대응 3톤 관수. 노지 5번 선행 착색 구간은 오전·저녁 2회로 나눠 분산","s":"빠릿 텍스트","rx":"폭염 대응 관수 기록 저장. 이른 아침·해질 무렵으로 나누고 낮 관수는 피하세요.","b":1,"id":"b119","k":119},{"d":"2026-08-18","c":"관수","z":"하우스 1동 2열","t":"장마 후 과습 구역 배수로 점검. 1동 2열 물고임 자리 흙 수분 확인 후 관수를 0.8톤으로 추가 감량","s":"빠릿 음성메모","rx":"관수 줄임 기록 저장. 다음 관수 전에 토양 수분(적습)과 봉지 안 습도를 먼저 확인하세요. 1동 2열은 밀식(결과모지 28개)으로 착색이 7~10일 지연 — 관수 40% 감량을 유지하고 봉지 아래 잎 2~3장을 제거하세요.","b":1,"id":"b120","k":120},{"d":"2026-08-25","c":"관수","z":"하우스 전체","t":"수확기 진입, 수확 전 단수 시작. 하우스 관수를 1.2톤으로 줄여 당도 상승 유도","s":"빠릿 음성메모","rx":"관수 줄임 기록 저장. 다음 관수 전에 토양 수분(적습)과 봉지 안 습도를 먼저 확인하세요.","b":1,"id":"b121","k":121},{"d":"2026-09-03","c":"관수","z":"노지 4~6번","t":"노지 4~6번 수확 전 완전 단수(4일차). 9/1 강우(38mm) 이후 추가 관수는 보류","s":"빠릿 텍스트","rx":"관수 줄임 기록 저장. 다음 관수 전에 토양 수분(적습)과 봉지 안 습도를 먼저 확인하세요.","b":1,"id":"b122","k":122},{"d":"2026-09-28","c":"관수","z":"전 구역","t":"수확 종료 후 수세 회복 관수 4톤. 내년 예비지와 하우스 토양 수분 회복 목적","s":"빠릿 텍스트","rx":"관수 기록 저장. 관수량은 토양 수분과 착색 상태를 보고 다음 날 조정하세요.","b":1,"id":"b123","k":123},{"d":"2026-07-24","c":"생육","z":"하우스 1동 3열","t":"하우스 1동 3열 착색 가장 빠름(30~40%). 1동 2열·노지 4번은 10% 미만으로 7~10일 지연","s":"빠릿 음성메모","rx":"생육·봉지 점검 기록 저장. 착색 지연 구역은 관수 40% 감량, 봉지 이탈·파손은 그날 재채움하세요. 1동 3열은 착색이 가장 빠른 구역 — 당도 13.5°Brix 이상이면 수확을 앞당겨도 좋습니다.","b":1,"id":"b124","k":124},{"d":"2026-07-31","c":"생육","z":"하우스 전체 · 노지 1~6번","t":"하우스 평균 45%, 노지 25%. 세력이 약한 노지 2번은 착색도 느림","s":"빠릿 텍스트","rx":"생육·봉지 점검 기록 저장. 착색 지연 구역은 관수 40% 감량, 봉지 이탈·파손은 그날 재채움하세요.","b":1,"id":"b125","k":125},{"d":"2026-08-07","c":"생육","z":"하우스 6구역 · 노지 6구역","t":"전 구역 봉지 점검. 이탈 23송이·파손 11송이 재채움. 조류 쪼임 의심 6송이는 따로 표시","s":"빠릿 음성메모","rx":"생육·봉지 점검 기록 저장. 착색 지연 구역은 관수 40% 감량, 봉지 이탈·파손은 그날 재채움하세요.","b":1,"id":"b126","k":126},{"d":"2026-08-14","c":"생육","z":"하우스 1동 2열","t":"1동 2열 착색 60%로 여전히 지연. 봉지 아래쪽 잎 2~3장 제거해 광 노출 확대","s":"빠릿 텍스트","rx":"생육·봉지 점검 기록 저장. 착색 지연 구역은 관수 40% 감량, 봉지 이탈·파손은 그날 재채움하세요. 1동 2열은 밀식(결과모지 28개)으로 착색이 7~10일 지연 — 관수 40% 감량을 유지하고 봉지 아래 잎 2~3장을 제거하세요.","b":1,"id":"b127","k":127},{"d":"2026-08-21","c":"생육","z":"전 구역","t":"하우스 거의 완료. 노지 4번 밀식 구간만 70%로 늦음. 8/28 강우 예보로 하우스 수확 앞당김 검토","s":"빠릿 음성메모","rx":"생육·봉지 점검 기록 저장. 착색 지연 구역은 관수 40% 감량, 봉지 이탈·파손은 그날 재채움하세요.","b":1,"id":"b128","k":128},{"d":"2026-08-31","c":"생육","z":"하우스 6구역","t":"하우스 수확 개시 전 봉지 해체 점검. 병해·열과로 빠진 송이를 제외하면 상품 가능 62% 추정","s":"빠릿 텍스트","rx":"생육·봉지 점검 기록 저장. 착색 지연 구역은 관수 40% 감량, 봉지 이탈·파손은 그날 재채움하세요.","b":1,"id":"b129","k":129},{"d":"2026-09-03","c":"생육","z":"노지 4~6번","t":"노지 봉지 해체. 8/29~9/1 강우(누적 96mm)로 열과·갈색무늬병 확산. 상품 가능 42% 추정","s":"빠릿 음성메모","rx":"생육·봉지 점검 기록 저장. 착색 지연 구역은 관수 40% 감량, 봉지 이탈·파손은 그날 재채움하세요.","b":1,"id":"b130","k":130},{"d":"2026-09-17","c":"생육","z":"노지 1~6번","t":"노지 마지막 구역(노지 6번) 수확 마감. 봉지 6,846송이 전량 손대기 완료","s":"빠릿 음성메모","rx":"생육·봉지 점검 기록 저장. 착색 지연 구역은 관수 40% 감량, 봉지 이탈·파손은 그날 재채움하세요.","b":1,"id":"b131","k":131},{"d":"2026-09-29","c":"생육","z":"하우스 1동 2열","t":"수확 후 하우스 잔가지 정리·수세 점검. 내년 결과모지 확보를 위해 하우스 1동 2열 도장지 정리 완료","s":"빠릿 텍스트","rx":"생육·봉지 점검 기록 저장. 착색 지연 구역은 관수 40% 감량, 봉지 이탈·파손은 그날 재채움하세요. 1동 2열은 밀식(결과모지 28개)으로 착색이 7~10일 지연 — 관수 40% 감량을 유지하고 봉지 아래 잎 2~3장을 제거하세요.","b":1,"id":"b132","k":132},{"d":"2026-07-23","c":"방제","z":"","t":"장마 후 첫 재살포. 7/20~22 강우(누적 82mm) 뒤 하우스+노지 전체 유황자재 살포. 무농약 인증 자재만 사용","s":"빠릿 음성메모","rx":"방제 기록 저장. 무농약 자재는 수확·출하 일정과 충돌이 없어요. 강우 뒤 48시간 안 재살포, 기온 30°C 이상 낮 살포는 피하세요.","b":1,"id":"b133","k":133},{"d":"2026-08-03","c":"방제","z":"","t":"폭염 구간이라 엽면살포는 일몰 후(19:30)에 실시. 키토나이스플러스 180L","s":"빠릿 텍스트","rx":"방제 기록 저장. 무농약 자재는 수확·출하 일정과 충돌이 없어요. 강우 뒤 48시간 안 재살포, 기온 30°C 이상 낮 살포는 피하세요.","b":1,"id":"b134","k":134},{"d":"2026-08-16","c":"방제","z":"","t":"8/13~15 강우(누적 64mm) 후 재살포. 노지 4번 열과·병반 확인 구역에 집중 살포","s":"빠릿 음성메모","rx":"방제 기록 저장. 사용한 자재의 안전사용기준(safe_days)을 확인하고 수확일과 간격을 꼭 지키세요.","b":1,"id":"b135","k":135},{"d":"2026-08-22","c":"방제","z":"","t":"장마철 마무리 석회보르도액 살포. 하우스 2동 3열과 노지 바깥쪽 위주","s":"빠릿 텍스트","rx":"방제 기록 저장. 무농약 자재는 수확·출하 일정과 충돌이 없어요. 강우 뒤 48시간 안 재살포, 기온 30°C 이상 낮 살포는 피하세요.","b":1,"id":"b136","k":136},{"d":"2026-09-02","c":"방제","z":"","t":"8/29~9/1 강우(누적 96mm) 직후 48시간 안에 노지 전 구역 재살포. 무농약 자재라 수확 일정과 충돌 없음","s":"빠릿 음성메모","rx":"방제 기록 저장. 무농약 자재는 수확·출하 일정과 충돌이 없어요. 강우 뒤 48시간 안 재살포, 기온 30°C 이상 낮 살포는 피하세요.","b":1,"id":"b137","k":137},{"d":"2026-09-20","c":"방제","z":"","t":"남은 엽면 자재로 수확 후 수세 회복 살포. 노지 4~6번 위주","s":"빠릿 텍스트","rx":"방제 기록 저장. 사용한 자재의 안전사용기준(safe_days)을 확인하고 수확일과 간격을 꼭 지키세요.","b":1,"id":"b138","k":138},{"d":"2026-07-28","c":"병해","z":"노지 4번 바깥쪽","t":"잎 3~4장에 갈색 반점. 장마 후 과습한 바깥쪽 자리에서 발생. 7/23 방제 후 경과 관찰","s":"빠릿 음성메모","rx":"병해 대응: 이환된 송이·잎은 즉시 떼어내고 유황자재를 살포하세요. 노지 4~6번은 선별 기준을 더 높여요.","b":1,"id":"b139","k":139},{"d":"2026-08-10","c":"병해","z":"노지 1~5번","t":"장마 후 수분 급변으로 열과 발생. 노지 4번이 가장 많고 하우스는 관수 조절로 1% 미만","s":"빠릿 텍스트","rx":"병해 대응: 이환된 송이·잎은 즉시 떼어내고 유황자재를 살포하세요. 노지 4~6번은 선별 기준을 더 높여요.","b":1,"id":"b140","k":140},{"d":"2026-08-19","c":"병해","z":"하우스 1동 2열 · 노지 4번","t":"봉지를 쪼린 자리 6송이 확인. 방조망 이탈부 보수 완료","s":"빠릿 음성메모","rx":"병해 대응: 이환된 송이·잎은 즉시 떼어내고 유황자재를 살포하세요. 노지 4~6번은 선별 기준을 더 높여요.","b":1,"id":"b141","k":141},{"d":"2026-09-02","c":"병해","z":"노지 4~6번","t":"8/29~9/1 강우(누적 96mm) 후 확산. 노지 6번 바깥쪽 집중. 상품률 하락의 주 원인","s":"빠릿 텍스트","rx":"병해 대응: 이환된 송이·잎은 즉시 떼어내고 유황자재를 살포하세요. 노지 4~6번은 선별 기준을 더 높여요.","b":1,"id":"b142","k":142},{"d":"2026-09-10","c":"병해","z":"노지 2번 · 노지 4번","t":"수확 중 열과 송이 추가 확인. 세력이 약한 노지 2번 나무에서 많음","s":"빠릿 음성메모","rx":"병해 대응: 이환된 송이·잎은 즉시 떼어내고 유황자재를 살포하세요. 노지 4~6번은 선별 기준을 더 높여요.","b":1,"id":"b143","k":143},{"d":"2026-09-22","c":"병해","z":"전 구역","t":"최종 선별 결과: 병해·열과 폐기 910.26kg(37.1%), 가공·가정용 302kg(12.3%), 상품 1,240kg(50.6%)","s":"빠릿 텍스트","rx":"병해 대응: 이환된 송이·잎은 즉시 떼어내고 유황자재를 살포하세요. 노지 4~6번은 선별 기준을 더 높여요.","b":1,"id":"b144","k":144},{"d":"2026-07-26","c":"시비","z":"하우스 1동 2열 · 노지 4번","t":"착색 지연 구역 엽면시비 20L. 팜쓰리 160ml + 키토나이스플러스 20ml + 황산가리 200g(당도·착색 보조). 일몰 후 살포","s":"빠릿 텍스트","rx":"시비 기록 저장. 착색기 이후 질소는 빼고 황산가리·칼슘 위주로 일몰 후 엽면시비, 수확 후엔 완숙퇴비를 보충하세요.","b":1,"id":"b145","k":145},{"d":"2026-08-12","c":"시비","z":"하우스 6구역 · 노지 1~5번","t":"수확 전 마지막 추비. 황산가리 12kg 관주. 질소는 제외하고 수세 유지·착색 우선","s":"빠릿 음성메모","rx":"시비 기록 저장. 착색기 이후 질소는 빼고 황산가리·칼슘 위주로 일몰 후 엽면시비, 수확 후엔 완숙퇴비를 보충하세요.","b":1,"id":"b146","k":146},{"d":"2026-09-26","c":"시비","z":"전 구역","t":"수확 후 완숙퇴비 800kg 전면 살포. 내년 도장지 억제와 토양 유기물 보충 목적","s":"빠릿 음성메모","rx":"시비 기록 저장. 착색기 이후 질소는 빼고 황산가리·칼슘 위주로 일몰 후 엽면시비, 수확 후엔 완숙퇴비를 보충하세요.","b":1,"id":"b147","k":147},{"d":"2026-08-22","c":"수확","z":"하우스 1동 3열","t":"수확 전 당도 1차 측정. 하우스 1동 3열 13.8°Brix로 가장 높음. 출하 기준 13.5°Brix 충족","s":"빠릿 음성메모","rx":"당도 13.8°Brix — 출하 기준(13.5) 충족. 3kg 박스 선별·출하를 진행하세요. 1동 3열은 착색이 가장 빠른 구역 — 당도 13.5°Brix 이상이면 수확을 앞당겨도 좋습니다.","b":1,"id":"b148","k":148},{"d":"2026-08-26","c":"수확","z":"하우스 1동 2열","t":"착색 지연 구역(하우스 1동 2열) 12.4°Brix. 8/28 강우 예보 때문에 8/27 수확 강행 결정","s":"빠릿 텍스트","rx":"당도 12.4°Brix — 출하 기준(13.5)에 조금 못 미쳐요. 착색 대기 또는 가공·가정용으로 분류하세요. 1동 2열은 밀식(결과모지 28개)으로 착색이 7~10일 지연 — 관수 40% 감량을 유지하고 봉지 아래 잎 2~3장을 제거하세요.","b":1,"id":"b149","k":149},{"d":"2026-08-27","c":"수확","z":"하우스 1동 3열","t":"하우스 첫 수확. 1동 3열 봉지 764송이 중 상품 160kg 수확","s":"빠릿 음성메모","rx":"당도 14.1°Brix — 출하 기준(13.5) 충족. 3kg 박스 선별·출하를 진행하세요. 1동 3열은 착색이 가장 빠른 구역 — 당도 13.5°Brix 이상이면 수확을 앞당겨도 좋습니다.","b":1,"id":"b150","k":150},{"d":"2026-09-05","c":"수확","z":"하우스 전체","t":"하우스 6구역 수확 완료(누적). 봉지 3,836송이 → 상품 780kg, 예상 1,342.6kg의 58%","s":"빠릿 텍스트","rx":"당도 13.9°Brix — 출하 기준(13.5) 충족. 3kg 박스 선별·출하를 진행하세요.","b":1,"id":"b151","k":151},{"d":"2026-09-06","c":"수확","z":"노지 1~3번","t":"노지 수확 전 당도 측정. 노지 1번 13.6·노지 3번 13.9°Brix로 기준 충족, 노지 2번은 12.8°Brix","s":"빠릿 음성메모","rx":"당도 13.6°Brix — 출하 기준(13.5) 충족. 3kg 박스 선별·출하를 진행하세요.","b":1,"id":"b152","k":152},{"d":"2026-09-08","c":"수확","z":"노지 1~3번","t":"노지 1~3번 수확. 봉지 1,808송이 → 상품 299kg (노지 1번 105·2번 92·3번 102kg)","s":"빠릿 텍스트","rx":"당도 13.4°Brix — 출하 기준(13.5)에 조금 못 미쳐요. 착색 대기 또는 가공·가정용으로 분류하세요.","b":1,"id":"b153","k":153},{"d":"2026-09-16","c":"수확","z":"노지 4~6번","t":"노지 4~6번 수확 마무리. 봉지 1,202송이 → 상품 161kg (노지 4번 66·5번 80·6번 15kg). 당도는 노지 6번이 14.8°Brix로 최고","s":"빠릿 음성메모","rx":"당도 14.8°Brix — 출하 기준(13.5) 충족. 3kg 박스 선별·출하를 진행하세요.","b":1,"id":"b154","k":154},{"d":"2026-09-22","c":"수확","z":"전 구역","t":"최종 선별 집계. 봉지 6,846송이·예상 2,452.26kg 중 상품 1,240kg(50.6%), 가공·가정용 302kg(12.3%), 병해·열과 폐기 910.26kg(37.1%)","s":"빠릿 텍스트","rx":"수확·선별 기록 저장. 예상 2,452kg 중 상품 1,240kg(50.6%)이 기준입니다. 누적 상품량으로 관리하세요.","b":1,"id":"b155","k":155},{"d":"2026-09-24","c":"수확","z":"전 구역","t":"상품 1,240kg을 3kg 박스 413박스로 출하 완료(직거래·로컬푸드·스마트스토어 분산). 가공용 302kg은 주스·가정용","s":"빠릿 음성메모","rx":"수확·선별 기록 저장. 예상 2,452kg 중 상품 1,240kg(50.6%)이 기준입니다. 누적 상품량으로 관리하세요.","b":1,"id":"b156","k":156}]};
+const FARM_DATA = {"meta":{"farm":"솔이숲농장","region":"충남 부여","updated":"2026-12-16","trees":528,"zones":12,"moji":8585,"avgLenAll":1.95,"weatherCount":18386,"weatherPeriod":"2026-01-01 ~ 2026-12-17","buns":6846,"forecastKg":2452.26,"actualKg":1240,"actualRate":50.6,"processedKg":302,"discardedKg":910.26,"baseLogs":156,"existingLogs":115,"addedLogs":41},"dist":{"n":422,"u":79,"w":25,"x":2},"zones":[{"id":"h1-1","sid":"하우스1동_1번","short":"1-1","name":"하우스 1동 1열","kind":"하우스","age":"4년생","trees_count":47,"moji":807,"avgLen":1.85,"buns":607,"forecastKg":212.45,"actualKg":122,"st":[35,8,4,0],"diag":"가지 2.8m 세력 강함. 1.5송이 착과 시도 및 수세 조절 권장."},{"id":"h1-2","sid":"하우스1동_2번","short":"1-2","name":"하우스 1동 2열","kind":"하우스","age":"4년생","trees_count":49,"moji":818,"avgLen":1.66,"buns":598,"forecastKg":209.3,"actualKg":114,"st":[40,5,4,0],"diag":"밀식 구간(결과지 28개). 1송이 엄수. 통풍 불량 및 착색 지연 주의."},{"id":"h1-3","sid":"하우스1동_3번","short":"1-3","name":"하우스 1동 3열","kind":"하우스","age":"4년생","trees_count":52,"moji":783,"avgLen":2.18,"buns":764,"forecastKg":267.4,"actualKg":160,"st":[42,6,4,0],"diag":"가지 2.3m 세력 우수. 잎 18장 확보 시 1.5송이(2송이 혼용) 전략 가능."},{"id":"h2-1","sid":"하우스2동_1번","short":"2-1","name":"하우스 2동 1열","kind":"하우스","age":"4년생","trees_count":46,"moji":744,"avgLen":1.62,"buns":721,"forecastKg":252.35,"actualKg":152,"st":[43,0,2,1],"diag":"신규 조성 구역 세력 확장기. 1송이 착과로 나무 틀 잡기 우선."},{"id":"h2-2","sid":"하우스2동_2번","short":"2-2","name":"하우스 2동 2열","kind":"하우스","age":"4년생","trees_count":46,"moji":765,"avgLen":1.63,"buns":535,"forecastKg":187.25,"actualKg":106,"st":[44,0,2,0],"diag":"가지 길이 1.8m 미달 시 무착과 권장. 수관 점유율 확대 집중."},{"id":"h2-3","sid":"하우스2동_3번","short":"2-3","name":"하우스 2동 3열","kind":"하우스","age":"4년생","trees_count":45,"moji":802,"avgLen":1.8,"buns":611,"forecastKg":213.85,"actualKg":126,"st":[44,0,1,0],"diag":"1동 대비 관수 10% 증량하여 신초 신장 유도."},{"id":"n1","sid":"노지 1번","short":"노지1","name":"노지 1번","kind":"노지","age":"11년생","trees_count":44,"moji":735,"avgLen":2.1,"buns":599,"forecastKg":227.62,"actualKg":105,"st":[29,13,2,0],"diag":"11년생 성목. 가지 3m 확보. 고품질 다수확 가능군. 2송이 혼용 권장."},{"id":"n2","sid":"노지 2번","short":"노지2","name":"노지 2번","kind":"노지","age":"11년생","trees_count":45,"moji":692,"avgLen":1.97,"buns":611,"forecastKg":213.85,"actualKg":92,"st":[37,6,1,1],"diag":"세력 약화(가지 1m 내외). 올해는 1송이만 달고 수세 회복에 집중."},{"id":"n3","sid":"노지 3번","short":"노지3","name":"노지 3번","kind":"노지","age":"11년생","trees_count":44,"moji":718,"avgLen":2.1,"buns":598,"forecastKg":227.24,"actualKg":102,"st":[29,13,2,0],"diag":"표준 세력. 1모지 1송이(380g) 고수 시 최상급 당도 확보 예상."},{"id":"n4","sid":"노지 4번","short":"노지4","name":"노지 4번","kind":"노지","age":"11년생","trees_count":43,"moji":679,"avgLen":2.13,"buns":527,"forecastKg":184.45,"actualKg":66,"st":[28,15,0,0],"diag":"결과모지 밀도 높음. 도장지 조기 제거 및 광 환경 개선 필수."},{"id":"n5","sid":"노지 5번","short":"노지5","name":"노지 5번","kind":"노지","age":"11년생","trees_count":44,"moji":642,"avgLen":2.02,"buns":562,"forecastKg":213.56,"actualKg":80,"st":[33,9,2,0],"diag":"수세 우수 구역. GDD 1,100도 도달 전 선행 착색 관리 필요."},{"id":"n6","sid":"노지 6번","short":"노지6","name":"노지 6번","kind":"노지","age":"11년생","trees_count":23,"moji":400,"avgLen":2.75,"buns":113,"forecastKg":42.94,"actualKg":15,"st":[18,4,1,0],"diag":"성목 안정기. 하반기 EC 조절 위해 관수량 정밀 제어 대상."}],"trees":{"h1-1":[[1,17,2,0],[2,14,1.9,0],[3,20,2,0],[4,23,2.1,0],[5,17,1.7,0],[6,24,2.2,0],[7,18,1.7,0],[8,12,1.6,0],[9,20,1.8,0],[10,17,1.8,0],[11,16,1.8,0],[12,28,3,1],[13,15,1.2,0],[14,15,1.7,0],[15,14,1.8,0],[16,11,1.2,0],[17,9,1,2],[18,13,1.6,0],[19,22,2.1,0],[20,17,1.6,0],[21,21,2.3,1],[22,23,2.7,1],[23,16,1.9,0],[24,11,4,1],[25,17,1.8,0],[26,18,1.6,0],[27,26,2.4,1],[28,17,1.7,0],[29,14,1.1,2],[30,21,1.8,0],[31,12,1.1,2],[32,15,1.7,0],[33,18,1.9,0],[34,16,1.6,0],[35,15,1.5,0],[36,14,1.4,0],[37,19,2,0],[38,9,1.4,0],[39,13,1.4,0],[40,17,2.1,0],[41,14,1.6,0],[42,16,1.9,0],[43,27,2.8,1],[44,28,2.8,1],[45,14,1.3,0],[46,8,0.5,2],[47,26,2.7,1]],"h1-2":[[1,15,1.8,0],[2,15,1.8,0],[3,19,2,0],[4,23,1.9,0],[5,18,1.9,0],[6,13,1.4,0],[7,16,1.5,0],[8,13,1.3,0],[9,14,1.5,0],[10,14,1.3,0],[11,19,2,0],[12,13,1.4,0],[13,18,1.8,0],[14,18,1.6,0],[15,21,1.8,0],[16,22,2.3,1],[17,18,1.7,0],[18,13,1.4,0],[19,13,1.4,0],[20,15,1.6,0],[21,15,1.3,0],[22,15,1.1,2],[23,4,0.5,2],[24,18,1.8,0],[25,21,2,0],[26,14,1.3,0],[27,20,2.1,0],[28,19,2,0],[29,16,1.6,0],[30,21,1.8,0],[31,14,1.4,0],[32,22,2.3,1],[33,12,1.5,0],[34,21,1.9,0],[35,14,1.5,0],[36,14,1.4,0],[37,11,0.9,2],[38,15,1.5,0],[39,19,2.1,0],[40,16,1.5,0],[41,20,2.2,0],[42,15,1.7,0],[43,24,2.4,1],[44,27,2.6,1],[45,18,1.5,0],[46,7,0.6,2],[47,23,2.5,1],[48,18,1.4,0],[49,15,1.7,0]],"h1-3":[[1,19,2.1,0],[2,14,1.8,0],[3,19,1.8,0],[4,12,1.1,2],[5,12,14,1],[6,14,1.7,0],[7,13,1.5,0],[8,13,1.6,0],[9,12,1.6,0],[10,13,1.6,0],[11,18,1.9,0],[12,14,1.6,0],[13,14,1.7,0],[14,14,1.6,0],[15,14,1.4,0],[16,17,2,0],[17,13,1.4,0],[18,13,16,1],[19,17,1.9,0],[20,14,1.5,0],[21,14,1.8,0],[22,15,1.6,0],[23,16,1.7,0],[24,15,1.6,0],[25,13,1.6,0],[26,15,1.7,0],[27,14,1.5,0],[28,16,1.8,0],[29,9,1.4,0],[30,22,2.3,1],[31,9,0.9,2],[32,16,1.5,0],[33,12,1.3,0],[34,16,1.9,0],[35,10,1.5,0],[36,12,1.1,2],[37,13,1.5,0],[38,17,1.9,0],[39,15,1.7,0],[40,13,1.7,0],[41,20,2.3,1],[42,22,2.4,1],[43,13,1.5,0],[44,26,2.9,1],[45,14,1.1,2],[46,16,1.6,0],[47,21,1.8,0],[48,14,1.3,0],[49,16,1.7,0],[50,17,1.8,0],[51,21,1.9,0],[52,12,1.3,0]],"h2-1":[[1,14,1.8,0],[2,16,1.7,0],[3,17,1.8,0],[4,19,1.8,0],[5,13,1.4,0],[6,17,1.6,0],[7,18,1.6,0],[8,15,1.7,0],[9,19,1.8,0],[10,17,1.5,0],[11,17,1.8,0],[12,15,1.6,0],[13,20,1.9,0],[14,17,1.8,0],[15,17,1.6,0],[16,17,1.8,0],[17,14,1.6,0],[18,17,1.7,0],[19,16,1.7,0],[20,15,1.7,0],[21,14,1.3,0],[22,9,1,2],[23,16,1.5,0],[24,20,1.8,0],[25,15,1.5,0],[26,17,1.8,0],[27,18,1.7,0],[28,16,1.1,2],[29,19,1.6,0],[30,18,1.7,0],[31,17,1.8,0],[32,17,1.6,0],[33,16,1.5,0],[34,16,1.5,0],[35,16,1.8,0],[36,0,0,3],[37,17,1.7,0],[38,17,1.7,0],[39,20,1.6,0],[40,17,1.7,0],[41,16,1.8,0],[42,17,1.8,0],[43,15,1.8,0],[44,19,2,0],[45,17,1.8,0],[46,15,1.7,0]],"h2-2":[[1,17,1.7,0],[2,16,1.7,0],[3,17,1.8,0],[4,21,1.8,0],[5,18,1.7,0],[6,19,1.5,0],[7,16,1.7,0],[8,17,1.6,0],[9,18,1.6,0],[10,17,1.5,0],[11,17,1.6,0],[12,15,1.5,0],[13,18,1.6,0],[14,16,1.6,0],[15,15,1.5,0],[16,18,1.9,0],[17,16,1.6,0],[18,16,1.7,0],[19,18,1.6,0],[20,17,1.4,0],[21,19,1.8,0],[22,7,0.6,2],[23,17,1.6,0],[24,21,1.9,0],[25,17,1.6,0],[26,15,1.8,0],[27,15,1.6,0],[28,21,2,0],[29,11,1.3,0],[30,18,1.8,0],[31,20,1.8,0],[32,13,1.5,0],[33,17,1.8,0],[34,15,1.7,0],[35,19,1.7,0],[36,15,1.5,0],[37,15,1.4,0],[38,14,1.5,0],[39,20,2.1,0],[40,13,1.5,0],[41,17,1.9,0],[42,17,1.5,0],[43,19,1.6,0],[44,16,1.9,0],[45,19,1.9,0],[46,13,1.1,2]],"h2-3":[[1,16,1.8,0],[2,20,1.9,0],[3,22,1.8,0],[4,17,1.8,0],[5,18,1.9,0],[6,20,2,0],[7,16,1.6,0],[8,21,2,0],[9,15,1.7,0],[10,18,1.9,0],[11,20,1.9,0],[12,15,1.7,0],[13,18,1.9,0],[14,13,1.6,0],[15,17,1.9,0],[16,17,1.9,0],[17,19,1.9,0],[18,17,1.5,0],[19,22,1.9,0],[20,21,1.9,0],[21,10,0.9,2],[22,22,2.1,0],[23,16,1.8,0],[24,19,1.8,0],[25,17,1.7,0],[26,16,1.8,0],[27,18,1.7,0],[28,17,1.9,0],[29,16,1.9,0],[30,23,1.9,0],[31,16,1.7,0],[32,19,1.9,0],[33,18,1.7,0],[34,22,2,0],[35,15,1.7,0],[36,17,1.9,0],[37,16,1.8,0],[38,19,1.8,0],[39,18,1.7,0],[40,17,1.8,0],[41,19,2.1,0],[42,21,1.6,0],[43,16,2,0],[44,17,1.7,0],[45,16,1.5,0]],"n1":[[1,10,1.1,2],[2,15,2.1,0],[3,18,2.2,0],[4,15,2.3,1],[5,8,0.8,2],[6,18,1.8,0],[7,14,2.1,0],[8,18,2.5,1],[9,16,1.8,0],[10,17,2.5,1],[11,16,1.9,0],[12,16,2.4,1],[13,17,2.2,0],[14,17,2.2,0],[15,17,2,0],[16,21,2.7,1],[17,18,2.2,0],[18,15,2,0],[19,20,2,0],[20,17,2.3,1],[21,19,1.9,0],[22,12,1.6,0],[23,11,1.5,0],[24,20,2.4,1],[25,17,1.8,0],[26,21,2.4,1],[27,14,2.2,0],[28,18,2.2,0],[29,13,2,0],[30,18,2.1,0],[31,19,2.3,1],[32,18,2.2,0],[33,14,2,0],[34,20,2.2,0],[35,16,2.1,0],[36,17,2.2,0],[37,18,2.2,0],[38,19,2.2,0],[39,17,2.3,1],[40,20,2.3,1],[41,21,2.3,1],[42,17,2.2,0],[43,21,2.6,1],[44,12,1.9,0]],"n2":[[1,null,null,3],[2,15,1.9,0],[3,13,1.6,0],[4,20,2.1,0],[5,15,1.9,0],[6,17,2.4,1],[7,16,2.1,0],[8,19,2,0],[9,18,2.1,0],[10,17,2,0],[11,20,2,0],[12,15,1.9,0],[13,16,2,0],[14,18,2.1,0],[15,15,1.9,0],[16,19,2.5,1],[17,19,2.1,0],[18,14,2,0],[19,21,2.5,1],[20,13,1.8,0],[21,17,1.9,0],[22,10,1.4,0],[23,10,1.6,0],[24,7,0.8,2],[25,11,1.5,0],[26,17,2.1,0],[27,15,2.4,1],[28,12,2,0],[29,20,2.1,0],[30,15,2.2,0],[31,12,1.6,0],[32,16,2.2,0],[33,17,2,0],[34,16,2.2,0],[35,16,1.9,0],[36,17,1.9,0],[37,15,2,0],[38,14,1.8,0],[39,19,2.2,0],[40,14,1.7,0],[41,16,2.4,1],[42,16,2,0],[43,21,2.5,1],[44,14,1.6,0],[45,15,1.8,0]],"n3":[[1,13,1.5,0],[2,12,1.7,0],[3,19,2.3,1],[4,21,2.4,1],[5,16,2.1,0],[6,19,2.1,0],[7,16,2.1,0],[8,19,2.2,0],[9,19,2.5,1],[10,17,2.1,0],[11,18,2.2,0],[12,20,2.5,1],[13,17,2.2,0],[14,15,2.2,0],[15,16,2.2,0],[16,19,2.1,0],[17,17,2.3,1],[18,20,2.1,0],[19,17,2.2,0],[20,19,2.4,1],[21,18,2.2,0],[22,9,1,2],[23,19,2.4,1],[24,13,1.6,0],[25,11,1.1,2],[26,14,1.8,0],[27,15,2.2,0],[28,18,2.1,0],[29,19,2.6,1],[30,14,2.1,0],[31,17,2.1,0],[32,15,1.9,0],[33,19,2.6,1],[34,17,2.3,1],[35,16,2.2,0],[36,15,2,0],[37,16,2.3,1],[38,19,2.4,1],[39,16,2,0],[40,17,2.2,0],[41,18,2.1,0],[42,15,1.8,0],[43,19,2.4,1],[44,null,1.5,0]],"n4":[[1,11,1.5,0],[2,15,1.8,0],[3,18,2.1,0],[4,20,2.3,1],[5,14,2.2,0],[6,20,2.2,0],[7,13,1.6,0],[8,19,2.5,1],[9,20,2.1,0],[10,16,2.3,1],[11,16,2.1,0],[12,16,2.1,0],[13,16,2.4,1],[14,17,2.3,1],[15,16,2.3,1],[16,16,2.2,0],[17,18,2.3,1],[18,13,2.2,0],[19,16,2.3,1],[20,16,2.2,0],[21,13,2,0],[22,10,1.3,0],[23,14,2.3,1],[24,18,2.5,1],[25,15,2.2,0],[26,13,2.3,1],[27,13,2.3,1],[28,14,2,0],[29,16,2.1,0],[30,14,2.1,0],[31,17,2.1,0],[32,18,2.1,0],[33,17,2.1,0],[34,16,2.2,0],[35,19,2,0],[36,17,2.3,1],[37,17,2.2,0],[38,20,2.5,1],[39,17,2.2,0],[40,16,2.2,0],[41,19,2.3,1],[42,14,1.7,0],[43,6,1.4,0]],"n5":[[1,12,1.5,0],[2,16,2,0],[3,13,2.1,0],[4,16,2.3,1],[5,16,2,0],[6,14,2,0],[7,15,2.2,0],[8,17,2.1,0],[9,15,2.2,0],[10,15,2.1,0],[11,13,1.9,0],[12,16,2.3,1],[13,16,2.3,1],[14,13,2.1,0],[15,18,2.2,0],[16,15,2.2,0],[17,15,2.2,0],[18,16,2.1,0],[19,12,1.7,0],[20,14,2.3,1],[21,16,2.2,0],[22,5,1.1,2],[23,14,2.1,0],[24,15,2.2,0],[25,13,1.9,0],[26,16,2.2,0],[27,20,2.7,1],[28,10,1.2,0],[29,16,2.4,1],[30,17,2.4,1],[31,16,2.4,1],[32,4,0.8,2],[33,22,1.8,0],[34,12,1.6,0],[35,18,2.2,0],[36,13,2.1,0],[37,18,2.3,1],[38,17,2.2,0],[39,15,2.2,0],[40,16,1.8,0],[41,12,2,0],[42,16,2.1,0],[43,13,1.8,0],[44,11,1.3,0]],"n6":[[1,7,1.1,2],[2,18,2,0],[3,19,2.1,0],[4,16,2,0],[5,16,2.3,1],[6,22,2.1,0],[7,21,2,0],[8,17,1.9,0],[9,21,2.2,0],[10,19,19,1],[11,21,1.9,0],[12,21,2,0],[13,20,2.1,0],[14,21,2.2,0],[15,18,2.1,0],[16,24,2.2,0],[17,12,2,0],[18,14,2.2,0],[19,14,2,0],[20,17,2.4,1],[21,18,2.4,1],[22,11,1.5,0],[23,13,1.6,0]]},"special":{"h1-1|1":{"note":"앞 라인 시작"},"h1-1|23":{"note":"뒷 라인 시작"},"h1-1|27":{"var":"샤인머스캣","note":"26~27번 가운데 1년생 캠벨 보식"},"h1-1|28":{"note":"27~28번 가운데 1년생 캠벨 보식"},"h1-1|38":{"var":"샤인머스캣","note":"37~38번 가운데 1년생 캠벨 보식"},"h1-1|41":{"var":"샤인머스캣"},"h1-1|43":{"var":"샤인머스캣","note":"42~43번 가운데 1년생 캠벨 보식"},"h1-1|44":{"var":"샤인머스캣"},"h1-1|45":{"note":"44~45번 가운데 1년생 캠벨 보식"},"h1-2|1":{"note":"앞 라인 시작"},"h1-2|25":{"note":"뒷 라인 시작"},"h1-2|33":{"note":"양쪽끝 2개씩 겹침"},"h1-2|42":{"note":"41~42번 가운데 1년생 캠벨 보식"},"h1-2|46":{"note":"3년생 캠벨"},"h1-3|1":{"note":"앞 라인 시작"},"h1-3|26":{"note":"뒷 라인 시작"},"h1-3|35":{"note":"34~35번 가운데 1년생 캠벨 보식"},"h1-3|45":{"note":"3년생 캠벨"},"h2-1|1":{"note":"앞 라인 시작"},"h2-1|23":{"note":"뒷 라인 시작"},"h2-1|36":{"note":"1년생 캠벨, 열매 없음"},"h2-2|1":{"note":"앞 라인 시작"},"h2-2|23":{"note":"뒷 라인 시작"},"h2-3|1":{"note":"앞 라인 시작","graft":"메가블랙_흑포도, 조생종"},"h2-3|3":{"graft":"낭만홍옌_적포도"},"h2-3|5":{"graft":"레드클라렛_적포도"},"h2-3|7":{"graft":"캔디 클라렛_청포도"},"h2-3|9":{"graft":"마이하트_적포도"},"h2-3|11":{"graft":"슈팅스타_청포도"},"h2-3|13":{"graft":"뉴써틴_청포도"},"h2-3|15":{"graft":"쥬얼머스캣_청포도"},"h2-3|17":{"graft":"BK씨들레스_흑포도"},"h2-3|19":{"graft":"오로라블랙_흑포도, 거봉타입"},"h2-3|21":{"graft":"아즈마씨즈쿠_흑포도, 거봉타입"},"h2-3|22":{"note":"뒷 라인 시작","graft":"자옥_흑포도, 거봉"},"h2-3|42":{"note":"3년생 캠벨"},"n1|1":{"note":"앞 라인 시작"},"n1|24":{"note":"뒷 라인 시작"},"n2|24":{"note":"뒷 라인 시작"},"n3|1":{"note":"앞 라인 시작"},"n3|23":{"note":"뒷 라인 시작"},"n4|23":{"note":"뒷 라인 시작"},"n5|1":{"note":"앞 라인 시작"},"n5|23":{"note":"뒷 라인 시작"},"n6|1":{"note":"앞 라인 시작"},"n6|17":{"note":"뒷 라인 시작"}},"logs":[{"d":"2026-03-06","c":"관수","z":"","t":"하우스 포도 물주기 1.5톤 2동","s":"farmmorning","id":"b001","k":1},{"d":"2026-03-07","c":"관수","z":"","t":"하우스 포도 물주기 5톤 2동","s":"farmmorning","id":"b002","k":2},{"d":"2026-03-09","c":"관수","z":"","t":"포도 하우스 관수 3동 4동 각 1.5톤씩. 포도 가지 파쇄(노지+하우스 전체). 하우스 이파리 정리","s":"farmmorning","id":"b003","k":3},{"d":"2026-03-11","c":"관수","z":"","t":"캠벨 포도 관수 3동 4동 가운데줄 2톤씩. 양배추 관수 2톤","s":"farmmorning","id":"b004","k":4},{"d":"2026-03-22","c":"관수","z":"","t":"캠벨 하우스 1동 2동 5톤 관수. 캠벨 노지 조피작업 4번줄 완료 5번줄 50%","s":"farmmorning","id":"b005","k":5},{"d":"2026-03-23","c":"관수","z":"","t":"캠벨 1,2동 하우스 관수 3톤. 캠벨 노지 조피작업 완료. 쌈채소 관수 2톤","s":"farmmorning","id":"b006","k":6},{"d":"2026-03-27","c":"관수","z":"","t":"양배추 관수 1.5톤 10:00. 캠벨 하우스 1동 2동 관수 360평기준 오전 2.5톤 오후 5톤","s":"farmmorning","id":"b007","k":7},{"d":"2026-03-29","c":"관수","z":"","t":"캠벨 하우스 1동 2동 5톤 관수. 캠벨 하우스 노지 5톤 관수","s":"farmmorning","id":"b008","k":8},{"d":"2026-03-30","c":"관수","z":"","t":"캠벨 하우스 노지 관수 오전 5톤+오후 5톤","s":"farmmorning","id":"b009","k":9},{"d":"2026-04-06","c":"관수","z":"","t":"시설 관주 2톤 3줄 08:30~. 양쪽시설 가운데 1동 좌측면 비 안맞은 곳","s":"farmmorning","id":"b010","k":10},{"d":"2026-03-06","c":"관수","z":"","t":"하우스 포도 물주기 1.5톤 2동","s":"farmmorning","id":"b011","k":11},{"d":"2026-03-07","c":"관수","z":"","t":"하우스 포도 물주기 5톤 2동","s":"farmmorning","id":"b012","k":12},{"d":"2026-03-09","c":"관수","z":"","t":"포도 하우스 관수 3동 4동 각 1.5톤씩. 포도 가지 파쇄(노지+하우스 전체). 하우스 이파리 정리","s":"farmmorning","id":"b013","k":13},{"d":"2026-03-11","c":"관수","z":"","t":"캠벨 포도 관수 3동 4동 가운데줄 2톤씩. 양배추 관수 2톤","s":"farmmorning","id":"b014","k":14},{"d":"2026-03-22","c":"관수","z":"","t":"캠벨 하우스 1동 2동 5톤 관수. 캠벨 노지 조피작업 4번줄 완료 5번줄 50%","s":"farmmorning","id":"b015","k":15},{"d":"2026-03-23","c":"관수","z":"","t":"캠벨 1,2동 하우스 관수 3톤. 캠벨 노지 조피작업 완료. 쌈채소 관수 2톤","s":"farmmorning","id":"b016","k":16},{"d":"2026-03-27","c":"관수","z":"","t":"양배추 관수 1.5톤 10:00. 캠벨 하우스 1동 2동 관수 360평기준 오전 2.5톤 오후 5톤","s":"farmmorning","id":"b017","k":17},{"d":"2026-03-29","c":"관수","z":"","t":"캠벨 하우스 1동 2동 5톤 관수. 캠벨 하우스 노지 5톤 관수","s":"farmmorning","id":"b018","k":18},{"d":"2026-03-30","c":"관수","z":"","t":"캠벨 하우스 노지 관수 오전 5톤+오후 5톤","s":"farmmorning","id":"b019","k":19},{"d":"2026-04-06","c":"관수","z":"","t":"시설 관주 2톤 3줄 08:30~. 양쪽시설 가운데 1동 좌측면 비 안맞은 곳","s":"farmmorning","id":"b020","k":20},{"d":"2026-04-17","c":"관수","z":"1동","t":"1동 · 2톤 · 점적","s":"claude","id":"b021","k":21},{"d":"2026-04-13","c":"관수","z":"1동2번줄,2동2번줄,2동3번줄","t":"1동2번줄,2동2번줄,2동3번줄 · 7톤 · 점적 · 뒷쪽부분마름상태","s":"claude","id":"b022","k":22},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 상태","s":"claude","id":"b023","k":23},{"d":"2026-05-12","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b024","k":24},{"d":"2026-05-26","c":"관수","z":"","t":"노지 물고이는 바깥쪽","s":"claude","id":"b025","k":25},{"d":"2026-05-26","c":"관수","z":"","t":"물고이는 바깥쪽 자리","s":"claude","id":"b026","k":26},{"d":"2026-06-05","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b027","k":27},{"d":"2026-04-19","c":"관수","z":"","t":"물이 고이는 바깥쪽","s":"claude","id":"b028","k":28},{"d":"2026-04-19","c":"관수","z":"","t":"물고임","s":"claude","id":"b029","k":29},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b030","k":30},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 바깥쪽 자리","s":"claude","id":"b031","k":31},{"d":"2026-07-09","c":"관수","z":"","t":"물고임","s":"claude","id":"b032","k":32},{"d":"2026-07-10","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b033","k":33},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b034","k":34},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 상태","s":"claude","id":"b035","k":35},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b036","k":36},{"d":"2026-07-12","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b037","k":37},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 상태","s":"claude","id":"b038","k":38},{"d":"2026-07-14","c":"관수","z":"","t":"물고임","s":"claude","id":"b039","k":39},{"d":"2026-07-14","c":"관수","z":"","t":"물고이는 현상 발생","s":"claude","id":"b040","k":40},{"d":"2026-07-15","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b041","k":41},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 바깥쪽 자리","s":"claude","id":"b042","k":42},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b043","k":43},{"d":"2026-07-17","c":"관수","z":"","t":"노지물고이는바깥쪽","s":"claude","id":"b044","k":44},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b045","k":45},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 현상 발생","s":"claude","id":"b046","k":46},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 현상 발생","s":"claude","id":"b047","k":47},{"d":"2026-11-10","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b048","k":48},{"d":"2026-11-10","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b049","k":49},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b050","k":50},{"d":"2026-04-19","c":"관수","z":"","t":"물고이는 바깥쪽","s":"claude","id":"b051","k":51},{"d":"2026-04-06","c":"생육","z":"","t":"신초신장기 · 잎상태 전반적 양호, 3번줄 2주 잎끝 황화 의심 · 추가 관찰 필요 · (내부 22, 습도 75)","s":"claude","id":"b052","k":52},{"d":"2026-03-14","c":"생육","z":"","t":"정식 1년생 포도 접목묘 식재. 랑만홍옌 1주, 메가블랙(캠벨615) 1주 · (내부 5.2)","s":"farmmorning","id":"b053","k":53},{"d":"2026-04-12","c":"생육","z":"","t":"휴면기 · 토양수분+절단면곰팡이 토양 적습~약건조 경계. 관수 내일로 연기. 전정 절단면 곳곳 검은 곰팡이 발견. 일비현상 수액 부패균 번식 추정. 유황자재 살포 완료 · 친환경 석회보르도 도포 고려","s":"claude","id":"b054","k":54},{"d":"2026-03-14","c":"생육","z":"","t":"정식 1년생 포도 접목묘 식재. 랑만홍옌 1주, 메가블랙(캠벨615) 1주 · (내부 5.2)","s":"farmmorning","id":"b055","k":55},{"d":"2026-04-12","c":"생육","z":"하우스1동앞/중간/뒤 하우스2동중간/앞 노지앞/중간/뒤","t":"발아기 · 신초발아상태 전체 1cm 내외 부풀음. 하우스5개체 노지3개체. 발아기 진입 확인 · 첫 샘플 측정 기록","s":"claude","id":"b056","k":56},{"d":"2026-04-17","c":"생육","z":"1동","t":"잎색 진하고 좋음 · (내부 28, 습도 65)","s":"claude","id":"b057","k":57},{"d":"2026-04-18","c":"생육","z":"","t":"초생재배시작후완료","s":"claude","id":"b058","k":58},{"d":"2026-05-14","c":"생육","z":"","t":"예초 실시, 하우스2차 완료, 노지비가림1차","s":"claude","id":"b059","k":59},{"d":"2026-04-12","c":"생육","z":"","t":"휴면기 · 토양수분+절단면곰팡이 토양 적습~약건조 경계. 관수 내일로 연기. 전정 절단면 곳곳 검은 곰팡이 발견. 일비현상 수액 부패균 번식 추정. 유황자재 살포 완료 · 친환경 석회보르도 도포 고려","s":"claude","id":"b060","k":60},{"d":"2026-07-11","c":"생육","z":"","t":"예초, 하우스2차완료, 노지비가림1차, 물고이는바깥쪽자리, 잡초무성","s":"claude","id":"b061","k":61},{"d":"2026-07-14","c":"생육","z":"","t":"예초 완료","s":"claude","id":"b062","k":62},{"d":"2026-03-25","c":"시비","z":"","t":"엽면시비 20L. 팜쓰리160ml+키토나이스플러스20ml","s":"farmmorning","id":"b063","k":63},{"d":"2026-03-25","c":"시비","z":"","t":"엽면시비 20L. 팜쓰리160ml+키토나이스플러스20ml","s":"farmmorning","id":"b064","k":64},{"d":"2026-04-12","c":"방제","z":"","t":"균방제 · 모두싹(나라바이오) 유황자재 살포. 공시-3-6-016. 주성분 황15%+항진균미생물추출물. 일비현상 절단면 곰팡이 예방. 하우스+노지 전체. 희석 20L당 40ml. 총 70L 사용(140ml).","s":"farmmorning","id":"b065","k":65},{"d":"2026-04-15","c":"방제","z":"","t":"방조망설치 하우스1동2동상단측창 설치완료","s":"claude","id":"b066","k":66},{"d":"2026-04-19","c":"방제","z":"","t":"하우스 예초 완료","s":"claude","id":"b067","k":67},{"d":"2026-05-26","c":"방제","z":"","t":"예초 실시, 하우스 2차 완료, 노지 비가림 1차","s":"claude","id":"b068","k":68},{"d":"2026-04-12","c":"방제","z":"","t":"유황자재 · 일비현상 곰팡이 예방 연하게 살포","s":"claude","id":"b069","k":69},{"d":"2026-04-19","c":"방제","z":"","t":"예초 실시","s":"claude","id":"b070","k":70},{"d":"2026-04-19","c":"방제","z":"","t":"예초 실시","s":"claude","id":"b071","k":71},{"d":"2026-04-19","c":"방제","z":"","t":"예초 작업","s":"claude","id":"b072","k":72},{"d":"2026-07-15","c":"방제","z":"","t":"예초 실시","s":"claude","id":"b073","k":73},{"d":"2026-04-19","c":"방제","z":"","t":"예초 실시","s":"claude","id":"b074","k":74},{"d":"2026-04-19","c":"방제","z":"","t":"예초 작업 수행","s":"claude","id":"b075","k":75},{"d":"2026-04-19","c":"방제","z":"","t":"예초 실시","s":"claude","id":"b076","k":76},{"d":"2026-04-12","c":"병해","z":"온실 곳곳","t":"전지작업_절단면 부패 곰팡이 · 온실 곳곳 · 심도 경 · 20% · 다싹_유황자재 살포 · 석회보르도 도포 추가 고려","s":"claude","id":"b077","k":77},{"d":"2026-04-14","c":"병해","z":"","t":"방조망설치 · 가설치추후보수","s":"claude","id":"b078","k":78},{"d":"2026-04-18","c":"병해","z":"","t":"하우스 예초","s":"claude","id":"b079","k":79},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽, 수로 부근","t":"초생재배중, 잡초관리 철저 · 노지 바깥쪽, 수로 부근 · 노지 예초 · 잡초 무성","s":"claude","id":"b080","k":80},{"d":"2026-05-12","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초 완료, 비가림 1차 완료 · 잡초 무성","s":"claude","id":"b081","k":81},{"d":"2026-05-12","c":"병해","z":"","t":"예초 하우스2차완료, 노지비가림1차, 물고이는바깥쪽자리 잡초무성","s":"claude","id":"b082","k":82},{"d":"2026-05-14","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 물고이는 현상, 잡초 무성","s":"claude","id":"b083","k":83},{"d":"2026-05-20","c":"병해","z":"","t":"예초 하우스2차완료, 노지비가림1차, 물고이는바깥쪽자리잡초무성","s":"claude","id":"b084","k":84},{"d":"2026-05-20","c":"병해","z":"","t":"예초 완료, 하우스2차 완료, 노지비가림1차, 물고이는 바깥쪽 자리, 잡초무성","s":"claude","id":"b085","k":85},{"d":"2026-05-26","c":"병해","z":"노지","t":"노지 · 잡초 무성","s":"claude","id":"b086","k":86},{"d":"2026-05-26","c":"병해","z":"노지","t":"노지 · 예초, 하우스2차완료, 노지비가림1차 · 잡초무성","s":"claude","id":"b087","k":87},{"d":"2026-06-05","c":"병해","z":"","t":"예초, 하우스2차완료, 노지비가림1차 · 잡초무성","s":"claude","id":"b088","k":88},{"d":"2026-04-19","c":"병해","z":"","t":"물고이는 바깥쪽자리 잡초무성","s":"claude","id":"b089","k":89},{"d":"2026-06-14","c":"병해","z":"","t":"예초 하우스2차완료 노지비가림1차 물고이는바깥쪽자리 잡초무성","s":"claude","id":"b090","k":90},{"d":"2026-04-12","c":"병해","z":"온실 곳곳","t":"절단면부패곰팡이 · 온실 곳곳 · 심도 경 · 20% · 유황자재 살포 · 석회보르도 도포 추가 고려","s":"claude","id":"b091","k":91},{"d":"2026-04-19","c":"병해","z":"","t":"예초, 하우스2차완료, 노지비가림1차 · 잡초무성","s":"claude","id":"b092","k":92},{"d":"2026-04-19","c":"병해","z":"노지비가림바깥쪽","t":"노지비가림바깥쪽 · 예초, 비가림 시공 · 잡초무성","s":"claude","id":"b093","k":93},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 잡초 무성","s":"claude","id":"b094","k":94},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 잡초 무성","s":"claude","id":"b095","k":95},{"d":"2026-07-09","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초 · 잡초무성","s":"claude","id":"b096","k":96},{"d":"2026-07-10","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초 실시, 비가림 1차 완료 · 잡초 무성","s":"claude","id":"b097","k":97},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초, 비가림 1차 완료 · 잡초 무성","s":"claude","id":"b098","k":98},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초 · 잡초 무성","s":"claude","id":"b099","k":99},{"d":"2026-04-19","c":"병해","z":"","t":"예초, 하우스2차 완료, 노지비가림1차 · 잡초무성","s":"claude","id":"b100","k":100},{"d":"2026-07-12","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초, 비가림 1차 완료 · 잡초 무성","s":"claude","id":"b101","k":101},{"d":"2026-04-19","c":"병해","z":"바깥쪽자리","t":"바깥쪽자리 · 잡초무성","s":"claude","id":"b102","k":102},{"d":"2026-07-14","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초, 비가림 1차 완료 · 잡초무성","s":"claude","id":"b103","k":103},{"d":"2026-07-14","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 잡초 무성","s":"claude","id":"b104","k":104},{"d":"2026-07-15","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 잡초 무성","s":"claude","id":"b105","k":105},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 잡초 무성","s":"claude","id":"b106","k":106},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초, 비가림 1차 완료 · 잡초 무성","s":"claude","id":"b107","k":107},{"d":"2026-07-17","c":"병해","z":"노지","t":"노지 · 예초 · 잡초무성","s":"claude","id":"b108","k":108},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초, 비가림 1차 완료 · 잡초 무성","s":"claude","id":"b109","k":109},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 잡초 무성","s":"claude","id":"b110","k":110},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 잡초 무성","s":"claude","id":"b111","k":111},{"d":"2026-11-10","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초, 비가림 1차 · 잡초무성","s":"claude","id":"b112","k":112},{"d":"2026-11-10","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초, 비가림 1차 완료 · 잡초 무성","s":"claude","id":"b113","k":113},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초, 비가림 1차 완료 · 잡초 무성","s":"claude","id":"b114","k":114},{"d":"2026-04-19","c":"병해","z":"노지 바깥쪽","t":"노지 바깥쪽 · 예초, 비가림 1차 완료 · 잡초 무성","s":"claude","id":"b115","k":115},{"d":"2026-07-22","c":"관수","z":"하우스 1동 2열 · 노지 4번","t":"착색 지연 구역(하우스 1동 2열·노지 4번) 물줄임 시작. 주 2회 2.5톤 → 1.4톤으로 40% 감량. 밀식으로 통풍이 나빠 봉지 안 습도부터 낮추는 목적","s":"빠릿 텍스트","rx":"관수 줄임 기록 저장. 다음 관수 전에 토양 수분(적습)과 봉지 안 습도를 먼저 확인하세요.","b":1,"id":"b116","k":116},{"d":"2026-07-25","c":"관수","z":"하우스 1동 3열 · 하우스 2동 3열","t":"착색 순조로운 구역(1동 3열·2동 3열)은 기존대로 2.5톤 유지. 2동 3열은 1동 대비 10% 증량 지시대로 유지","s":"빠릿 음성메모","rx":"관수 기록 저장. 관수량은 토양 수분과 착색 상태를 보고 다음 날 조정하세요.","b":1,"id":"b117","k":117},{"d":"2026-07-30","c":"관수","z":"하우스 전체","t":"폭염(33~36도) 대응 이른 아침 관수로 전환. 06:30 이전 완료하고 낮 관수는 중단","s":"빠릿 음성메모","rx":"폭염 대응 관수 기록 저장. 이른 아침·해질 무렵으로 나누고 낮 관수는 피하세요.","b":1,"id":"b118","k":118},{"d":"2026-08-06","c":"관수","z":"노지 1~5번","t":"노지 폭염 건조 대응 3톤 관수. 노지 5번 선행 착색 구간은 오전·저녁 2회로 나눠 분산","s":"빠릿 텍스트","rx":"폭염 대응 관수 기록 저장. 이른 아침·해질 무렵으로 나누고 낮 관수는 피하세요.","b":1,"id":"b119","k":119},{"d":"2026-08-18","c":"관수","z":"하우스 1동 2열","t":"장마 후 과습 구역 배수로 점검. 1동 2열 물고임 자리 흙 수분 확인 후 관수를 0.8톤으로 추가 감량","s":"빠릿 음성메모","rx":"관수 줄임 기록 저장. 다음 관수 전에 토양 수분(적습)과 봉지 안 습도를 먼저 확인하세요. 1동 2열은 밀식(결과모지 28개)으로 착색이 7~10일 지연 — 관수 40% 감량을 유지하고 봉지 아래 잎 2~3장을 제거하세요.","b":1,"id":"b120","k":120},{"d":"2026-08-25","c":"관수","z":"하우스 전체","t":"수확기 진입, 수확 전 단수 시작. 하우스 관수를 1.2톤으로 줄여 당도 상승 유도","s":"빠릿 음성메모","rx":"관수 줄임 기록 저장. 다음 관수 전에 토양 수분(적습)과 봉지 안 습도를 먼저 확인하세요.","b":1,"id":"b121","k":121},{"d":"2026-09-03","c":"관수","z":"노지 4~6번","t":"노지 4~6번 수확 전 완전 단수(4일차). 9/1 강우(38mm) 이후 추가 관수는 보류","s":"빠릿 텍스트","rx":"관수 줄임 기록 저장. 다음 관수 전에 토양 수분(적습)과 봉지 안 습도를 먼저 확인하세요.","b":1,"id":"b122","k":122},{"d":"2026-09-28","c":"관수","z":"전 구역","t":"수확 종료 후 수세 회복 관수 4톤. 내년 예비지와 하우스 토양 수분 회복 목적","s":"빠릿 텍스트","rx":"관수 기록 저장. 관수량은 토양 수분과 착색 상태를 보고 다음 날 조정하세요.","b":1,"id":"b123","k":123},{"d":"2026-07-24","c":"생육","z":"하우스 1동 3열","t":"하우스 1동 3열 착색 가장 빠름(30~40%). 1동 2열·노지 4번은 10% 미만으로 7~10일 지연","s":"빠릿 음성메모","rx":"생육·봉지 점검 기록 저장. 착색 지연 구역은 관수 40% 감량, 봉지 이탈·파손은 그날 재채움하세요. 1동 3열은 착색이 가장 빠른 구역 — 당도 13.5°Brix 이상이면 수확을 앞당겨도 좋습니다.","b":1,"id":"b124","k":124},{"d":"2026-07-31","c":"생육","z":"하우스 전체 · 노지 1~6번","t":"하우스 평균 45%, 노지 25%. 세력이 약한 노지 2번은 착색도 느림","s":"빠릿 텍스트","rx":"생육·봉지 점검 기록 저장. 착색 지연 구역은 관수 40% 감량, 봉지 이탈·파손은 그날 재채움하세요.","b":1,"id":"b125","k":125},{"d":"2026-08-07","c":"생육","z":"하우스 6구역 · 노지 6구역","t":"전 구역 봉지 점검. 이탈 23송이·파손 11송이 재채움. 조류 쪼임 의심 6송이는 따로 표시","s":"빠릿 음성메모","rx":"생육·봉지 점검 기록 저장. 착색 지연 구역은 관수 40% 감량, 봉지 이탈·파손은 그날 재채움하세요.","b":1,"id":"b126","k":126},{"d":"2026-08-14","c":"생육","z":"하우스 1동 2열","t":"1동 2열 착색 60%로 여전히 지연. 봉지 아래쪽 잎 2~3장 제거해 광 노출 확대","s":"빠릿 텍스트","rx":"생육·봉지 점검 기록 저장. 착색 지연 구역은 관수 40% 감량, 봉지 이탈·파손은 그날 재채움하세요. 1동 2열은 밀식(결과모지 28개)으로 착색이 7~10일 지연 — 관수 40% 감량을 유지하고 봉지 아래 잎 2~3장을 제거하세요.","b":1,"id":"b127","k":127},{"d":"2026-08-21","c":"생육","z":"전 구역","t":"하우스 거의 완료. 노지 4번 밀식 구간만 70%로 늦음. 8/28 강우 예보로 하우스 수확 앞당김 검토","s":"빠릿 음성메모","rx":"생육·봉지 점검 기록 저장. 착색 지연 구역은 관수 40% 감량, 봉지 이탈·파손은 그날 재채움하세요.","b":1,"id":"b128","k":128},{"d":"2026-08-31","c":"생육","z":"하우스 6구역","t":"하우스 수확 개시 전 봉지 해체 점검. 병해·열과로 빠진 송이를 제외하면 상품 가능 62% 추정","s":"빠릿 텍스트","rx":"생육·봉지 점검 기록 저장. 착색 지연 구역은 관수 40% 감량, 봉지 이탈·파손은 그날 재채움하세요.","b":1,"id":"b129","k":129},{"d":"2026-09-03","c":"생육","z":"노지 4~6번","t":"노지 봉지 해체. 8/29~9/1 강우(누적 96mm)로 열과·갈색무늬병 확산. 상품 가능 42% 추정","s":"빠릿 음성메모","rx":"생육·봉지 점검 기록 저장. 착색 지연 구역은 관수 40% 감량, 봉지 이탈·파손은 그날 재채움하세요.","b":1,"id":"b130","k":130},{"d":"2026-09-17","c":"생육","z":"노지 1~6번","t":"노지 마지막 구역(노지 6번) 수확 마감. 봉지 6,846송이 전량 손대기 완료","s":"빠릿 음성메모","rx":"생육·봉지 점검 기록 저장. 착색 지연 구역은 관수 40% 감량, 봉지 이탈·파손은 그날 재채움하세요.","b":1,"id":"b131","k":131},{"d":"2026-09-29","c":"생육","z":"하우스 1동 2열","t":"수확 후 하우스 잔가지 정리·수세 점검. 내년 결과모지 확보를 위해 하우스 1동 2열 도장지 정리 완료","s":"빠릿 텍스트","rx":"생육·봉지 점검 기록 저장. 착색 지연 구역은 관수 40% 감량, 봉지 이탈·파손은 그날 재채움하세요. 1동 2열은 밀식(결과모지 28개)으로 착색이 7~10일 지연 — 관수 40% 감량을 유지하고 봉지 아래 잎 2~3장을 제거하세요.","b":1,"id":"b132","k":132},{"d":"2026-07-23","c":"방제","z":"","t":"장마 후 첫 재살포. 7/20~22 강우(누적 82mm) 뒤 하우스+노지 전체 유황자재 살포. 무농약 인증 자재만 사용","s":"빠릿 음성메모","rx":"방제 기록 저장. 무농약 자재는 수확·출하 일정과 충돌이 없어요. 강우 뒤 48시간 안 재살포, 기온 30°C 이상 낮 살포는 피하세요.","b":1,"id":"b133","k":133},{"d":"2026-08-03","c":"방제","z":"","t":"폭염 구간이라 엽면살포는 일몰 후(19:30)에 실시. 키토나이스플러스 180L","s":"빠릿 텍스트","rx":"방제 기록 저장. 무농약 자재는 수확·출하 일정과 충돌이 없어요. 강우 뒤 48시간 안 재살포, 기온 30°C 이상 낮 살포는 피하세요.","b":1,"id":"b134","k":134},{"d":"2026-08-16","c":"방제","z":"","t":"8/13~15 강우(누적 64mm) 후 재살포. 노지 4번 열과·병반 확인 구역에 집중 살포","s":"빠릿 음성메모","rx":"방제 기록 저장. 사용한 자재의 안전사용기준(safe_days)을 확인하고 수확일과 간격을 꼭 지키세요.","b":1,"id":"b135","k":135},{"d":"2026-08-22","c":"방제","z":"","t":"장마철 마무리 석회보르도액 살포. 하우스 2동 3열과 노지 바깥쪽 위주","s":"빠릿 텍스트","rx":"방제 기록 저장. 무농약 자재는 수확·출하 일정과 충돌이 없어요. 강우 뒤 48시간 안 재살포, 기온 30°C 이상 낮 살포는 피하세요.","b":1,"id":"b136","k":136},{"d":"2026-09-02","c":"방제","z":"","t":"8/29~9/1 강우(누적 96mm) 직후 48시간 안에 노지 전 구역 재살포. 무농약 자재라 수확 일정과 충돌 없음","s":"빠릿 음성메모","rx":"방제 기록 저장. 무농약 자재는 수확·출하 일정과 충돌이 없어요. 강우 뒤 48시간 안 재살포, 기온 30°C 이상 낮 살포는 피하세요.","b":1,"id":"b137","k":137},{"d":"2026-09-20","c":"방제","z":"","t":"남은 엽면 자재로 수확 후 수세 회복 살포. 노지 4~6번 위주","s":"빠릿 텍스트","rx":"방제 기록 저장. 사용한 자재의 안전사용기준(safe_days)을 확인하고 수확일과 간격을 꼭 지키세요.","b":1,"id":"b138","k":138},{"d":"2026-07-28","c":"병해","z":"노지 4번 바깥쪽","t":"잎 3~4장에 갈색 반점. 장마 후 과습한 바깥쪽 자리에서 발생. 7/23 방제 후 경과 관찰","s":"빠릿 음성메모","rx":"병해 대응: 이환된 송이·잎은 즉시 떼어내고 유황자재를 살포하세요. 노지 4~6번은 선별 기준을 더 높여요.","b":1,"id":"b139","k":139},{"d":"2026-08-10","c":"병해","z":"노지 1~5번","t":"장마 후 수분 급변으로 열과 발생. 노지 4번이 가장 많고 하우스는 관수 조절로 1% 미만","s":"빠릿 텍스트","rx":"병해 대응: 이환된 송이·잎은 즉시 떼어내고 유황자재를 살포하세요. 노지 4~6번은 선별 기준을 더 높여요.","b":1,"id":"b140","k":140},{"d":"2026-08-19","c":"병해","z":"하우스 1동 2열 · 노지 4번","t":"봉지를 쪼린 자리 6송이 확인. 방조망 이탈부 보수 완료","s":"빠릿 음성메모","rx":"병해 대응: 이환된 송이·잎은 즉시 떼어내고 유황자재를 살포하세요. 노지 4~6번은 선별 기준을 더 높여요.","b":1,"id":"b141","k":141},{"d":"2026-09-02","c":"병해","z":"노지 4~6번","t":"8/29~9/1 강우(누적 96mm) 후 확산. 노지 6번 바깥쪽 집중. 상품률 하락의 주 원인","s":"빠릿 텍스트","rx":"병해 대응: 이환된 송이·잎은 즉시 떼어내고 유황자재를 살포하세요. 노지 4~6번은 선별 기준을 더 높여요.","b":1,"id":"b142","k":142},{"d":"2026-09-10","c":"병해","z":"노지 2번 · 노지 4번","t":"수확 중 열과 송이 추가 확인. 세력이 약한 노지 2번 나무에서 많음","s":"빠릿 음성메모","rx":"병해 대응: 이환된 송이·잎은 즉시 떼어내고 유황자재를 살포하세요. 노지 4~6번은 선별 기준을 더 높여요.","b":1,"id":"b143","k":143},{"d":"2026-09-22","c":"병해","z":"전 구역","t":"최종 선별 결과: 병해·열과 폐기 910.26kg(37.1%), 가공·가정용 302kg(12.3%), 상품 1,240kg(50.6%)","s":"빠릿 텍스트","rx":"병해 대응: 이환된 송이·잎은 즉시 떼어내고 유황자재를 살포하세요. 노지 4~6번은 선별 기준을 더 높여요.","b":1,"id":"b144","k":144},{"d":"2026-07-26","c":"시비","z":"하우스 1동 2열 · 노지 4번","t":"착색 지연 구역 엽면시비 20L. 팜쓰리 160ml + 키토나이스플러스 20ml + 황산가리 200g(당도·착색 보조). 일몰 후 살포","s":"빠릿 텍스트","rx":"시비 기록 저장. 착색기 이후 질소는 빼고 황산가리·칼슘 위주로 일몰 후 엽면시비, 수확 후엔 완숙퇴비를 보충하세요.","b":1,"id":"b145","k":145},{"d":"2026-08-12","c":"시비","z":"하우스 6구역 · 노지 1~5번","t":"수확 전 마지막 추비. 황산가리 12kg 관주. 질소는 제외하고 수세 유지·착색 우선","s":"빠릿 음성메모","rx":"시비 기록 저장. 착색기 이후 질소는 빼고 황산가리·칼슘 위주로 일몰 후 엽면시비, 수확 후엔 완숙퇴비를 보충하세요.","b":1,"id":"b146","k":146},{"d":"2026-09-26","c":"시비","z":"전 구역","t":"수확 후 완숙퇴비 800kg 전면 살포. 내년 도장지 억제와 토양 유기물 보충 목적","s":"빠릿 음성메모","rx":"시비 기록 저장. 착색기 이후 질소는 빼고 황산가리·칼슘 위주로 일몰 후 엽면시비, 수확 후엔 완숙퇴비를 보충하세요.","b":1,"id":"b147","k":147},{"d":"2026-08-22","c":"수확","z":"하우스 1동 3열","t":"수확 전 당도 1차 측정. 하우스 1동 3열 13.8°Brix로 가장 높음. 출하 기준 13.5°Brix 충족","s":"빠릿 음성메모","rx":"당도 13.8°Brix — 출하 기준(13.5) 충족. 3kg 박스 선별·출하를 진행하세요. 1동 3열은 착색이 가장 빠른 구역 — 당도 13.5°Brix 이상이면 수확을 앞당겨도 좋습니다.","b":1,"id":"b148","k":148},{"d":"2026-08-26","c":"수확","z":"하우스 1동 2열","t":"착색 지연 구역(하우스 1동 2열) 12.4°Brix. 8/28 강우 예보 때문에 8/27 수확 강행 결정","s":"빠릿 텍스트","rx":"당도 12.4°Brix — 출하 기준(13.5)에 조금 못 미쳐요. 착색 대기 또는 가공·가정용으로 분류하세요. 1동 2열은 밀식(결과모지 28개)으로 착색이 7~10일 지연 — 관수 40% 감량을 유지하고 봉지 아래 잎 2~3장을 제거하세요.","b":1,"id":"b149","k":149},{"d":"2026-08-27","c":"수확","z":"하우스 1동 3열","t":"하우스 첫 수확. 1동 3열 봉지 764송이 중 상품 160kg 수확","s":"빠릿 음성메모","rx":"당도 14.1°Brix — 출하 기준(13.5) 충족. 3kg 박스 선별·출하를 진행하세요. 1동 3열은 착색이 가장 빠른 구역 — 당도 13.5°Brix 이상이면 수확을 앞당겨도 좋습니다.","b":1,"id":"b150","k":150},{"d":"2026-09-05","c":"수확","z":"하우스 전체","t":"하우스 6구역 수확 완료(누적). 봉지 3,836송이 → 상품 780kg, 예상 1,342.6kg의 58%","s":"빠릿 텍스트","rx":"당도 13.9°Brix — 출하 기준(13.5) 충족. 3kg 박스 선별·출하를 진행하세요.","b":1,"id":"b151","k":151},{"d":"2026-09-06","c":"수확","z":"노지 1~3번","t":"노지 수확 전 당도 측정. 노지 1번 13.6·노지 3번 13.9°Brix로 기준 충족, 노지 2번은 12.8°Brix","s":"빠릿 음성메모","rx":"당도 13.6°Brix — 출하 기준(13.5) 충족. 3kg 박스 선별·출하를 진행하세요.","b":1,"id":"b152","k":152},{"d":"2026-09-08","c":"수확","z":"노지 1~3번","t":"노지 1~3번 수확. 봉지 1,808송이 → 상품 299kg (노지 1번 105·2번 92·3번 102kg)","s":"빠릿 텍스트","rx":"당도 13.4°Brix — 출하 기준(13.5)에 조금 못 미쳐요. 착색 대기 또는 가공·가정용으로 분류하세요.","b":1,"id":"b153","k":153},{"d":"2026-09-16","c":"수확","z":"노지 4~6번","t":"노지 4~6번 수확 마무리. 봉지 1,202송이 → 상품 161kg (노지 4번 66·5번 80·6번 15kg). 당도는 노지 6번이 14.8°Brix로 최고","s":"빠릿 음성메모","rx":"당도 14.8°Brix — 출하 기준(13.5) 충족. 3kg 박스 선별·출하를 진행하세요.","b":1,"id":"b154","k":154},{"d":"2026-09-22","c":"수확","z":"전 구역","t":"최종 선별 집계. 봉지 6,846송이·예상 2,452.26kg 중 상품 1,240kg(50.6%), 가공·가정용 302kg(12.3%), 병해·열과 폐기 910.26kg(37.1%)","s":"빠릿 텍스트","rx":"수확·선별 기록 저장. 예상 2,452kg 중 상품 1,240kg(50.6%)이 기준입니다. 누적 상품량으로 관리하세요.","b":1,"id":"b155","k":155},{"d":"2026-09-24","c":"수확","z":"전 구역","t":"상품 1,240kg을 3kg 박스 413박스로 출하 완료(직거래·로컬푸드·스마트스토어 분산). 가공용 302kg은 주스·가정용","s":"빠릿 음성메모","rx":"수확·선별 기록 저장. 예상 2,452kg 중 상품 1,240kg(50.6%)이 기준입니다. 누적 상품량으로 관리하세요.","b":1,"id":"b156","k":156}],"lineStats":{"h1-1":{"lastWater":{"d":"2026-09-28","t":"수확 종료 후 수세 회복 관수 4톤. 내년 예비지와 하우스 토양 수분 회복 목적","s":"빠릿 텍스트","scope":"전 구역","ownD":"2026-04-17","ownScope":"h1-1·h1-2·h1-3"},"lastSpray":{"d":"2026-08-03","t":"폭염 구간이라 엽면살포는 일몰 후(19:30)에 실시. 키토나이스플러스 180L","s":"빠릿 텍스트","scope":"전 구역","ownD":"","ownScope":""},"pestCount":3,"pestLastDate":"2026-09-22","pestLast":"최종 선별 결과: 병해·열과 폐기 910.26kg(37.1%), 가공·가정용 302kg(12.3%), 상품 1,240kg(50.6%)","pestList":[{"d":"2026-04-12","t":"전지작업_절단면 부패 곰팡이 · 온실 곳곳 · 심도 경 · 20% · 다싹_유황자재 살포 · 석회보르도 도포 추가 고려"},{"d":"2026-08-10","t":"장마 후 수분 급변으로 열과 발생. 노지 4번이 가장 많고 하우스는 관수 조절로 1% 미만"},{"d":"2026-09-22","t":"최종 선별 결과: 병해·열과 폐기 910.26kg(37.1%), 가공·가정용 302kg(12.3%), 상품 1,240kg(50.6%)"}]},"h1-2":{"lastWater":{"d":"2026-09-28","t":"수확 종료 후 수세 회복 관수 4톤. 내년 예비지와 하우스 토양 수분 회복 목적","s":"빠릿 텍스트","scope":"전 구역","ownD":"2026-07-22","ownScope":"h1-2·n4"},"lastSpray":{"d":"2026-08-03","t":"폭염 구간이라 엽면살포는 일몰 후(19:30)에 실시. 키토나이스플러스 180L","s":"빠릿 텍스트","scope":"전 구역","ownD":"","ownScope":""},"pestCount":4,"pestLastDate":"2026-09-22","pestLast":"최종 선별 결과: 병해·열과 폐기 910.26kg(37.1%), 가공·가정용 302kg(12.3%), 상품 1,240kg(50.6%)","pestList":[{"d":"2026-08-10","t":"장마 후 수분 급변으로 열과 발생. 노지 4번이 가장 많고 하우스는 관수 조절로 1% 미만"},{"d":"2026-08-19","t":"봉지를 쪼린 자리 6송이 확인. 방조망 이탈부 보수 완료"},{"d":"2026-09-22","t":"최종 선별 결과: 병해·열과 폐기 910.26kg(37.1%), 가공·가정용 302kg(12.3%), 상품 1,240kg(50.6%)"}]},"h1-3":{"lastWater":{"d":"2026-09-28","t":"수확 종료 후 수세 회복 관수 4톤. 내년 예비지와 하우스 토양 수분 회복 목적","s":"빠릿 텍스트","scope":"전 구역","ownD":"2026-07-25","ownScope":"h1-3·h2-3"},"lastSpray":{"d":"2026-08-03","t":"폭염 구간이라 엽면살포는 일몰 후(19:30)에 실시. 키토나이스플러스 180L","s":"빠릿 텍스트","scope":"전 구역","ownD":"","ownScope":""},"pestCount":3,"pestLastDate":"2026-09-22","pestLast":"최종 선별 결과: 병해·열과 폐기 910.26kg(37.1%), 가공·가정용 302kg(12.3%), 상품 1,240kg(50.6%)","pestList":[{"d":"2026-04-12","t":"전지작업_절단면 부패 곰팡이 · 온실 곳곳 · 심도 경 · 20% · 다싹_유황자재 살포 · 석회보르도 도포 추가 고려"},{"d":"2026-08-10","t":"장마 후 수분 급변으로 열과 발생. 노지 4번이 가장 많고 하우스는 관수 조절로 1% 미만"},{"d":"2026-09-22","t":"최종 선별 결과: 병해·열과 폐기 910.26kg(37.1%), 가공·가정용 302kg(12.3%), 상품 1,240kg(50.6%)"}]},"h2-1":{"lastWater":{"d":"2026-09-28","t":"수확 종료 후 수세 회복 관수 4톤. 내년 예비지와 하우스 토양 수분 회복 목적","s":"빠릿 텍스트","scope":"전 구역","ownD":"2026-03-07","ownScope":"h2-1·h2-2·h2-3"},"lastSpray":{"d":"2026-08-03","t":"폭염 구간이라 엽면살포는 일몰 후(19:30)에 실시. 키토나이스플러스 180L","s":"빠릿 텍스트","scope":"전 구역","ownD":"","ownScope":""},"pestCount":3,"pestLastDate":"2026-09-22","pestLast":"최종 선별 결과: 병해·열과 폐기 910.26kg(37.1%), 가공·가정용 302kg(12.3%), 상품 1,240kg(50.6%)","pestList":[{"d":"2026-04-12","t":"전지작업_절단면 부패 곰팡이 · 온실 곳곳 · 심도 경 · 20% · 다싹_유황자재 살포 · 석회보르도 도포 추가 고려"},{"d":"2026-08-10","t":"장마 후 수분 급변으로 열과 발생. 노지 4번이 가장 많고 하우스는 관수 조절로 1% 미만"},{"d":"2026-09-22","t":"최종 선별 결과: 병해·열과 폐기 910.26kg(37.1%), 가공·가정용 302kg(12.3%), 상품 1,240kg(50.6%)"}]},"h2-2":{"lastWater":{"d":"2026-09-28","t":"수확 종료 후 수세 회복 관수 4톤. 내년 예비지와 하우스 토양 수분 회복 목적","s":"빠릿 텍스트","scope":"전 구역","ownD":"2026-04-13","ownScope":"h1-2·h2-2·h2-3"},"lastSpray":{"d":"2026-08-03","t":"폭염 구간이라 엽면살포는 일몰 후(19:30)에 실시. 키토나이스플러스 180L","s":"빠릿 텍스트","scope":"전 구역","ownD":"","ownScope":""},"pestCount":3,"pestLastDate":"2026-09-22","pestLast":"최종 선별 결과: 병해·열과 폐기 910.26kg(37.1%), 가공·가정용 302kg(12.3%), 상품 1,240kg(50.6%)","pestList":[{"d":"2026-04-12","t":"전지작업_절단면 부패 곰팡이 · 온실 곳곳 · 심도 경 · 20% · 다싹_유황자재 살포 · 석회보르도 도포 추가 고려"},{"d":"2026-08-10","t":"장마 후 수분 급변으로 열과 발생. 노지 4번이 가장 많고 하우스는 관수 조절로 1% 미만"},{"d":"2026-09-22","t":"최종 선별 결과: 병해·열과 폐기 910.26kg(37.1%), 가공·가정용 302kg(12.3%), 상품 1,240kg(50.6%)"}]},"h2-3":{"lastWater":{"d":"2026-09-28","t":"수확 종료 후 수세 회복 관수 4톤. 내년 예비지와 하우스 토양 수분 회복 목적","s":"빠릿 텍스트","scope":"전 구역","ownD":"2026-07-25","ownScope":"h1-3·h2-3"},"lastSpray":{"d":"2026-08-22","t":"장마철 마무리 석회보르도액 살포. 하우스 2동 3열과 노지 바깥쪽 위주","s":"빠릿 텍스트","scope":"h2-3·n1·n2·n3·n4·n5·n6","ownD":"2026-08-22","ownScope":"h2-3·n1·n2·n3·n4·n5·n6"},"pestCount":3,"pestLastDate":"2026-09-22","pestLast":"최종 선별 결과: 병해·열과 폐기 910.26kg(37.1%), 가공·가정용 302kg(12.3%), 상품 1,240kg(50.6%)","pestList":[{"d":"2026-04-12","t":"전지작업_절단면 부패 곰팡이 · 온실 곳곳 · 심도 경 · 20% · 다싹_유황자재 살포 · 석회보르도 도포 추가 고려"},{"d":"2026-08-10","t":"장마 후 수분 급변으로 열과 발생. 노지 4번이 가장 많고 하우스는 관수 조절로 1% 미만"},{"d":"2026-09-22","t":"최종 선별 결과: 병해·열과 폐기 910.26kg(37.1%), 가공·가정용 302kg(12.3%), 상품 1,240kg(50.6%)"}]},"n1":{"lastWater":{"d":"2026-09-28","t":"수확 종료 후 수세 회복 관수 4톤. 내년 예비지와 하우스 토양 수분 회복 목적","s":"빠릿 텍스트","scope":"전 구역","ownD":"2026-08-06","ownScope":"n1·n2·n3·n4·n5"},"lastSpray":{"d":"2026-09-02","t":"8/29~9/1 강우(누적 96mm) 직후 48시간 안에 노지 전 구역 재살포. 무농약 자재라 수확 일정과 충돌 없음","s":"빠릿 음성메모","scope":"노지 전체","ownD":"2026-08-22","ownScope":"h2-3·n1·n2·n3·n4·n5·n6"},"pestCount":2,"pestLastDate":"2026-09-22","pestLast":"최종 선별 결과: 병해·열과 폐기 910.26kg(37.1%), 가공·가정용 302kg(12.3%), 상품 1,240kg(50.6%)","pestList":[{"d":"2026-08-10","t":"장마 후 수분 급변으로 열과 발생. 노지 4번이 가장 많고 하우스는 관수 조절로 1% 미만"},{"d":"2026-09-22","t":"최종 선별 결과: 병해·열과 폐기 910.26kg(37.1%), 가공·가정용 302kg(12.3%), 상품 1,240kg(50.6%)"}]},"n2":{"lastWater":{"d":"2026-09-28","t":"수확 종료 후 수세 회복 관수 4톤. 내년 예비지와 하우스 토양 수분 회복 목적","s":"빠릿 텍스트","scope":"전 구역","ownD":"2026-08-06","ownScope":"n1·n2·n3·n4·n5"},"lastSpray":{"d":"2026-09-02","t":"8/29~9/1 강우(누적 96mm) 직후 48시간 안에 노지 전 구역 재살포. 무농약 자재라 수확 일정과 충돌 없음","s":"빠릿 음성메모","scope":"노지 전체","ownD":"2026-08-22","ownScope":"h2-3·n1·n2·n3·n4·n5·n6"},"pestCount":3,"pestLastDate":"2026-09-22","pestLast":"최종 선별 결과: 병해·열과 폐기 910.26kg(37.1%), 가공·가정용 302kg(12.3%), 상품 1,240kg(50.6%)","pestList":[{"d":"2026-08-10","t":"장마 후 수분 급변으로 열과 발생. 노지 4번이 가장 많고 하우스는 관수 조절로 1% 미만"},{"d":"2026-09-10","t":"수확 중 열과 송이 추가 확인. 세력이 약한 노지 2번 나무에서 많음"},{"d":"2026-09-22","t":"최종 선별 결과: 병해·열과 폐기 910.26kg(37.1%), 가공·가정용 302kg(12.3%), 상품 1,240kg(50.6%)"}]},"n3":{"lastWater":{"d":"2026-09-28","t":"수확 종료 후 수세 회복 관수 4톤. 내년 예비지와 하우스 토양 수분 회복 목적","s":"빠릿 텍스트","scope":"전 구역","ownD":"2026-08-06","ownScope":"n1·n2·n3·n4·n5"},"lastSpray":{"d":"2026-09-02","t":"8/29~9/1 강우(누적 96mm) 직후 48시간 안에 노지 전 구역 재살포. 무농약 자재라 수확 일정과 충돌 없음","s":"빠릿 음성메모","scope":"노지 전체","ownD":"2026-08-22","ownScope":"h2-3·n1·n2·n3·n4·n5·n6"},"pestCount":2,"pestLastDate":"2026-09-22","pestLast":"최종 선별 결과: 병해·열과 폐기 910.26kg(37.1%), 가공·가정용 302kg(12.3%), 상품 1,240kg(50.6%)","pestList":[{"d":"2026-08-10","t":"장마 후 수분 급변으로 열과 발생. 노지 4번이 가장 많고 하우스는 관수 조절로 1% 미만"},{"d":"2026-09-22","t":"최종 선별 결과: 병해·열과 폐기 910.26kg(37.1%), 가공·가정용 302kg(12.3%), 상품 1,240kg(50.6%)"}]},"n4":{"lastWater":{"d":"2026-09-28","t":"수확 종료 후 수세 회복 관수 4톤. 내년 예비지와 하우스 토양 수분 회복 목적","s":"빠릿 텍스트","scope":"전 구역","ownD":"2026-09-03","ownScope":"n4·n5·n6"},"lastSpray":{"d":"2026-09-20","t":"남은 엽면 자재로 수확 후 수세 회복 살포. 노지 4~6번 위주","s":"빠릿 텍스트","scope":"n4·n5·n6","ownD":"2026-09-20","ownScope":"n4·n5·n6"},"pestCount":6,"pestLastDate":"2026-09-22","pestLast":"최종 선별 결과: 병해·열과 폐기 910.26kg(37.1%), 가공·가정용 302kg(12.3%), 상품 1,240kg(50.6%)","pestList":[{"d":"2026-09-02","t":"8/29~9/1 강우(누적 96mm) 후 확산. 노지 6번 바깥쪽 집중. 상품률 하락의 주 원인"},{"d":"2026-09-10","t":"수확 중 열과 송이 추가 확인. 세력이 약한 노지 2번 나무에서 많음"},{"d":"2026-09-22","t":"최종 선별 결과: 병해·열과 폐기 910.26kg(37.1%), 가공·가정용 302kg(12.3%), 상품 1,240kg(50.6%)"}]},"n5":{"lastWater":{"d":"2026-09-28","t":"수확 종료 후 수세 회복 관수 4톤. 내년 예비지와 하우스 토양 수분 회복 목적","s":"빠릿 텍스트","scope":"전 구역","ownD":"2026-09-03","ownScope":"n4·n5·n6"},"lastSpray":{"d":"2026-09-20","t":"남은 엽면 자재로 수확 후 수세 회복 살포. 노지 4~6번 위주","s":"빠릿 텍스트","scope":"n4·n5·n6","ownD":"2026-09-20","ownScope":"n4·n5·n6"},"pestCount":3,"pestLastDate":"2026-09-22","pestLast":"최종 선별 결과: 병해·열과 폐기 910.26kg(37.1%), 가공·가정용 302kg(12.3%), 상품 1,240kg(50.6%)","pestList":[{"d":"2026-08-10","t":"장마 후 수분 급변으로 열과 발생. 노지 4번이 가장 많고 하우스는 관수 조절로 1% 미만"},{"d":"2026-09-02","t":"8/29~9/1 강우(누적 96mm) 후 확산. 노지 6번 바깥쪽 집중. 상품률 하락의 주 원인"},{"d":"2026-09-22","t":"최종 선별 결과: 병해·열과 폐기 910.26kg(37.1%), 가공·가정용 302kg(12.3%), 상품 1,240kg(50.6%)"}]},"n6":{"lastWater":{"d":"2026-09-28","t":"수확 종료 후 수세 회복 관수 4톤. 내년 예비지와 하우스 토양 수분 회복 목적","s":"빠릿 텍스트","scope":"전 구역","ownD":"2026-09-03","ownScope":"n4·n5·n6"},"lastSpray":{"d":"2026-09-20","t":"남은 엽면 자재로 수확 후 수세 회복 살포. 노지 4~6번 위주","s":"빠릿 텍스트","scope":"n4·n5·n6","ownD":"2026-09-20","ownScope":"n4·n5·n6"},"pestCount":2,"pestLastDate":"2026-09-22","pestLast":"최종 선별 결과: 병해·열과 폐기 910.26kg(37.1%), 가공·가정용 302kg(12.3%), 상품 1,240kg(50.6%)","pestList":[{"d":"2026-09-02","t":"8/29~9/1 강우(누적 96mm) 후 확산. 노지 6번 바깥쪽 집중. 상품률 하락의 주 원인"},{"d":"2026-09-22","t":"최종 선별 결과: 병해·열과 폐기 910.26kg(37.1%), 가공·가정용 302kg(12.3%), 상품 1,240kg(50.6%)"}]}}};
 </script>
 <script>
 (function(){
   'use strict';
   var D = FARM_DATA;
   var LS_KEY = 'soli_farm_added_logs';
+  var ACK_PREFIX = 'soli_farm_fc_ack_';
   var SEASON_YEAR = 2026;
+  var ALL_H = ['h1-1','h1-2','h1-3','h2-1','h2-2','h2-3'];
+  var ALL_N = ['n1','n2','n3','n4','n5','n6'];
+  var ALL_Z = ALL_H.concat(ALL_N);
+  var NEW_LOG_SINCE = '2026-12-16';
+  var FORECASTS = [
+    {id:'frost', icon:'❄️', tone:'frost', title:'냉해 예보', when:'3월 개화 전 · 이슬점 0°C 이하',
+     body:'3월 이슬점 <b>−0.3°C</b> 구간 이력 → <b>개화 전 야간 환기·보온 점검</b>. 하우스 1·2동 측창 닫힘과 보온커튼 상태를 먼저 확인하세요.',
+     cond:'3/6 12시 0.7°C · 습도 93% → 이슬점 −0.3°C · 4~8월 저온다습 23시간',
+     record:'하우스 전체 개화 전 야간 환기·보온 점검 완료'},
+    {id:'rain', icon:'🌧️', tone:'rain', title:'장마·강우 방제 예보', when:'강우 30mm↑ 후 48시간 내',
+     body:'강우 <b>30mm↑</b> 뒤 <b>48시간 내 무농약 자재 재살포</b>. 노지 4~6번 집중(8/29~9/1 강우 96mm 직후 병반 확산).',
+     cond:'7/20~22 82mm · 8/13~15 64mm · 8/29~9/1 96mm → 노지 4~6번 병반 12.5%',
+     record:'노지 4~6번 강우 후 무농약 유황자재 재살포'},
+    {id:'color', icon:'🍇', tone:'color', title:'착색·관수 예보', when:'밀식 · 착색 지연 열',
+     body:'하우스 1동 2열(결과모지 28개)·노지 4번 <b>착색 7~10일 지연</b> → <b>관수 40% 감량</b>(2.5→1.4톤) 및 <b>하엽 2~3장 정리</b>.',
+     cond:'7/22 물줄임 · 8/14 하엽 제거 · 8월 하순 착색률 90% 회복',
+     record:'하우스 1동 2열 · 노지 4번 관수 40% 감량 및 하엽 2~3장 정리'}
+  ];
+  var PRESETS = [
+    {id:'water', cls:'', label:'💧 하우스1 관수 2t', hint:'즉시 기록', action:'record', src:'빠릿 텍스트', text:'오늘 하우스 1동 관수 2톤 실시'},
+    {id:'spray', cls:'', label:'🌿 하우스·노지 모두싹 방제', hint:'즉시 기록', action:'record', src:'빠릿 텍스트', text:'오늘 하우스·노지 전체 모두싹 유황자재 방제 실시'},
+    {id:'photo', cls:'photo', label:'📸 병해 사진·메모 남기기', hint:'사진 선택 열기', action:'photo'},
+    {id:'harvest', cls:'harv', label:'🍇 수확·당도 기록', hint:'입력창 열기', action:'prefill', src:'빠릿 텍스트', text:'오늘 하우스 1동 3열 수확·당도 13.5°Brix'}
+  ];
+
+  function lsGet(k){ try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v){ try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function lsRemove(k){ try { window.localStorage.removeItem(k); return true; } catch (e) { return false; } }
   var CATS = ['관수','생육','방제','병해','시비','수확'];
   var CAT_CLASS = {관수:'irr', 생육:'grow', 방제:'prot', 병해:'dis', 시비:'fer', 수확:'harv'};
   var CAT_ICON = {관수:'💧', 생육:'🌱', 방제:'🛡️', 병해:'⚠️', 시비:'🧪', 수확:'🍇'};
@@ -680,7 +854,9 @@ const FARM_DATA = {"meta":{"farm":"솔이숲농장","region":"충남 부여","up
     '노지 6번': '노지 6번은 성목 안정기 — 하반기 EC 조절을 위한 정밀 관수 대상입니다'
   };
 
-  var state = {tab:'overview', metric:'forecast', zone:'h1-3', prescZone:'h1-3', prescStatus:'all', logMonth:'all', logCat:'all', logQuery:'', src:'빠릿 음성메모', flashId:null};
+  var state = {tab:'overview', metric:'forecast', zone:'h1-3', logMonth:'all', logCat:'all', logQuery:'', src:'빠릿 음성메모', flashId:null,
+    lineKind:'all', lineVigor:'all', expandedLine:'', detailStatus:'all', pendingPhoto:null};
+  var fcAck = {};
   var addedLogs = [];
   var ZONE = {};
   for (var zi = 0; zi < D.zones.length; zi++) { ZONE[D.zones[zi].id] = D.zones[zi]; }
@@ -700,7 +876,7 @@ const FARM_DATA = {"meta":{"farm":"솔이숲농장","region":"충남 부여","up
     ['수확', [[/수확/,4],[/당도/,3],[/브릭스|brix/i,3],[/선별/,4],[/출하/,4],[/상품/,2],[/박스/,2]]],
     ['방제', [[/방제/,4],[/살포/,3],[/유황/,4],[/모두싹/,4],[/보르도/,4],[/키토나이스/,4],[/팜쓰리/,4],[/농약/,4],[/자재/,1]]],
     ['시비', [[/시비/,4],[/비료/,4],[/퇴비/,4],[/추비/,4],[/황산가리/,4],[/웃거름/,4],[/칼슘/,2]]],
-    ['병해', [[/병해/,4],[/병반/,3],[/열과/,3],[/갈색무늬/,3],[/탄저/,3],[/새눈무늬/,3],[/곰팡이/,3],[/썩/,2],[/조류/,2],[/피해/,1]]],
+    ['병해', [[/병해/,4],[/병반/,3],[/열과/,3],[/갈색무늬/,3],[/갈색/,3],[/반점/,3],[/탄저/,3],[/새눈무늬/,3],[/곰팡이/,3],[/썩/,2],[/조류/,2],[/피해/,1]]],
     ['생육', [[/생육/,4],[/착색/,2],[/봉지/,2],[/점검/,1],[/신초/,2],[/세력/,2],[/수세/,2],[/착과/,2],[/새순/,2],[/생장/,2]]]
   ];
 
@@ -719,13 +895,13 @@ const FARM_DATA = {"meta":{"farm":"솔이숲농장","region":"충남 부여","up
   function pad2(n){ return (n < 10 ? '0' : '') + n; }
 
   function parseDate(text, fallbackDate){
-    var m, now = new Date();
+    var m, now = new Date(), cy = now.getFullYear();
     m = text.match(/(20\d{2})\s*[-.\/년]\s*(\d{1,2})\s*[-.\/월]\s*(\d{1,2})\s*일?/);
     if (m) return m[1] + '-' + pad2(parseInt(m[2], 10)) + '-' + pad2(parseInt(m[3], 10));
     m = text.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
-    if (m) return SEASON_YEAR + '-' + pad2(parseInt(m[1], 10)) + '-' + pad2(parseInt(m[2], 10));
+    if (m) return cy + '-' + pad2(parseInt(m[1], 10)) + '-' + pad2(parseInt(m[2], 10));
     m = text.match(/(?:^|[^0-9.])(\d{1,2})\s*\/\s*(\d{1,2})(?![0-9])/);
-    if (m) return SEASON_YEAR + '-' + pad2(parseInt(m[1], 10)) + '-' + pad2(parseInt(m[2], 10));
+    if (m) return cy + '-' + pad2(parseInt(m[1], 10)) + '-' + pad2(parseInt(m[2], 10));
     if (/오늘|지금|방금/.test(text)) return now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
     if (/그저께|그제/.test(text)){ var d2 = new Date(now.getTime()); d2.setDate(d2.getDate() - 2); return d2.getFullYear() + '-' + pad2(d2.getMonth() + 1) + '-' + pad2(d2.getDate()); }
     if (/어제/.test(text)){ var d1 = new Date(now.getTime()); d1.setDate(d1.getDate() - 1); return d1.getFullYear() + '-' + pad2(d1.getMonth() + 1) + '-' + pad2(d1.getDate()); }
@@ -735,6 +911,7 @@ const FARM_DATA = {"meta":{"farm":"솔이숲농장","region":"충남 부여","up
 
   function parseZone(text){
     var m;
+    if (/하우스\s*[+·&]\s*노지|하우스\s*노지\s*(?:전체|모두|전\s*구역)/.test(text)) return '전 구역';
     m = text.match(/하우스\s*([12])\s*동\s*([123])\s*(?:열|번)/);
     if (m) return '하우스 ' + m[1] + '동 ' + m[2] + '열';
     m = text.match(/([12])\s*동\s*([123])\s*(?:열|번)/);
@@ -823,11 +1000,423 @@ const FARM_DATA = {"meta":{"farm":"솔이숲농장","region":"충남 부여","up
   }
 
   /* =========================================================
-     저장 (localStorage: soli_farm_added_logs 하나만 사용)
+     v2 공통: 날짜 · 줄(구역) 매칭 · 줄별 요약
+     ========================================================= */
+  function todayStr(){
+    var n = new Date();
+    return n.getFullYear() + '-' + pad2(n.getMonth() + 1) + '-' + pad2(n.getDate());
+  }
+  function todayLabel(){
+    var n = new Date();
+    var wk = ['일','월','화','수','목','금','토'][n.getDay()];
+    return '오늘 ' + n.getFullYear() + '.' + pad2(n.getMonth() + 1) + '.' + pad2(n.getDate()) + '(' + wk + ')';
+  }
+  function shortDate(d){ return String(d || '').slice(5).replace('-', '.'); }
+
+  function addAllTo(obj, arr){ for (var i = 0; i < arr.length; i++) obj[arr[i]] = 1; }
+
+  function logScope(l){
+    var text = ((l.z || '') + ' ' + (l.t || '')).replace(/\s+/g, ' ').trim();
+    var work = text, ids = {}, k, m;
+    var colRe = /(?:하우스\s*)?([12])\s*동\s*([123])\s*(?:열|번\s*줄)/g;
+    while ((m = colRe.exec(work)) !== null){ ids['h' + m[1] + '-' + m[2]] = 1; }
+    work = work.replace(colRe, ' ');
+    var rngRe = /노지\s*([1-6])\s*[~\-]\s*([1-6])\s*번?/g;
+    while ((m = rngRe.exec(work)) !== null){
+      var a = parseInt(m[1], 10), b = parseInt(m[2], 10);
+      for (k = Math.min(a, b); k <= Math.max(a, b); k++) ids['n' + k] = 1;
+    }
+    work = work.replace(rngRe, ' ');
+    var nRe = /노지\s*([1-6])\s*번/g;
+    while ((m = nRe.exec(work)) !== null){ ids['n' + m[1]] = 1; }
+    work = work.replace(nRe, ' ');
+    var fieldSpecific = false, houseSpecific = false;
+    for (k in ids){ if (ids.hasOwnProperty(k)){ if (k.charAt(0) === 'n') fieldSpecific = true; else houseSpecific = true; } }
+    if (text.indexOf('노지') !== -1 && !/[12]\s*동/.test(text)){
+      var lineRe = /(?:^|[^0-9])([1-6])\s*번\s*줄/g;
+      while ((m = lineRe.exec(work)) !== null){ ids['n' + m[1]] = 1; fieldSpecific = true; }
+    }
+    var commaRe = /([12])\s*,\s*([12])\s*동/g;
+    while ((m = commaRe.exec(work)) !== null){ ids['h' + m[1] + '-ALL'] = 1; ids['h' + m[2] + '-ALL'] = 1; }
+    var dongRe = /([12])\s*동(?!\s*대비)/g;
+    while ((m = dongRe.exec(work)) !== null){ ids['h' + m[1] + '-ALL'] = 1; houseSpecific = true; }
+    if (/하우스\s*(?:전\s*구역|전체|6\s*구역|6구역|모두|일괄)/.test(text)){ addAllTo(ids, ALL_H); houseSpecific = true; }
+    if (/노지\s*(?:전\s*구역|전체|6\s*구역|6구역|모두|일괄)/.test(text) || /노지\s*1\s*[~\-]\s*6/.test(text)){ addAllTo(ids, ALL_N); fieldSpecific = true; }
+    if (/하우스\s*[+·]\s*노지/.test(text)){ addAllTo(ids, ALL_Z); }
+    if (text.indexOf('하우스') !== -1 && !houseSpecific) addAllTo(ids, ALL_H);
+    if (text.indexOf('노지') !== -1 && !fieldSpecific) addAllTo(ids, ALL_N);
+    if (text.indexOf('온실') !== -1 || text.indexOf('시설') !== -1) addAllTo(ids, ALL_H);
+    var tmp = text.replace(/(하우스|노지)\s*(?:전\s*구역|전체|6\s*구역|6구역|모두|일괄)/g, ' ');
+    tmp = tmp.replace(/하우스\s*[+·]\s*노지\s*전체/g, ' ');
+    if (/전\s*구역|전체|농장\s*전체|모든\s*구역/.test(tmp)) addAllTo(ids, ALL_Z);
+    var out = [], seen = {};
+    for (k in ids){
+      if (!ids.hasOwnProperty(k)) continue;
+      var arr = k === 'h1-ALL' ? ALL_H.slice(0, 3) : (k === 'h2-ALL' ? ALL_H.slice(3) : [k]);
+      for (var i = 0; i < arr.length; i++){ if (!seen[arr[i]]){ seen[arr[i]] = 1; out.push(arr[i]); } }
+    }
+    return out.length ? out : ALL_Z.slice();
+  }
+
+  function isIrr(l){
+    return l.c === '관수' && !/물고임|물고이는|물이 고이는|배수/.test(l.t || '');
+  }
+  function isSpray(l){
+    var t = l.t || '';
+    return l.c === '방제' && /살포|방제|모두싹|유황|보르도|키토나이스|팜쓰리|자재|석회/.test(t) && !/예초|방조망|잡초|초생/.test(t);
+  }
+  function isDiseaseLog(l){
+    var t = l.t || '';
+    return l.c === '병해' && /열과|갈색|곰팡이|부패|쪼린|쪼임|병반|탄저|새눈|확산|병해|상품률|선별/.test(t) && !/예초|잡초|초생|물고이는/.test(t);
+  }
+
+  function isBroadScopeList(sc){
+    if (sc.length === ALL_Z.length) return true;
+    if (sc.length === ALL_H.length){ var ah = true; for (var i = 0; i < sc.length; i++){ if (sc[i].charAt(0) !== 'h') ah = false; } if (ah) return true; }
+    if (sc.length === ALL_N.length){ var an = true; for (var j = 0; j < sc.length; j++){ if (sc[j].charAt(0) !== 'n') an = false; } if (an) return true; }
+    return false;
+  }
+  function scopeLabelFromList(sc){
+    if (sc.length === ALL_Z.length) return '전 구역';
+    var h = 0, n = 0, i;
+    for (i = 0; i < sc.length; i++){ if (sc[i].charAt(0) === 'h') h++; else n++; }
+    if (h === ALL_H.length && n === 0) return '하우스 전체';
+    if (n === ALL_N.length && h === 0) return '노지 전체';
+    var names = [];
+    for (i = 0; i < sc.length; i++){ var z = ZONE[sc[i]]; names.push(z ? z.short : sc[i]); }
+    return names.join('·');
+  }
+
+  function lineStatsFor(zid){
+    var base = (D.lineStats && D.lineStats[zid]) ? D.lineStats[zid] : {};
+    var out = {
+      lastWater: base.lastWater || null, lastSpray: base.lastSpray || null,
+      pestCount: base.pestCount || 0, pestLastDate: base.pestLastDate || '', pestLast: base.pestLast || '',
+      pestList: (base.pestList || []).slice()
+    };
+    for (var i = 0; i < addedLogs.length; i++){
+      var l = addedLogs[i];
+      if (!l || !l.d) continue;
+      if (l.z === '구역 미지정' && !/하우스|노지|전\s*구역|전체|온실|시설/.test(l.t || '')) continue;
+      var sc = logScope(l);
+      if (sc.indexOf(zid) === -1) continue;
+      var lab = scopeLabelFromList(sc);
+      if (isIrr(l) && (!out.lastWater || l.d >= out.lastWater.d)){
+        var own = !isBroadScopeList(sc);
+        var prevOwn = (out.lastWater && out.lastWater.ownD && out.lastWater.ownD !== l.d) ? out.lastWater.ownD : '';
+        out.lastWater = {d:l.d, t:(l.t || '').slice(0, 110), s:l.s || '', scope:lab,
+          ownD: own ? l.d : prevOwn, ownScope: own ? lab : (out.lastWater && out.lastWater.ownScope) || ''};
+      }
+      if (isSpray(l) && (!out.lastSpray || l.d >= out.lastSpray.d)){
+        var ownS = !isBroadScopeList(sc);
+        out.lastSpray = {d:l.d, t:(l.t || '').slice(0, 110), s:l.s || '', scope:lab, ownD: ownS ? l.d : '', ownScope: ownS ? lab : ''};
+      }
+      if (isDiseaseLog(l) || (l.c === '병해' && l.photo)){
+        var tt = (l.t || '').slice(0, 110);
+        if (out.pestLastDate !== l.d || out.pestLast !== tt){
+          out.pestCount++;
+          out.pestLastDate = l.d;
+          out.pestLast = tt;
+          out.pestList.push({d:l.d, t:tt.slice(0, 90)});
+          if (out.pestList.length > 6) out.pestList = out.pestList.slice(-6);
+        }
+      }
+    }
+    return out;
+  }
+
+  /* =========================================================
+     v2: 오늘의 통합 예보 (확인 완료 · 해당 줄 바로 기록)
+     ========================================================= */
+  function fcMeta(id){
+    for (var i = 0; i < FORECASTS.length; i++){ if (FORECASTS[i].id === id) return FORECASTS[i]; }
+    return null;
+  }
+  function loadAck(){
+    fcAck = {};
+    for (var i = 0; i < FORECASTS.length; i++) fcAck[FORECASTS[i].id] = lsGet(ACK_PREFIX + FORECASTS[i].id) === '1';
+  }
+  function renderForecasts(){
+    var h = '';
+    for (var i = 0; i < FORECASTS.length; i++){
+      var fc = FORECASTS[i], on = !!fcAck[fc.id];
+      h += '<article class="fc-item' + (on ? ' acked' : '') + '" data-fc="' + fc.id + '">';
+      h += '<div class="fc-top"><div class="fc-ic ' + fc.tone + '">' + fc.icon + '</div><div><h3 class="fc-title">' + esc(fc.title) + '</h3><span class="fc-when">' + esc(fc.when) + '</span></div></div>';
+      h += '<p class="fc-body">' + fc.body + '</p>';
+      h += '<div class="fc-evidence">📊 ' + esc(fc.cond) + '</div>';
+      h += '<div class="fc-actions"><button class="fc-btn ack' + (on ? ' on' : '') + '" type="button" data-fc-ack="' + fc.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '✓ 예보 확인 완료' : '예보 확인 완료') + '</button>';
+      h += '<button class="fc-btn rec" type="button" data-fc-rec="' + fc.id + '">해당 줄 바로 기록 →</button></div></article>';
+    }
+    $('forecastList').innerHTML = h;
+  }
+  function toggleAck(id){
+    var fc = fcMeta(id); if (!fc) return;
+    fcAck[id] = !fcAck[id];
+    if (fcAck[id]) lsSet(ACK_PREFIX + id, '1'); else lsRemove(ACK_PREFIX + id);
+    renderForecasts();
+    toast(fcAck[id] ? (fc.title + ' 확인 완료로 표시했어요') : (fc.title + ' 확인을 취소했어요'));
+  }
+  function startForecastRecord(id){
+    var fc = fcMeta(id); if (!fc) return;
+    gotoRecord(fc.record, '빠릿 텍스트', todayStr());
+    toast(fc.title + ' 대비 문구를 채웠어요 — 확인 후 기록 버튼을 누르세요');
+  }
+
+  /* =========================================================
+     v2: 3초 원터치 프리셋 · 병해 사진
+     ========================================================= */
+  function presetMeta(id){
+    for (var i = 0; i < PRESETS.length; i++){ if (PRESETS[i].id === id) return PRESETS[i]; }
+    return null;
+  }
+  function renderPresets(){
+    var h = '';
+    for (var i = 0; i < PRESETS.length; i++){
+      var p = PRESETS[i];
+      h += '<button class="preset-btn ' + p.cls + '" type="button" data-preset="' + p.id + '">' + p.label + '<small>' + p.hint + '</small></button>';
+    }
+    if ($('voicePresets')) $('voicePresets').innerHTML = h;
+    if ($('homePresets')) $('homePresets').innerHTML = '<div class="quick-label">⚡ 홈 상단 퀵 액션 · 장갑 끼고 3초 원터치</div>' + h;
+  }
+  function handlePreset(id){
+    var p = presetMeta(id); if (!p) return;
+    if (p.action === 'record'){
+      var log = addLogRecord(p.text, p.src, todayStr(), null);
+      renderAfterChange();
+      renderParsed(log);
+      var pr = $('presetResult');
+      if (pr) pr.textContent = '✓ 방금 원터치 기록: [' + log.c + '] ' + log.z + ' · ' + log.t;
+      toast(p.label + ' 기록 완료', '되돌리기', function(){ undoAdded(log.id); });
+    } else if (p.action === 'photo'){
+      switchTab('voice');
+      showPhotoPicker();
+    } else if (p.action === 'prefill'){
+      gotoRecord(p.text, p.src, todayStr());
+      var pr2 = $('presetResult');
+      if (pr2) pr2.textContent = '✎ 수확·당도 문구를 채웠어요 — 구역·숫자만 고치고 기록 버튼을 누르세요.';
+      toast('수확·당도 문구를 입력창에 채웠어요');
+    }
+  }
+  function showPhotoPicker(){
+    var card = (document.querySelector ? document.querySelector('.compose-card') : null);
+    if (card && card.scrollIntoView) card.scrollIntoView({behavior:'smooth', block:'start'});
+    var inp = $('photoInput');
+    if (inp && inp.click) inp.click();
+  }
+  function undoAdded(id){
+    for (var i = addedLogs.length - 1; i >= 0; i--){ if (addedLogs[i].id === id){ addedLogs.splice(i, 1); break; } }
+    saveAdded();
+    renderAfterChange();
+    toast('기록을 되돌렸어요');
+  }
+  function setPendingPhoto(obj){
+    state.pendingPhoto = obj;
+    renderPhotoPreview();
+  }
+  function renderPhotoPreview(){
+    var box = $('photoPreview'); if (!box) return;
+    var p = state.pendingPhoto;
+    if (!p){ box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = '<img src="' + esc(p.data) + '" alt="병해 사진 미리보기"><div class="photo-meta"><b>' + esc(p.name) + '</b>' + p.w + '×' + p.h + 'px · 320px 자동 축소 · 약 ' + p.kb + 'KB<br>기록 버튼을 누르면 병해 메모와 함께 일지에 저장됩니다.</div><button class="photo-rm" type="button" id="photoRemoveBtn">✕ 빼기</button>';
+  }
+  function clearPendingPhoto(){
+    state.pendingPhoto = null;
+    var inp = $('photoInput'); if (inp) inp.value = '';
+    renderPhotoPreview();
+  }
+  function handlePhotoFile(file){
+    if (!file) return;
+    if (file.type && file.type.indexOf('image/') !== 0){ toast('이미지 파일만 선택할 수 있어요'); return; }
+    if (typeof FileReader === 'undefined' || typeof Image === 'undefined'){ toast('이 브라우저에서는 사진 미리보기를 쓸 수 없어요'); return; }
+    var reader = new FileReader();
+    reader.onload = function(ev){
+      var img = new Image();
+      img.onload = function(){
+        var max = 320;
+        var scale = Math.min(1, max / Math.max(img.width || 1, img.height || 1));
+        var w = Math.max(1, Math.round(img.width * scale));
+        var h = Math.max(1, Math.round(img.height * scale));
+        var c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        var cx = c.getContext('2d');
+        cx.drawImage(img, 0, 0, w, h);
+        var data = c.toDataURL('image/jpeg', 0.72);
+        var kb = Math.max(1, Math.round(data.length * 0.75 / 1024));
+        setPendingPhoto({data:data, w:w, h:h, kb:kb, name:file.name || 'photo.jpg'});
+        toast('사진 미리보기 준비 완료 · ' + w + '×' + h + 'px · 약 ' + kb + 'KB');
+      };
+      img.onerror = function(){ toast('사진을 읽지 못했어요. 다른 사진으로 시도해 주세요.'); };
+      img.src = ev.target.result;
+    };
+    reader.onerror = function(){ toast('사진을 불러오지 못했어요'); };
+    reader.readAsDataURL(file);
+  }
+  function openPhotoModal(src){
+    if (!src) return;
+    $('photoModalImg').src = src;
+    $('photoModal').hidden = false;
+  }
+  function closePhotoModal(){
+    $('photoModal').hidden = true;
+    var img = $('photoModalImg');
+    if (img && img.removeAttribute) img.removeAttribute('src');
+  }
+
+  /* =========================================================
+     v2: 친환경(무농약) 인증 제출용 CSV 내보내기
+     ========================================================= */
+  function csvCell(v){
+    v = String(v === null || v === undefined ? '' : v);
+    if (/[",\r\n]/.test(v)) v = '"' + v.replace(/"/g, '""') + '"';
+    return v;
+  }
+  function amountTokens(text){
+    var out = [], seen = {}, m;
+    var re = /(\d+(?:\.\d+)?)\s*(톤|L|ℓ|ml|kg|g|송이|박스|°Brix|%)(?![a-zA-Z])/g;
+    while ((m = re.exec(text || '')) !== null){
+      var tok = m[1] + m[2].replace('ℓ', 'L');
+      if (!seen[tok]){ seen[tok] = 1; out.push(tok); }
+    }
+    return out;
+  }
+  function extractMaterial(cat, l){
+    var t = l.t || '';
+    if (cat === '관수') return '관수(물)';
+    if (cat === '수확') return '수확물(캠벨)';
+    var mats = [];
+    function add(nm){ if (t.indexOf(nm) !== -1 && mats.indexOf(nm) === -1) mats.push(nm); }
+    if (cat === '방제'){
+      add('모두싹'); add('석회보르도액'); add('석회보르도'); add('보르도액'); add('키토나이스플러스'); add('키토나이스'); add('팜쓰리'); add('유황자재');
+      if (mats.indexOf('키토나이스플러스') !== -1) mats = mats.filter(function(x){ return x !== '키토나이스'; });
+      if (mats.indexOf('석회보르도액') !== -1) mats = mats.filter(function(x){ return x !== '석회보르도' && x !== '보르도액'; });
+      if (mats.indexOf('모두싹') !== -1 && mats.indexOf('유황자재') !== -1){
+        var rest = mats.filter(function(x){ return x !== '모두싹' && x !== '유황자재'; });
+        return '모두싹(유황자재)' + (rest.length ? ' + ' + rest.join(' + ') : '');
+      }
+      return mats.length ? mats.join(' + ') : '엽면 자재';
+    }
+    add('팜쓰리'); add('키토나이스플러스'); add('키토나이스'); add('황산가리'); add('완숙퇴비'); add('석회보르도'); add('칼슘');
+    if (mats.indexOf('키토나이스플러스') !== -1) mats = mats.filter(function(x){ return x !== '키토나이스'; });
+    return mats.length ? mats.join(' + ') : '시비 자재';
+  }
+  function extractDose(cat, l){
+    var t = l.t || '', parts = [], m, toks;
+    if (cat === '방제'){
+      m = t.match(/희석\s*[^·\n.]+/); if (m) parts.push(m[0].trim());
+      m = t.match(/총\s*\d+(?:\.\d+)?\s*(?:L|ml|ℓ)[^·\n.]*/); if (m) parts.push(m[0].trim());
+      if (!parts.length){
+        toks = amountTokens(t).filter(function(x){ return /(L|ml|g|kg)$/.test(x); });
+        if (toks.length) parts.push(toks.join(' · '));
+      }
+      return parts.length ? parts.join(' · ') : '-';
+    }
+    toks = amountTokens(t);
+    if (cat === '관수'){
+      toks = toks.filter(function(x){ return /(톤|L|ml)$/.test(x); });
+      if (toks.length) return toks.join(' · ');
+      if (/단수/.test(t)) return '단수';
+      return '-';
+    }
+    if (cat === '수확'){
+      toks = toks.filter(function(x){ return /(°Brix|kg|송이|박스|%)$/.test(x); });
+      return toks.length ? toks.join(' · ') : '-';
+    }
+    toks = toks.filter(function(x){ return /(톤|L|ml|kg|g)$/.test(x); });
+    return toks.length ? toks.join(' · ') : '-';
+  }
+  function csvRecords(){
+    var cats = {'방제':1, '시비':1, '관수':1, '수확':1};
+    var seen = {};
+    var arr = allLogs().filter(function(l){
+      if (!l || !cats[l.c]) return false;
+      if (l.c === '방제' && !isSpray(l)) return false;
+      if (l.c === '관수' && !isIrr(l)) return false;
+      var key = l.d + '|' + l.c + '|' + (l.z || '') + '|' + (l.t || '');
+      if (seen[key]) return false;
+      seen[key] = 1;
+      return true;
+    });
+    arr.sort(function(a, b){
+      if (a.d !== b.d) return a.d < b.d ? -1 : 1;
+      return (a.k || 0) - (b.k || 0);
+    });
+    return arr;
+  }
+  function buildCSV(){
+    var rows = [['날짜', '구분', '구역', '자재명', '희석배수/투입량', '출처']];
+    var arr = csvRecords();
+    for (var i = 0; i < arr.length; i++){
+      var l = arr[i];
+      rows.push([l.d, l.c, (l.z || '구역 미지정'), extractMaterial(l.c, l), extractDose(l.c, l), (l.s || '')]);
+    }
+    var lines = [];
+    for (var j = 0; j < rows.length; j++){
+      var cells = [];
+      for (var k = 0; k < rows[j].length; k++) cells.push(csvCell(rows[j][k]));
+      lines.push(cells.join(','));
+    }
+    return '\ufeff' + lines.join('\r\n') + '\r\n';
+  }
+  function csvFilename(){ return '솔이숲농장_친환경인증내역서_' + todayStr() + '.csv'; }
+  function exportCSV(){
+    var csv = buildCSV();
+    var n = csvRecords().length;
+    try {
+      var blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = csvFilename();
+      document.body.appendChild(a);
+      a.click();
+      window.setTimeout(function(){
+        if (a.parentNode) a.parentNode.removeChild(a);
+        try { URL.revokeObjectURL(url); } catch (e) {}
+      }, 500);
+      toast('친환경 인증용 내역서 CSV 내보내기 · ' + n + '건');
+    } catch (e) { toast('CSV 내보내기를 만들지 못했어요'); }
+    return csv;
+  }
+
+  function gotoRecord(text, src, dateVal){
+    switchTab('voice');
+    var ta = $('memoInput');
+    ta.value = text;
+    setSource(src || '빠릿 텍스트');
+    $('memoDate').value = dateVal || todayStr();
+    var card = (document.querySelector ? document.querySelector('.compose-card') : null);
+    if (card && card.scrollIntoView) card.scrollIntoView({behavior:'smooth', block:'start'});
+    if (ta.focus) ta.focus();
+  }
+  function addLogRecord(text, src, fallbackDate, photoObj){
+    var parsed = parseMemo(text, fallbackDate || '');
+    var cat = parsed.c;
+    if (photoObj && cat === '생육' && !/생육|착색|봉지|신초|세력|수세|착과|새순|생장/.test(text)){
+      cat = '병해';
+      parsed.rx = genRx('병해', parsed.z, text, parsed.brix);
+    }
+    var now = Date.now();
+    var log = {
+      id: 'u_' + now + '_' + Math.floor(Math.random() * 900 + 100),
+      d: parsed.d, c: cat, z: parsed.z, t: text, nums: parsed.nums, rx: parsed.rx,
+      s: src, u: 1, k: now, at: new Date().toISOString()
+    };
+    if (photoObj && photoObj.data){
+      log.photo = photoObj.data;
+      log.photoMeta = {w:photoObj.w, h:photoObj.h, kb:photoObj.kb, name:photoObj.name};
+    }
+    addedLogs.push(log);
+    saveAdded();
+    return log;
+  }
+
+  /* =========================================================
+     저장 (localStorage: soli_farm_added_logs + 예보 확인 키)
      ========================================================= */
   function loadAdded(){
     try {
-      var raw = window.localStorage.getItem(LS_KEY);
+      var raw = lsGet(LS_KEY);
       if (!raw) return;
       var arr = JSON.parse(raw);
       if (Object.prototype.toString.call(arr) === '[object Array]'){
@@ -836,7 +1425,7 @@ const FARM_DATA = {"meta":{"farm":"솔이숲농장","region":"충남 부여","up
     } catch (e) { addedLogs = []; }
   }
   function saveAdded(){
-    try { window.localStorage.setItem(LS_KEY, JSON.stringify(addedLogs)); } catch (e) {}
+    lsSet(LS_KEY, JSON.stringify(addedLogs));
   }
 
   /* =========================================================
@@ -973,60 +1562,48 @@ const FARM_DATA = {"meta":{"farm":"솔이숲농장","region":"충남 부여","up
   }
 
   /* =========================================================
-     528주 처방 탭
+     12줄(열) 관리 탭
      ========================================================= */
-  function zonePickLabel(z){
-    if (z.kind === '하우스') return '하우스 ' + z.short;
-    return z.name;
+  function lineVigor(z){
+    var st = z.st, tot = st[0] + st[1] + st[2] + st[3] || 1;
+    if (st[2] / tot >= 0.07) return {key:'warning', label:'주의', cls:'vig-warning', reason:'경고 ' + (st[2] / tot * 100).toFixed(1) + '%'};
+    if (st[1] / tot >= 0.25) return {key:'strong', label:'우수 강세', cls:'vig-strong', reason:'우수 ' + (st[1] / tot * 100).toFixed(1) + '%'};
+    return {key:'normal', label:'정상 우세', cls:'vig-normal', reason:'정상 ' + (st[0] / tot * 100).toFixed(0) + '%'};
   }
-
-  function renderZonePicker(){
-    var h = '';
+  function visibleLines(){
+    return D.zones.filter(function(z){
+      if (state.lineKind !== 'all' && z.kind !== state.lineKind) return false;
+      if (state.lineVigor !== 'all' && lineVigor(z).key !== state.lineVigor) return false;
+      return true;
+    });
+  }
+  function renderLineFilters(){
+    var kcount = {all: D.zones.length, '하우스':0, '노지':0};
+    var vcount = {all: D.zones.length, normal:0, strong:0, warning:0};
     for (var i = 0; i < D.zones.length; i++){
       var z = D.zones[i];
-      h += '<button class="chip' + (state.prescZone === z.id ? ' on' : '') + '" type="button" data-zone="' + z.id + '" title="' + esc(z.name) + '">' + esc(zonePickLabel(z)) + '<small>' + z.trees_count + '주</small></button>';
+      kcount[z.kind] = (kcount[z.kind] || 0) + 1;
+      vcount[lineVigor(z).key] = (vcount[lineVigor(z).key] || 0) + 1;
     }
-    $('zonePicker').innerHTML = h;
-  }
-
-  function renderZoneSummary(){
-    var z = ZONE[state.prescZone];
-    var st = z.st, total = st[0] + st[1] + st[2] + st[3];
-    var cols = ['#4ADE80', '#60A5FA', '#F87171', '#94A3B8'];
-    var warnRate = (st[2] / total * 100).toFixed(1);
+    var kinds = [['all', '전체', kcount.all], ['하우스', '하우스 6열', kcount['하우스']], ['노지', '노지 6번', kcount['노지']]];
     var h = '';
-    h += '<div class="zs-top"><span class="zs-name">' + esc(z.name) + '</span><span class="tag ' + (z.kind === '하우스' ? 'tag-house' : 'tag-field') + '">' + esc(z.kind) + ' · ' + esc(z.age) + '</span></div>';
-    h += '<p class="card-sub">' + esc(z.diag) + '</p>';
-    h += '<div class="zs-grid">';
-    h += '<div><span>주수</span><b>' + z.trees_count + '주</b></div>';
-    h += '<div><span>결과모지</span><b>' + fmt(z.moji) + '개</b></div>';
-    h += '<div><span>평균 가지</span><b>' + z.avgLen.toFixed(2) + 'm</b></div>';
-    h += '<div><span>봉지</span><b>' + fmt(z.buns) + '송이</b></div>';
-    h += '<div><span>예상 수확</span><b>' + fmt(z.forecastKg) + 'kg</b></div>';
-    h += '<div><span>실제 상품</span><b class="gold">' + fmt(z.actualKg) + 'kg</b></div>';
-    h += '</div>';
-    h += '<div class="zd-st"><div class="zd-stbar" aria-hidden="true">';
-    for (var i = 0; i < 4; i++){ if (st[i] > 0) h += '<i style="width:' + (st[i] / total * 100) + '%;background:' + cols[i] + '"></i>'; }
-    h += '</div><div class="zd-stleg"><span><i style="background:#4ADE80"></i>정상 ' + st[0] + '</span><span><i style="background:#60A5FA"></i>우수 ' + st[1] + '</span><span><i style="background:#F87171"></i>경고 ' + st[2] + '</span>' + (st[3] ? '<span><i style="background:#94A3B8"></i>미판정 ' + st[3] + '</span>' : '') + '<span class="dist-warn" style="color:' + (st[2] ? '#FCA5A5' : '#86EFAC') + '">경고 비율 ' + warnRate + '%</span></div></div>';
-    $('zoneSummary').innerHTML = h;
-  }
-
-  function renderStatusFilter(){
-    var z = ZONE[state.prescZone], st = z.st, total = st[0] + st[1] + st[2] + st[3];
-    var items = [['all', '전체', total, ''], ['0', '정상', st[0], '#4ADE80'], ['1', '우수', st[1], '#60A5FA'], ['2', '경고', st[2], '#F87171']];
-    var h = '';
-    for (var i = 0; i < items.length; i++){
-      var it = items[i];
-      h += '<button class="chip' + (state.prescStatus === it[0] ? ' on' : '') + '" type="button" data-status="' + it[0] + '">' +
-        (it[3] ? '<i class="dot" style="background:' + it[3] + '"></i>' : '') + it[1] + '<small>' + it[2] + '</small></button>';
+    for (i = 0; i < kinds.length; i++){
+      h += '<button class="chip' + (state.lineKind === kinds[i][0] ? ' on' : '') + '" type="button" data-line-kind="' + kinds[i][0] + '">' + kinds[i][1] + '<small>' + kinds[i][2] + '</small></button>';
     }
-    $('statusFilter').innerHTML = h;
+    $('lineKindChips').innerHTML = h;
+    var vigs = [['all', '전체', vcount.all, ''], ['normal', '정상 우세', vcount.normal, '#4ADE80'], ['strong', '우수 강세', vcount.strong, '#60A5FA'], ['warning', '주의', vcount.warning, '#FBBF24']];
+    h = '';
+    for (i = 0; i < vigs.length; i++){
+      h += '<button class="chip' + (state.lineVigor === vigs[i][0] ? ' on' : '') + '" type="button" data-line-vigor="' + vigs[i][0] + '">' + (vigs[i][3] ? '<i class="dot" style="background:' + vigs[i][3] + '"></i>' : '') + vigs[i][1] + '<small>' + vigs[i][2] + '</small></button>';
+    }
+    $('lineVigorChips').innerHTML = h;
+    var vis = visibleLines();
+    $('lineCount').innerHTML = '12줄 중 <b>' + vis.length + '줄</b> 표시 · 하우스 ' + kcount['하우스'] + ' · 노지 ' + kcount['노지'];
   }
 
-  function renderTreeTable(){
-    var zid = state.prescZone, z = ZONE[zid];
+  function treeRowsHTML(zid, status){
     var arr = D.trees[zid] || [];
-    var code = state.prescStatus === 'all' ? null : parseInt(state.prescStatus, 10);
+    var code = status === 'all' ? null : parseInt(status, 10);
     var rows = arr.filter(function(t){ return code === null || t[3] === code; });
     rows.sort(function(a, b){ return a[0] - b[0]; });
     var hasOut = false;
@@ -1049,9 +1626,64 @@ const FARM_DATA = {"meta":{"farm":"솔이숲농장","region":"충남 부여","up
       h += '</tr>';
     }
     h += '</tbody>';
-    $('treeTable').innerHTML = h;
-    $('treeSub').textContent = z.name + ' · ' + rows.length + ' / ' + arr.length + '주 표시' + (state.prescStatus !== 'all' ? ' (' + ST_TEXT[parseInt(state.prescStatus, 10)] + '만)' : '');
-    $('treeNote').style.display = hasOut ? 'block' : 'none';
+    return {html:h, hasOut:hasOut, shown:rows.length, total:arr.length};
+  }
+
+  function lineDetailHTML(z){
+    var res = treeRowsHTML(z.id, state.detailStatus);
+    var st = z.st, arr = D.trees[z.id] || [];
+    var chips = [['all', '전체', arr.length, ''], ['0', '정상', st[0], '#4ADE80'], ['1', '우수', st[1], '#60A5FA'], ['2', '경고', st[2], '#F87171']];
+    var h = '<p class="ld-diag"><span>✦ AI 진단</span>' + esc(z.diag) + '</p>';
+    h += '<div class="ld-meta"><span>주수 <b>' + z.trees_count + '주</b></span><span>결과모지 <b>' + fmt(z.moji) + '개</b></span><span>평균 가지 <b>' + z.avgLen.toFixed(2) + 'm</b></span><span>봉지 <b>' + fmt(z.buns) + '송이</b></span><span>표시 <b>' + res.shown + ' / ' + res.total + '주</b></span></div>';
+    h += '<div class="chip-row" style="margin-bottom:2px">';
+    for (var i = 0; i < chips.length; i++){
+      var c = chips[i];
+      h += '<button class="chip' + (state.detailStatus === c[0] ? ' on' : '') + '" type="button" data-line-status="' + c[0] + '">' + (c[3] ? '<i class="dot" style="background:' + c[3] + '"></i>' : '') + c[1] + '<small>' + c[2] + '</small></button>';
+    }
+    h += '</div><div class="table-wrap"><table class="tree-table" aria-label="' + esc(z.name) + ' 나무별 세력과 AI 처방">' + res.html + '</table></div>';
+    if (res.hasOut) h += '<p class="table-note">⚠ 가지 길이 3.2m 초과 나무는 원자료 오기 의심 — 현장 확인이 필요합니다.</p>';
+    return h;
+  }
+
+  function lineCardHTML(z){
+    var v = lineVigor(z);
+    var st = z.st, total = st[0] + st[1] + st[2] + st[3] || 1;
+    var avgMoji = z.trees_count ? (z.moji / z.trees_count).toFixed(1) : '0.0';
+    var rate = z.forecastKg ? (z.actualKg / z.forecastKg * 100) : 0;
+    var ls = lineStatsFor(z.id);
+    var wD = ls.lastWater ? shortDate(ls.lastWater.d) : '—';
+    var wSub = ls.lastWater ? (ls.lastWater.scope + (ls.lastWater.ownD && ls.lastWater.ownD !== ls.lastWater.d ? ' · 직전 ' + shortDate(ls.lastWater.ownD) : '')) : '기록 없음';
+    var sD = ls.lastSpray ? shortDate(ls.lastSpray.d) : '—';
+    var sSub = ls.lastSpray ? (ls.lastSpray.scope + (ls.lastSpray.ownD && ls.lastSpray.ownD !== ls.lastSpray.d ? ' · 직전 ' + shortDate(ls.lastSpray.ownD) : '')) : '기록 없음';
+    var isOpen = state.expandedLine === z.id;
+    var cols = ['#4ADE80', '#60A5FA', '#F87171', '#94A3B8'];
+    var h = '<article class="line-card' + (isOpen ? ' open' : '') + '" data-line="' + z.id + '">';
+    h += '<div class="lc-head"><div class="lc-title"><span class="lc-name">' + esc(z.name) + '</span>';
+    h += '<span class="tag ' + (z.kind === '하우스' ? 'tag-house' : 'tag-field') + '">' + esc(z.kind) + ' · ' + esc(z.age) + '</span>';
+    h += '<span class="vig ' + v.cls + '">대표 세력 · ' + v.label + '</span></div>';
+    h += '<div class="lc-kg"><span>예상 ' + fmt(z.forecastKg) + 'kg</span><span class="arr">→</span><b>상품 ' + fmt(z.actualKg) + '<small>kg</small></b><span class="zd-rate">' + rate.toFixed(1) + '%</span></div></div>';
+    h += '<div class="lc-metrics">';
+    h += '<div><span>평균 모지</span><b>' + avgMoji + '개/주</b><em>결과모지 ' + fmt(z.moji) + '개</em></div>';
+    h += '<div><span>최근 관수</span><b>' + wD + '</b><em title="' + esc(ls.lastWater ? ls.lastWater.t : '') + '">' + esc(wSub) + '</em></div>';
+    h += '<div><span>최근 방제</span><b>' + sD + '</b><em title="' + esc(ls.lastSpray ? ls.lastSpray.t : '') + '">' + esc(sSub) + '</em></div>';
+    h += '<div><span>병해 이력</span><b>' + ls.pestCount + '건</b><em title="' + esc(ls.pestLast) + '">' + (ls.pestLastDate ? '최근 ' + shortDate(ls.pestLastDate) : '이력 없음') + '</em></div>';
+    h += '</div>';
+    h += '<div class="zd-st lc-st"><div class="zd-stbar" aria-hidden="true">';
+    for (var i = 0; i < 4; i++){ if (st[i] > 0) h += '<i style="width:' + (st[i] / total * 100) + '%;background:' + cols[i] + '"></i>'; }
+    h += '</div><div class="zd-stleg"><span><i style="background:#4ADE80"></i>정상 ' + st[0] + '</span><span><i style="background:#60A5FA"></i>우수 ' + st[1] + '</span><span><i style="background:#F87171"></i>경고 ' + st[2] + '</span>' + (st[3] ? '<span><i style="background:#94A3B8"></i>미판정 ' + st[3] + '</span>' : '') + '<span class="dist-warn" style="color:' + (st[2] ? '#FCA5A5' : '#86EFAC') + '">' + v.reason + '</span></div></div>';
+    h += '<div class="lc-actions"><button class="lc-btn" type="button" data-line-toggle="' + z.id + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' + (isOpen ? '528주 상세 접기 ▴' : '528주 상세 펼치기 ▾') + '</button>';
+    h += '<button class="lc-btn rec" type="button" data-line-record="' + z.id + '">✎ 이 줄 바로 기록</button></div>';
+    h += '<div class="line-detail" id="lineDetail-' + z.id + '"' + (isOpen ? '' : ' hidden') + '>' + (isOpen ? lineDetailHTML(z) : '') + '</div>';
+    h += '</article>';
+    return h;
+  }
+
+  function renderLines(){
+    var vis = visibleLines();
+    var h = '';
+    for (var i = 0; i < vis.length; i++) h += lineCardHTML(vis[i]);
+    $('lineCards').innerHTML = h || '<div class="empty">조건에 맞는 줄이 없어요.<br>구분·대표 세력 필터를 바꿔 보세요.</div>';
+    if ($('lineAvgLen') && D.meta && D.meta.avgLenAll != null) $('lineAvgLen').textContent = '평균 가지 ' + D.meta.avgLenAll.toFixed(2) + 'm';
   }
 
   /* =========================================================
@@ -1072,7 +1704,13 @@ const FARM_DATA = {"meta":{"farm":"솔이숲농장","region":"충남 부여","up
     return (l.d + ' ' + l.c + ' ' + (l.z || '') + ' ' + l.t + ' ' + (l.s || '') + ' ' + (l.rx || '') + ' ' + ((l.nums || []).join(' '))).toLowerCase();
   }
   function matchesLog(l, skip){
-    if (skip !== 'month' && state.logMonth !== 'all' && l.d.slice(5, 7) !== state.logMonth) return false;
+    if (skip !== 'month' && state.logMonth !== 'all'){
+      if (state.logMonth.length === 7){
+        if (l.d.slice(0, 7) !== state.logMonth) return false;
+      } else {
+        if (!(l.d.slice(0, 4) === '2026' && l.d.slice(5, 7) === state.logMonth)) return false;
+      }
+    }
     if (skip !== 'cat' && state.logCat !== 'all' && l.c !== state.logCat) return false;
     var q = state.logQuery.trim().toLowerCase();
     if (q && logHay(l).indexOf(q) === -1) return false;
@@ -1082,13 +1720,29 @@ const FARM_DATA = {"meta":{"farm":"솔이숲농장","region":"충남 부여","up
   function renderLogChips(){
     var logs = sortedLogs();
     var mcount = {}, total = 0, mh = '', ch = '', ccount = {}, ctotal = 0, i;
+    var extra = {};
     for (i = 0; i < logs.length; i++){
-      if (matchesLog(logs[i], 'month')){ var mm = logs[i].d.slice(5, 7); mcount[mm] = (mcount[mm] || 0) + 1; total++; }
+      if (matchesLog(logs[i], 'month')){
+        var mm = logs[i].d.slice(5, 7), yyyy = logs[i].d.slice(0, 4);
+        if (yyyy === '2026' && mm >= '01' && mm <= '09'){ mcount[mm] = (mcount[mm] || 0) + 1; }
+        else {
+          var ym = logs[i].d.slice(0, 7);
+          extra[ym] = (extra[ym] || 0) + 1;
+        }
+        total++;
+      }
     }
     mh += '<button class="chip' + (state.logMonth === 'all' ? ' on' : '') + '" type="button" data-month="all">전체<small>' + total + '</small></button>';
     for (var m = 1; m <= 9; m++){
       var key = (m < 10 ? '0' : '') + m;
       mh += '<button class="chip' + (state.logMonth === key ? ' on' : '') + '" type="button" data-month="' + key + '">' + m + '월<small>' + (mcount[key] || 0) + '</small></button>';
+    }
+    var ekeys = Object.keys(extra).sort();
+    for (i = 0; i < ekeys.length; i++){
+      var ek = ekeys[i];
+      var label = ek.slice(0, 4) + '.' + ek.slice(5, 7);
+      if (ek === '2026-11') label = '11월 참고';
+      mh += '<button class="chip' + (state.logMonth === ek ? ' on' : '') + '" type="button" data-month="' + ek + '" title="시즌(1~9월) 외 기록">' + label + '<small>' + extra[ek] + '</small></button>';
     }
     $('monthChips').innerHTML = mh;
 
@@ -1110,13 +1764,18 @@ const FARM_DATA = {"meta":{"farm":"솔이숲농장","region":"충남 부여","up
     var h = '<article class="' + cls + '" data-logid="' + esc(l.id) + '">';
     h += '<div class="log-top">';
     h += '<span class="log-date">' + esc(l.d.slice(5).replace('-', '.')) + '</span>';
-    if (l.d.slice(5, 7) === '10' || l.d.slice(5, 7) === '11' || l.d.slice(5, 7) === '12') h += '<span class="date-warn" title="원본 자동 기록의 날짜 오류 의심 — 확인 필요">날짜 확인</span>';
+    if (l.u || (l.d && l.d >= NEW_LOG_SINCE)){
+      h += '<span class="new-badge">신규 기록</span>';
+    } else if (l.d && l.d < NEW_LOG_SINCE && (l.d.slice(5, 7) < '01' || l.d.slice(5, 7) > '09')){
+      h += '<span class="date-warn" title="과거 원본 자동 기록의 11월 날짜 — 참고용으로만 표시">11월 원본 · 참고</span>';
+    }
     h += '<span class="cat-badge cb-' + CAT_CLASS[l.c] + '">' + CAT_ICON[l.c] + ' ' + esc(l.c) + '</span>';
     if (l.z) h += '<span class="log-zone">' + esc(l.z) + '</span>';
     if (dupCount > 1) h += '<span class="dup-badge" title="원자료에 같은 기록이 여러 건 있어 합쳐 표시">×' + dupCount + '</span>';
     h += '<span class="src-badge' + (isPick ? ' pick' : '') + '">' + srcIcon + esc(l.s) + '</span>';
     h += '</div>';
     h += '<p class="log-text">' + esc(l.t) + '</p>';
+    if (l.photo) h += '<div class="log-photo-wrap"><img class="log-photo" src="' + esc(l.photo) + '" alt="병해 사진" loading="lazy">' + (l.photoMeta ? '<span class="tnote">📷 ' + l.photoMeta.w + '×' + l.photoMeta.h + 'px · 약 ' + l.photoMeta.kb + 'KB' + (l.photoMeta.name ? ' · ' + esc(l.photoMeta.name) : '') + '</span>' : '') + '</div>';
     if (l.rx) h += '<div class="log-rx"><b>✦ AI 처방</b>' + esc(l.rx) + '</div>';
     if (l.u) h += '<div class="log-actions"><button class="mini-del" type="button" data-del="' + esc(l.id) + '">삭제</button></div>';
     h += '</article>';
@@ -1172,6 +1831,7 @@ const FARM_DATA = {"meta":{"farm":"솔이숲농장","region":"충남 부여","up
     renderLogChips();
     renderLogs();
     renderRecent();
+    if ($('lineCards') && $('lineCards').innerHTML) renderLines();
   }
 
   /* =========================================================
@@ -1193,6 +1853,7 @@ const FARM_DATA = {"meta":{"farm":"솔이숲농장","region":"충남 부여","up
     h += '<span class="pr-chip"><i>구역</i><b>' + esc(l.z) + '</b></span>';
     h += '<span class="pr-chip"><i>날짜</i><b>' + esc(l.d) + '</b></span>';
     h += '<span class="pr-chip"><i>수치</i><b>' + (l.nums && l.nums.length ? esc(l.nums.join(' · ')) : '—') + '</b></span>';
+    if (l.photo) h += '<span class="pr-chip"><i>사진</i><b>📷 ' + (l.photoMeta ? l.photoMeta.w + '×' + l.photoMeta.h + 'px · ' + l.photoMeta.kb + 'KB' : '첨부됨') + '</b></span>';
     h += '</div>';
     h += '<div class="pr-rx"><b>✦ AI 처방</b>' + esc(l.rx) + '</div>';
     h += '<div class="pr-actions"><button class="link-btn" type="button" id="viewLogBtn">영농일지에서 보기 →</button><span class="pr-hint">기기에 저장됨 · ' + esc(l.s) + '</span></div>';
@@ -1226,23 +1887,22 @@ const FARM_DATA = {"meta":{"farm":"솔이숲농장","region":"충남 부여","up
   function handleRecord(){
     var ta = $('memoInput');
     var text = ta.value.trim();
-    if (text.length < 4){
+    var photo = state.pendingPhoto;
+    if (!text && !photo){
       showParseError('예: "하우스 2동 3열에 물 2톤 줬어" · "오늘 유황자재 살포했어" · "당도 13.9 나왔어"');
       return;
     }
-    var parsed = parseMemo(text, $('memoDate').value || '');
-    var now = Date.now();
-    var log = {
-      id: 'u_' + now + '_' + Math.floor(Math.random() * 900 + 100),
-      d: parsed.d, c: parsed.c, z: parsed.z, t: text, nums: parsed.nums, rx: parsed.rx,
-      s: state.src, u: 1, k: now, at: new Date().toISOString()
-    };
-    addedLogs.push(log);
-    saveAdded();
+    if (text.length < 4 && !photo){
+      showParseError('예: "하우스 2동 3열에 물 2톤 줬어" · "오늘 유황자재 살포했어" · "당도 13.9 나왔어"');
+      return;
+    }
+    if (!text && photo) text = '병해 의심 부위 사진 기록';
+    var log = addLogRecord(text, state.src, $('memoDate').value || '', photo);
     renderParsed(log);
     ta.value = '';
+    if (photo){ clearPendingPhoto(); }
     renderAfterChange();
-    toast('영농일지에 기록했어요 · 총 ' + fmt(D.meta.baseLogs + addedLogs.length) + '건');
+    toast('영농일지에 기록했어요' + (log.photo ? ' · 사진 첨부' : '') + ' · 총 ' + fmt(D.meta.baseLogs + addedLogs.length) + '건');
   }
 
   function renderRecent(){
@@ -1281,6 +1941,7 @@ const FARM_DATA = {"meta":{"farm":"솔이숲농장","region":"충남 부여","up
      ========================================================= */
   function init(){
     loadAdded();
+    loadAck();
 
     // 탭
     var tb = document.querySelectorAll('.tab-btn');
@@ -1288,7 +1949,7 @@ const FARM_DATA = {"meta":{"farm":"솔이숲농장","region":"충남 부여","up
       tb[i].addEventListener('click', function(){ switchTab(this.getAttribute('data-tab')); });
     }
 
-    // 차트 : 기준 토글 + 막대 클릭
+    // 차트 · 예보 · 프리셋 · 12줄 · 일지 이벤트 위임
     document.addEventListener('click', function(e){
       var el = e.target;
       if (!el || !el.closest) return;
@@ -1296,15 +1957,32 @@ const FARM_DATA = {"meta":{"farm":"솔이숲농장","region":"충남 부여","up
       if (metricBtn){ state.metric = metricBtn.getAttribute('data-metric'); renderChart(); return; }
       var bar = el.closest('.zbar');
       if (bar){ selectZone(bar.getAttribute('data-z')); return; }
-      var zbtn = el.closest('#zonePicker .chip');
-      if (zbtn){
-        state.prescZone = zbtn.getAttribute('data-zone');
-        state.prescStatus = 'all';
-        renderZonePicker(); renderZoneSummary(); renderStatusFilter(); renderTreeTable();
+      var fack = el.closest('[data-fc-ack]');
+      if (fack){ toggleAck(fack.getAttribute('data-fc-ack')); return; }
+      var frec = el.closest('[data-fc-rec]');
+      if (frec){ startForecastRecord(frec.getAttribute('data-fc-rec')); return; }
+      var pbtn = el.closest('[data-preset]');
+      if (pbtn){ handlePreset(pbtn.getAttribute('data-preset')); return; }
+      var lk = el.closest('#lineKindChips .chip');
+      if (lk){ state.lineKind = lk.getAttribute('data-line-kind'); renderLineFilters(); renderLines(); return; }
+      var lv = el.closest('#lineVigorChips .chip');
+      if (lv){ state.lineVigor = lv.getAttribute('data-line-vigor'); renderLineFilters(); renderLines(); return; }
+      var lt = el.closest('[data-line-toggle]');
+      if (lt){ var lid = lt.getAttribute('data-line-toggle'); state.expandedLine = (state.expandedLine === lid ? '' : lid); state.detailStatus = 'all'; renderLines(); return; }
+      var lst = el.closest('[data-line-status]');
+      if (lst){ state.detailStatus = lst.getAttribute('data-line-status'); renderLines(); return; }
+      var lrec = el.closest('[data-line-record]');
+      if (lrec){
+        var lz = ZONE[lrec.getAttribute('data-line-record')];
+        if (lz){ gotoRecord('오늘 ' + lz.name + ' ', '빠릿 텍스트', todayStr()); toast(lz.name + ' 기록 문구를 채웠어요'); }
         return;
       }
-      var sbtn = el.closest('#statusFilter .chip');
-      if (sbtn){ state.prescStatus = sbtn.getAttribute('data-status'); renderStatusFilter(); renderTreeTable(); return; }
+      var csvBtn = el.closest('#csvExportBtn');
+      if (csvBtn){ exportCSV(); return; }
+      var ph = el.closest('.log-photo');
+      if (ph){ openPhotoModal(ph.getAttribute('src')); return; }
+      if (el.id === 'photoModal' || el.closest('#photoModalClose')){ closePhotoModal(); return; }
+      if (el.closest('#photoRemoveBtn')){ clearPendingPhoto(); return; }
       var mbtn = el.closest('#monthChips .chip');
       if (mbtn){ state.logMonth = mbtn.getAttribute('data-month'); state.flashId = null; renderLogChips(); renderLogs(); return; }
       var cbtn = el.closest('#catChips .chip');
@@ -1322,6 +2000,7 @@ const FARM_DATA = {"meta":{"farm":"솔이숲농장","region":"충남 부여","up
       }
     });
     document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape'){ var pm = $('photoModal'); if (pm && !pm.hidden) closePhotoModal(); }
       if (e.key === 'Enter' || e.key === ' '){
         var el = e.target;
         if (el && el.closest){
@@ -1336,18 +2015,29 @@ const FARM_DATA = {"meta":{"farm":"솔이숲농장","region":"충남 부여","up
     si.addEventListener('input', function(){ state.logQuery = si.value; state.flashId = null; renderLogChips(); renderLogs(); });
     $('logClear').addEventListener('click', function(){ si.value = ''; state.logQuery = ''; renderLogChips(); renderLogs(); si.focus(); });
 
-    // 빠릿 기록
+    // 빠릿 기록 + 사진 첨부
     $('recordBtn').addEventListener('click', handleRecord);
+    var pi = $('photoInput');
+    if (pi && pi.addEventListener){
+      pi.addEventListener('change', function(){
+        var f = this.files && this.files[0];
+        if (f){ this.value = ''; handlePhotoFile(f); }
+      });
+    }
 
-    // 초기 렌더
+    // 초기 렌더 (초기 로드에서는 localStorage 쓰기 없음)
+    $('fcToday').textContent = todayLabel();
+    var mn = new Date().getMonth() + 1;
+    $('fcPhase').textContent = (mn >= 3 && mn <= 9) ? '생육기' : '비작기 · 다음 시즌 대비';
+    renderForecasts();
+    renderPresets();
+    renderPhotoPreview();
+    renderLineFilters();
+    renderLines();
     renderKPI();
     renderChart();
     renderZoneDetail();
     renderDist();
-    renderZonePicker();
-    renderZoneSummary();
-    renderStatusFilter();
-    renderTreeTable();
     renderLogChips();
     renderLogs();
     renderRecent();
@@ -1362,9 +2052,15 @@ const FARM_DATA = {"meta":{"farm":"솔이숲농장","region":"충남 부여","up
       state: state, allLogs: allLogs, sortedLogs: sortedLogs, addedLogs: function(){ return addedLogs; },
       init: init, switchTab: switchTab, selectZone: selectZone, setSource: setSource,
       renderKPI: renderKPI, renderChart: renderChart, renderZoneDetail: renderZoneDetail,
-      renderZonePicker: renderZonePicker, renderZoneSummary: renderZoneSummary, renderStatusFilter: renderStatusFilter,
-      renderTreeTable: renderTreeTable, renderLogChips: renderLogChips, renderLogs: renderLogs,
-      renderRecent: renderRecent, renderParsed: renderParsed, handleRecord: handleRecord, deleteLog: deleteLog
+      renderLogChips: renderLogChips, renderLogs: renderLogs,
+      renderRecent: renderRecent, renderParsed: renderParsed, handleRecord: handleRecord, deleteLog: deleteLog,
+      renderForecasts: renderForecasts, toggleAck: toggleAck, startForecastRecord: startForecastRecord,
+      renderPresets: renderPresets, handlePreset: handlePreset, gotoRecord: gotoRecord,
+      renderLines: renderLines, renderLineFilters: renderLineFilters, lineVigor: lineVigor,
+      lineStatsFor: lineStatsFor, logScope: logScope, isIrr: isIrr, isSpray: isSpray, isDiseaseLog: isDiseaseLog,
+      buildCSV: buildCSV, csvRecords: csvRecords, extractMaterial: extractMaterial, extractDose: extractDose,
+      addLogRecord: addLogRecord, renderPhotoPreview: renderPhotoPreview, clearPendingPhoto: clearPendingPhoto,
+      logCardHTML: logCardHTML, fcAck: function(){ return fcAck; }
     };
   }
 })();
